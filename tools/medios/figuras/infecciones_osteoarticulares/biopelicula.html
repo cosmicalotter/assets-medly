@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Animación de fisiología: la biopelícula madura sobre la prótesis y deja de responder al antibiótico
+// (Sigmund 2025, EBJIS; Depypere 2020, consenso FRI).
+const W = 668, SUP = 262;                     // ancho de la escena y altura de la superficie del implante
+let sem = 7;
+const azar = () => (sem = (sem * 9301 + 49297) % 233280) / 233280;
+const B = Array.from({ length: 34 }, (_, i) => {
+  const capa = i < 14 ? 0 : i < 25 ? 1 : 2;
+  return { x: 40 + azar() * 590, y: SUP - 10 - capa * 17 - azar() * 6, a: (capa * 0.16) + azar() * 0.14, rot: azar() * 70 - 35, capa };
+});
+const A = Array.from({ length: 16 }, () => ({ x: 30 + azar() * 610, f: azar() }));
+function bacteria(b, t, dormida) {
+  const u = suave(tramo(t, b.a, b.a + 0.1));
+  if (u <= 0) return "";
+  const x = b.x + (1 - u) * 30, y = lerp(30, b.y, u);
+  const c = dormida ? "#6B8F71" : VERDE;
+  return `<g transform="translate(${x} ${y}) rotate(${b.rot})"><rect x="-11" y="-5.5" width="22" height="11" rx="5.5" fill="${c}" stroke="#14532D" stroke-width="1.4"/></g>`;
+}
+window.cuadro = function (i, n) {
+  const t = n > 1 ? i / (n - 1) : 1;
+  const mat = suave(tramo(t, 0.3, 0.75));          // matriz que crece
+  const madura = tramo(t, 0.62, 0.78);
+  const techo = SUP - 18 - 52 * mat;                 // borde superior de la matriz
+  const matriz = mat > 0 ? `<path d="M 24 ${SUP} ${Array.from({ length: 13 }, (_, k) => { const x = 24 + k * 52; return `L ${x} ${techo + 10 * Math.sin(k * 1.7)}`; }).join(" ")} L 644 ${SUP} Z" fill="${AMBAR}" opacity="${0.18 + 0.42 * mat}" stroke="#B26B10" stroke-opacity="${0.6 * mat}" stroke-width="2"/>` : "";
+  const ab = A.map((a) => {
+    const fase = (t * 3 + a.f) % 1, limite = madura > 0.5 ? techo - 6 : SUP - 8;
+    const y = Math.min(16 + fase * 240, limite);
+    const frenado = y >= limite - 0.5 && madura > 0.5;
+    return `<circle cx="${a.x}" cy="${y}" r="5" fill="${AZUL}" opacity="${frenado ? 0.45 : 0.95}" stroke="#1E3A8A" stroke-width="1"/>`;
+  }).join("");
+  const escena = `<svg width="${W}" height="308" viewBox="0 0 ${W} 308" style="border-radius:14px;background:linear-gradient(#EAF6FB,#F5FBFE)">
+    <rect x="0" y="${SUP}" width="${W}" height="46" fill="#94A3B8"/><rect x="0" y="${SUP}" width="${W}" height="7" fill="#CBD5E1"/>
+    <text x="14" y="${SUP + 32}" font-size="15" font-weight="800" fill="#fff">Superficie de la prótesis</text>
+    ${matriz}${B.map((b) => bacteria(b, t, madura > 0.5 && b.capa === 0)).join("")}${ab}</svg>`;
+  const etapas = [
+    [VERDE, "Días", "Las bacterias <b>llegan</b> y se pegan al metal", 0, 0.3],
+    [AMBAR, "Infección aguda", "Biopelícula <b>inmadura</b>: el DAIR puede curarla", 0.3, 0.62],
+    [ROJO, "Infección crónica", "Biopelícula <b>madura</b>: el antibiótico solo no basta", 0.62, 1.01],
+  ];
+  const caja = ([c, tt, s, a, b]) => { const on = t >= a && t < b || (b > 1 && t >= a);
+    return `<div style="flex:1;border:2px solid ${c};border-radius:12px;padding:7px 10px;background:${tinte(c, on ? 16 : 4)};opacity:${on ? 1 : 0.38}">
+      <div style="font-weight:900;font-size:15px;color:${c === AMBAR ? "#B26B10" : c}">${tt}</div><div style="font-size:13.5px;line-height:1.3">${s}</div></div>`; };
+  lienzo("La biopelícula madura con el tiempo", "Por eso el plazo decide si se puede conservar la prótesis",
+    `${escena}<div style="display:flex;gap:8px">${etapas.map(caja).join("")}</div>
+     <div style="display:flex;gap:14px;font-size:12.5px;color:#374151"><span><b style="color:${VERDE}">●</b> Bacterias</span><span><b style="color:#6B8F71">●</b> <b>Durmientes</b></span><span><b style="color:${AMBAR}">●</b> Matriz</span><span><b style="color:${AZUL}">●</b> Antibiótico</span><span>En la biopelícula, hasta <b>1000 veces</b> más resistentes</span></div>`,
+    "Animación de Empirica. Fuentes: Sigmund IK et al. J Bone Joint Infect 2025 (EBJIS); Depypere M et al. J Orthop Trauma 2020.");
+};
+window.cuadro(47, 48);
+</script></body></html>

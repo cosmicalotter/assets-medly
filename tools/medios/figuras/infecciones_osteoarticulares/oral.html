@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Línea de tiempo: antibiótico de la artritis séptica, de la vía IV a la oral, sin y con plastia del LCA (Ravn 2023, EBJIS).
+const X0 = 200, X1 = 650, S = 7, xs = (s) => X0 + (X1 - X0) * s / S;
+const barra = (y, t, f, oral, rot) => `
+  <text x="0" y="${y + 20}" font-size="15.5" font-weight="800" fill="${TINTA}">${t}</text><text x="0" y="${y + 39}" font-size="12.5" fill="#6B7280">${f}</text>
+  <rect x="${xs(0)}" y="${y}" width="${xs(2) - xs(0)}" height="44" rx="10" fill="${ROJO}"/>
+  <rect x="${xs(1)}" y="${y}" width="${xs(2) - xs(1)}" height="44" fill="${tinte(ROJO, 45)}"/>
+  <rect x="${xs(2)}" y="${y}" width="${xs(oral[1]) - xs(2)}" height="44" rx="10" fill="${AZUL}"/>
+  <rect x="${xs(oral[0])}" y="${y}" width="${xs(oral[1]) - xs(oral[0])}" height="44" rx="10" fill="${tinte(AZUL, 50)}"/>
+  <text x="${xs(1)}" y="${y + 28}" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">IV 1-2 sem</text>
+  <text x="${xs(2) + 10}" y="${y + 28}" font-size="15.5" font-weight="900" fill="#fff">${rot}</text>`;
+const linea = `<svg width="668" height="200" viewBox="0 0 668 200">
+  ${[0, 1, 2, 3, 4, 5, 6, 7].map((s) => `<line x1="${xs(s)}" y1="28" x2="${xs(s)}" y2="168" stroke="#E5E7EB"/><text x="${xs(s)}" y="186" text-anchor="middle" font-size="13" fill="#6B7280">${s}</text>`).join("")}
+  ${flecha(xs(1.5), 2, xs(1.5), 34, TINTA, 3, 10)}<text x="${xs(1.5) + 9}" y="14" font-size="13.5" font-weight="800" fill="${TINTA}">Paso a vía oral</text>
+  ${barra(40, "Articulación nativa", "Tras el lavado", [4, 6], "Oral 2-4 sem")}
+  ${barra(110, "Con plastia del LCA", "Tras la artroscopia", [5, 7], "Oral 4-5 sem")}
+  <text x="${xs(7)}" y="200" text-anchor="end" font-size="12.5" fill="#6B7280">semanas</text></svg>`;
+const c = (col, t, s) => `<div class="caja" style="flex:1;min-height:112px;border:2px solid ${col};background:${tinte(col, 10)}"><div style="font-weight:900;color:${col};font-size:15px">${t}</div><div style="font-size:14px;line-height:1.36;margin-top:3px">${s}</div></div>`;
+lienzo("De la vía IV a la oral", "Artritis séptica de una articulación sin prótesis",
+  `${linea}<div style="display:flex;gap:8px">
+    ${c(ROJO, "Al empezar", "Ajustar el antibiótico al <b>antibiograma</b>")}
+    ${c(AZUL, "Pasar a oral cuando bajen", "La <b>fiebre</b> y el dolor<br>La <b>PCR</b> y los leucocitos")}
+    ${c(VERDE, "Desde el control", "<b>Movilizar</b> pronto, sin drenes y con la herida <b>cerrada</b>")}</div>
+   <div class="caja" style="background:#1F2A37;color:#fff;font-weight:700;font-size:14px">Si el dolor, la fiebre o la PCR <b style="color:#FCA5A5">no bajan</b>: nueva punción y <b style="color:#FCD34D">otro lavado</b>.</div>`,
+  "Esquema de Empirica. Fuente: Ravn C et al. J Bone Joint Infect 2023;8:29-37 (EBJIS).");
+</script></body></html>

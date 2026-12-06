@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// GIF de flujo: las 6 semanas de la osteomielitis vertebral, con el control de la semana 4 (IDSA 2015, Berbari).
+const H = [
+  { p: 0.0, r: "Inicio", c: MORADO, tit: "Al empezar", txt: "Antibiótico según el <b>germen</b>: IV u oral que se <b>absorba</b> bien" },
+  { p: 0.66, r: "Sem 4", c: AZUL, tit: "Semana 4", txt: "<b>VSG</b> y PCR con la clínica; si no bajan, pensar en <b>falla</b>" },
+  { p: 0.83, r: "4-6", c: AMBAR, tit: "Semanas 4 a 6", txt: "La resonancia puede <b>empeorar</b>: si la clínica mejora, no operar por eso" },
+  { p: 1.0, r: "Sem 6", c: VERDE, tit: "Semana 6", txt: "<b>Terminar</b>; la Brucella sigue hasta los <b>3 meses</b>" },
+];
+function caja(e, op) {
+  return `<div style="opacity:${op};border:2px solid ${e.c};background:${tinte(e.c, 12)};border-radius:12px;padding:10px 12px;flex:1;min-height:118px">
+    <div style="font-weight:900;color:${e.c === AMBAR ? "#B26B10" : e.c};font-size:16.5px">${e.tit}</div><div style="font-size:15px;line-height:1.38;margin-top:5px">${e.txt}</div></div>`;
+}
+window.cuadro = function (i, n) {
+  const t = n > 1 ? i / (n - 1) : 1;
+  const x0 = 40, x1 = 628, xp = (p) => x0 + (x1 - x0) * p, pm = suave(tramo(t, 0.05, 0.82));
+  const op = (e) => 0.16 + 0.84 * suave(tramo(pm, e.p - 0.06, e.p - 0.005));
+  const semanas = [0, 1, 2, 3, 4, 5, 6].map((s) => `<line x1="${xp(s / 6)}" y1="44" x2="${xp(s / 6)}" y2="50" stroke="#94A3B8" stroke-width="2"/>`).join("");
+  const linea = `<svg width="668" height="84" viewBox="0 0 668 84">
+    <rect x="${x0}" y="22" width="${x1 - x0}" height="20" rx="8" fill="#EEF2F7" stroke="#CBD5E1"/>
+    <rect x="${x0}" y="22" width="${Math.max(0, xp(pm) - x0)}" height="20" rx="8" fill="${MORADO}" opacity=".2"/>${semanas}
+    ${H.map((e) => `<circle cx="${xp(e.p)}" cy="32" r="9" fill="${e.c}"/><text x="${xp(e.p)}" y="68" text-anchor="${e.p === 1 ? "end" : e.p === 0 ? "start" : "middle"}" dx="${e.p === 1 ? 10 : e.p === 0 ? -10 : 0}" font-size="13.5" font-weight="800" fill="#374151">${e.r}</text>`).join("")}
+    <line x1="${xp(pm)}" y1="10" x2="${xp(pm)}" y2="54" stroke="${TINTA}" stroke-width="3"/><circle cx="${xp(pm)}" cy="32" r="7" fill="#fff" stroke="${TINTA}" stroke-width="3"/></svg>`;
+  lienzo("Las 6 semanas de la columna", "Osteomielitis vertebral: se sigue con la clínica y los marcadores", `${linea}
+    <div style="display:flex;gap:8px">${caja(H[0], op(H[0]))}${caja(H[1], op(H[1]))}</div>
+    <div style="display:flex;gap:8px">${caja(H[2], op(H[2]))}${caja(H[3], op(H[3]))}</div>
+    <div class="caja" style="opacity:${0.25 + 0.75 * suave(tramo(t, 0.84, 0.94))};background:#1F2A37;color:#fff;font-weight:700;font-size:14px">El dolor que <b style="color:#FCA5A5">persiste</b>, el déficit residual o los marcadores altos, <b style="color:#FCD34D">solos</b>, no son falla del tratamiento.</div>`,
+    "Esquema de Empirica. Fuente: Berbari EF et al. Clin Infect Dis 2015;61:e26-46 (IDSA).");
+};
+window.cuadro(39, 40);
+</script></body></html>

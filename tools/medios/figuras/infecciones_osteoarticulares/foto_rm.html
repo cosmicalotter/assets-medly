@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script><script src="foto.js"></script></head><body><script>
+// GIF sobre imagen real: espondilodiscitis L3-L4 en resonancia T1, T2 y TC (Hellerhoff, Wikimedia Commons, CC BY-SA 4.0). Berbari 2015 (IDSA).
+const SRC = "fuentes/commons_Spondylodiscitis_LWK_34_82M_-_MR_und_CT_-_001.jpg", T = [1280, 451];
+const M = [
+  { p: 0, m: { x: 295, y: 229, rx: 45, ry: 20, c: CIAN, t: "Líquido en el disco", ty: 196 } },
+  { p: 1, m: { x: 95, y: 228, rx: 50, ry: 48, c: AMARILLO, t: "Edema", ty: 168 } },
+  { p: 2, m: { x: 510, y: 212, rx: 55, ry: 30, c: ROSA, t: "Placas erosionadas", ty: 172 } },
+];
+window.cuadro = function (i, n) {
+  const t = n > 1 ? i / (n - 1) : 1, k = Math.floor(t * 4.2);
+  const ver = (j) => M.filter((x) => x.p === j && k > j).map((x) => x.m);
+  fotos({
+    titulo: "Espondilodiscitis L3-L4",
+    sub: "Resonancia en T1 y T2, y TC de la misma columna",
+    paneles: [
+      { src: SRC, tam: T, recorte: [0, 60, 212, 300], rotulo: "RM T1", marcas: ver(1) },
+      { src: SRC, tam: T, recorte: [215, 60, 212, 300], rotulo: "RM T2", marcas: ver(0) },
+      { src: SRC, tam: T, recorte: [430, 60, 212, 300], rotulo: "TC", marcas: ver(2) },
+    ],
+    alto: 330,
+    notas: [
+      [CIAN, "Disco con <b>señal alta</b> en T2"],
+      [AMARILLO, "Cuerpos vecinos <b>oscuros</b> en T1"],
+      [ROSA, "Placas <b>destruidas</b> en la TC"],
+    ].map(([c, s], j) => [c, k > [0, 1, 2][j] ? s : "<span style='opacity:.3'>" + s + "</span>"]),
+    fuente: "Imágenes: Hellerhoff, Wikimedia Commons, CC BY-SA 4.0. Recortadas, rotuladas y animadas por Empirica (CC BY-SA 4.0). Fuente: Berbari EF et al. CID 2015 (IDSA).",
+  });
+};
+window.cuadro(29, 30);
+</script></body></html>
