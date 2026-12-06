@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Línea de tiempo: las dos fases del antibiótico según BOA/BAPRAS 2020.
+const F = [
+  { x0: 0.0, x1: 0.52, c: AZUL, t: "Fase 1", s: "De la llegada a 24 horas tras el desbridamiento",
+    l: ["Amoxicilina-clavulanato <b>1,2 g</b> IV cada <b>8 horas</b>", "o ceftriaxona <b>2 g</b> IV cada <b>24 horas</b>"] },
+  { x0: 0.72, x1: 0.86, c: MORADO, t: "Fase 2", s: "Al fijar y cubrir",
+    l: ["Teicoplanina <b>800 mg</b> IV, dosis única", "más gentamicina <b>3 mg/kg</b>"] },
+];
+const x0 = 30, x1 = 640, xp = (p) => x0 + (x1 - x0) * p;
+const hitos = [[0, "Llegada"], [0.3, "Desbridamiento"], [0.52, "+ 24 h"], [0.79, "Fijación y cobertura"]];
+lienzo("Las dos fases del antibiótico", "El esquema británico, de la llegada a la cobertura definitiva", `
+  <svg width="668" height="166" viewBox="0 0 668 166">
+    <line x1="${x0}" y1="96" x2="${x1}" y2="96" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+    ${F.map((f) => `<rect x="${xp(f.x0)}" y="80" width="${xp(f.x1) - xp(f.x0)}" height="32" rx="10" fill="${f.c}"/>
+      <text x="${f.x0 === 0 ? xp(0.14) : (xp(f.x0) + xp(f.x1)) / 2}" y="102" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${f.t}</text>`).join("")}
+    <g transform="translate(${xp(0.3)},70)"><path d="M0 0 L-9 -16 L9 -16 Z" fill="${AMBAR}"/></g>
+    <text x="${xp(0.3)}" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#B26B10">Gentamicina 3 mg/kg</text>
+    ${hitos.map(([p, r]) => `<line x1="${xp(p)}" y1="114" x2="${xp(p)}" y2="124" stroke="${TINTA}" stroke-width="2.5"/><circle cx="${xp(p)}" cy="126" r="4.5" fill="${TINTA}"/><text x="${xp(p)}" y="150" text-anchor="${p === 0 ? "start" : "middle"}" font-size="13" font-weight="700" fill="#374151">${r}</text>`).join("")}
+  </svg>
+  <div style="display:flex;gap:10px;flex:1">${F.map((f) => `<div style="flex:1;border:2px solid ${f.c};background:${tinte(f.c, 10)};border-radius:12px;padding:10px 12px">
+    <div style="font-weight:900;color:${f.c};font-size:16px">${f.t}</div><div style="font-size:13px;color:#4B5563;margin-bottom:6px">${f.s}</div>
+    ${f.l.map((x) => `<div style="font-size:15.5px;line-height:1.45">${x}</div>`).join("")}</div>`).join("")}
+    <div style="flex:1;border:2px solid ${AMBAR};background:${tinte(AMBAR, 12)};border-radius:12px;padding:10px 12px">
+    <div style="font-weight:900;color:#B26B10;font-size:16px">Al desbridar</div><div style="font-size:13px;color:#4B5563;margin-bottom:6px">Al inducir la anestesia</div>
+    <div style="font-size:15.5px;line-height:1.45">Gentamicina <b>3 mg/kg</b> IV, dosis única</div></div></div>
+  <div class="caja" style="background:#1F2A37;color:#fff;font-weight:700;font-size:13.5px">Después de la fase 2, <b style="color:#FCD34D">ningún antibiótico más</b>.</div>`,
+  "Esquema de Empirica. Fuente: BOA/BAPRAS 2020.");
+</script></body></html>
