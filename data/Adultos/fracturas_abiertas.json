@@ -4,7 +4,6 @@
   "descripcion": "En este algoritmo se aborda la fractura abierta del adulto desde la llegada: control del sangrado, valoración de la extremidad, antibiótico según el tipo, desbridamiento, cobertura, amputación y complicaciones. No cubre a los niños.",
   "especialidad": "Ortopedia y Traumatología",
   "actualizado": "Diciembre 2026",
-  "oculto": true,
   "carpeta_imagenes": "fracturas_abiertas",
   "carpeta_evidencia": "fracturas_abiertas",
   "autores": [
@@ -87,7 +86,7 @@
     "nodo_raiz": {
       "tipo": "pregunta",
       "titulo": "Fracturas abiertas",
-      "texto": "- **Fractura abierta:** los fragmentos del hueso se **comunican** con el exterior por una **herida** en la piel.\n- **Tipo I:** herida de **menos de 1 cm**, limpia, de **baja energía**, sin daño muscular.\n- **Tipo II:** herida de **más de 1 cm**, sin daño **extenso** de tejidos blandos, colgajos ni avulsiones.\n- **Tipo III:** **alta energía**: fractura segmentaria, daño extenso de tejidos blandos o **amputación** traumática; también la de **arma de fuego**, la de **granja** y la que necesita **reparar** una arteria.\n- **IIIA, IIIB y IIIC:** IIIA con **cobertura** suficiente del hueso; IIIB con hueso **expuesto** que necesita un **colgajo**; IIIC con lesión **arterial** que hay que reparar.",
+      "texto": "- **Fractura abierta:** los fragmentos del hueso se **comunican** con el exterior por una **herida** en la piel.\n- **Tipo I:** herida de **menos de 1 cm**, limpia, de **baja energía**, sin daño muscular.\n- **Tipo II:** herida de **más de 1 cm**, sin daño **extenso** de tejidos blandos, colgajos ni avulsiones.\n- **Tipo III:** fractura de **alta energía** (segmentaria, con daño extenso de tejidos blandos o amputación traumática), o por **arma de fuego**, de granja o con una arteria que hay que reparar.\n  - **IIIA:** los tejidos blandos **cubren** el hueso.\n  - **IIIB:** hueso **expuesto** que necesita un **colgajo**.\n  - **IIIC:** lesión **arterial** que hay que reparar.",
       "pie_nodo": "¿Qué parte del manejo necesitas?",
       "opciones": [
         {
@@ -160,6 +159,15 @@
           "url": "https://doi.org/10.2106/00004623-197658040-00004"
         },
         {
+          "titulo": "Tipo III en la tabla de EAST",
+          "paginas": "752",
+          "texto": "Open segmental fracture with >10 cm wound with extensive soft tissue injury or a traumatic amputation",
+          "fuente": "EAST 2011",
+          "anio": "2011",
+          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
+          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=2"
+        },
+        {
           "titulo": "Categorías especiales del tipo III",
           "paginas": "455",
           "texto": "gunshot injuries, any open fracture caused by a farm injury, and any open fracture with accompanying vascular injury requiring repair.",
@@ -225,8 +233,7 @@
         "Urgente"
       ],
       "titulo": "Detener el sangrado que amenaza la vida antes que la fractura",
-      "contexto": "La deformidad **distrae**: hasta el control de la **hemorragia** y del choque, la fractura **espera**.",
-      "texto": "- Recorrer el **CABCDE** (la tabla): primero la hemorragia **exanguinante**, luego la vía aérea.\n- Buscar otras lesiones que **amenacen** la vida antes de mirar la **extremidad**.\n- En el **aplastamiento**, iniciar líquidos IV **temprano**: la rabdomiólisis da **hiperpotasemia**.",
+      "texto": "- Recorrer el **CABCDE** (la tabla): primero la hemorragia **exanguinante**, luego la vía aérea.\n- Buscar otras lesiones que **amenacen** la vida antes de mirar la **extremidad**.",
       "tabla": {
         "titulo": "Lo que la fractura abierta cambia en el CABCDE",
         "columnas": [
@@ -244,7 +251,7 @@
           ],
           [
             "C: circulación",
-            "- Pensar en el sangrado oculto del **fémur** y la **pelvis**\n- Líquidos IV tempranos en el **aplastamiento**"
+            "- Pensar en el sangrado oculto del **fémur** y la **pelvis**\n- En el **aplastamiento**, líquidos IV tempranos: la rabdomiólisis da **hiperpotasemia**"
           ],
           [
             "D: déficit",
@@ -252,36 +259,27 @@
           ],
           [
             "E: exposición",
-            "- Buscar **heridas** cerca de cada fractura\n- **Fotografiar** la herida"
+            "- Buscar **heridas** cerca de cada fractura"
           ]
         ],
         "resaltar_primera_columna": true,
         "en_texto": "la tabla"
       },
-      "enlaces": [
-        {
-          "texto": "Abordaje inicial del paciente con trauma",
-          "archivo_objetivo": "https://raw.githubusercontent.com/cosmicalotter/assets-medly/main/data/Adultos/trauma_inicial.json",
-          "nodo_objetivo": "pri_valoracion"
-        }
-      ],
-      "pie_nodo": "¿Cómo llega el paciente?",
+      "pie_nodo": "¿Qué amenaza la vida al recorrer el CABCDE?",
       "opciones": [
         {
-          "texto": "Sangrado de la extremidad que no cede con presión",
+          "texto": "Sangrado de la extremidad que no cede con presión directa",
           "siguiente_nodo": "diag_sangrado",
-          "color": "rojo"
+          "descripcion": "Va primero, aunque haya otras lesiones"
         },
         {
-          "texto": "Inestable por otras lesiones",
+          "texto": "Inestable por lesiones de otro sitio",
           "siguiente_nodo": "diag_politrauma",
-          "color": "naranja",
           "descripcion": "Choque, vía aérea o respiración comprometidas, trauma craneoencefálico"
         },
         {
-          "texto": "Estable y sin sangrado activo",
-          "siguiente_nodo": "diag_extremidad",
-          "color": "verde"
+          "texto": "Estable, sin sangrado o con sangrado que cede con presión",
+          "siguiente_nodo": "diag_extremidad"
         }
       ],
       "referencias": [
@@ -323,6 +321,16 @@
           "url": "https://academic.oup.com/book/29872"
         },
         {
+          "titulo": "Sangrado oculto del fémur y la pelvis",
+          "paginas": "484-485",
+          "texto": "las fracturas de fémur y pelvis, que por su gran irrigación pueden generar sangrados masivos así no sean aparentes a la hora de la valoración secundaria.",
+          "fuente": "MinSalud 2012",
+          "anio": "2012",
+          "cita": "Ministerio de Salud y Protección Social, Universidad de Antioquia. Guías básicas de atención médica prehospitalaria. 2.ª ed. Bogotá: MinSalud; 2012.",
+          "url": "https://www.minsalud.gov.co/Documentos%20y%20Publicaciones/Guias%20Medicas%20de%20Atencion%20Prehospitalaria.pdf#page=244",
+          "imagen_evidencia": "evidencia_fracturas_abiertas_ms12_pag244_m_oculto.png"
+        },
+        {
           "titulo": "Aplastamiento: líquidos IV tempranos",
           "paginas": "4",
           "texto": "In crush injury to the limbs, intravenous fluid replacement should be considered early. Muscle damage leads to rhabdomyolysis, myoglobinaemia, and hyperkalaemia",
@@ -330,15 +338,6 @@
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
           "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "Fotografías en cada etapa",
-          "paginas": "1",
-          "texto": "Photographs of open fracture wounds should be taken when they are first exposed for clinical care, before debridement and at other key stages of management.",
-          "fuente": "BOAST 2017",
-          "anio": "2017",
-          "cita": "British Orthopaedic Association, British Association of Plastic, Reconstructive and Aesthetic Surgeons. Audit Standards for Trauma: Open Fractures (BOAST). Londres: BOA; diciembre de 2017.",
-          "url": "https://www.boa.ac.uk/asset/3B91AD0A-9081-4253-92F7D90E8DF0FB2C#page=1"
         }
       ]
     },
@@ -348,11 +347,29 @@
         "Urgente"
       ],
       "titulo": "Controlar el sangrado de la extremidad por pasos",
-      "texto": "- Subir por la escalera **en orden**:\n  1. **Presión directa** sobre la herida.\n  2. **Elevar** la extremidad.\n  3. **Empaquetar** la herida.\n  4. **Torniquete**: de torsión fuera del hospital y **neumático** en el hospital, a **4-6 cm** por encima de la lesión.\n- **Anotar la hora** del torniquete sobre él.\n- No **pinzar** a ciegas un vaso que sangra.",
-      "alertas": [
+      "texto": "- Pasar al paso siguiente sólo si el anterior no **detiene** el sangrado:\n  1. **Presión directa** sobre la herida.\n  2. **Elevar** la extremidad.\n  3. **Empaquetar** la herida.\n  4. Poner un **torniquete** a **4-6 cm** por encima de la lesión: de torsión fuera del hospital y **neumático** en el hospital.\n- **Anotar la hora** del torniquete sobre él.\n- No **pinzar** a ciegas un vaso que sangra.",
+      "enlaces": [
         {
-          "titulo": "Torniquete puesto",
-          "texto": "Un **torniquete** es indicación de **exploración urgente** en el quirófano: avisar a **cirugía** de inmediato."
+          "texto": "Amputación",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "trat_amputacion"
+        }
+      ],
+      "pie_nodo": "¿Cómo se detuvo el sangrado?",
+      "opciones": [
+        {
+          "texto": "Con presión, elevación o empaquetado",
+          "siguiente_nodo": "diag_extremidad"
+        },
+        {
+          "texto": "Con torniquete",
+          "siguiente_nodo": "nodo_tratamiento",
+          "contexto": "- Un **torniquete** es indicación de **exploración urgente** en el quirófano: se debe avisar a **cirugía** de inmediato."
+        },
+        {
+          "texto": "No cede con el torniquete",
+          "siguiente_nodo": "nodo_tratamiento",
+          "contexto": "- Se debe llevar al **quirófano** de inmediato.\n- Si la extremidad es la fuente de un sangrado **incontrolable** que amenaza la vida, se indica la **amputación** inmediata."
         }
       ],
       "referencias": [
@@ -401,12 +418,15 @@
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
           "url": "https://academic.oup.com/book/29872"
-        }
-      ],
-      "opciones": [
+        },
         {
-          "texto": "Sangrado controlado",
-          "siguiente_nodo": "diag_extremidad"
+          "titulo": "Amputación inmediata: sangrado o control de daños",
+          "paginas": "111",
+          "texto": "a) when a limb is the source of uncontrollable life-threatening bleeding or as part of damage control in cases of severe limb trauma in unstable polytraumatised patients",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
         }
       ],
       "media": [
@@ -452,13 +472,17 @@
     "diag_politrauma": {
       "tipo": "pregunta",
       "titulo": "Reanimar las lesiones que amenazan la vida",
-      "contexto": "La prioridad es **salvar la vida** por encima de la **extremidad**.",
-      "texto": "- Seguir la **revisión primaria** del trauma mayor (el algoritmo de trauma).\n- Mientras tanto, **entablillar** la fractura y cubrir la herida.\n- Dar el **antibiótico** sin esperar a la cirugía.\n- Una lesión que tenga **prioridad** (por ejemplo, la del **cerebro**) va primero, aunque haya fractura abierta.",
+      "texto": "- Seguir la **revisión primaria** del trauma mayor (el algoritmo de trauma).\n- Mientras tanto, **entablillar** la fractura y **cubrir** la herida.\n- Iniciar el **antibiótico** IV en la **primera hora**, sin esperar la cirugía.",
       "enlaces": [
         {
           "texto": "Abordaje inicial del paciente con trauma",
           "archivo_objetivo": "https://raw.githubusercontent.com/cosmicalotter/assets-medly/main/data/Adultos/trauma_inicial.json",
           "nodo_objetivo": "pri_valoracion"
+        },
+        {
+          "texto": "Antibiótico según el tipo",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "trat_clasificar"
         }
       ],
       "referencias": [
@@ -482,6 +506,24 @@
           "url": "https://academic.oup.com/book/29872"
         },
         {
+          "titulo": "La férula es analgesia",
+          "paginas": "1",
+          "texto": "Splinting is a highly effective form of analgesia and should be performed prehospital.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "Fotografiar y cubrir con gasa húmeda y apósito oclusivo",
+          "paginas": "2",
+          "texto": "Once wounds are identified they should be photographed and then covered with a saline-soaked gauze and occlusive dressing.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
           "titulo": "Antibiótico IV en la primera hora",
           "paginas": "1",
           "texto": "Antibiotics should be administered intravenously as soon as an open fracture is identified, ideally within 1 hour of the injury without delaying transfer to hospital.",
@@ -493,7 +535,7 @@
       ],
       "opciones": [
         {
-          "texto": "Lesiones que amenazan la vida en manejo",
+          "texto": "Revisión primaria hecha y lesiones vitales controladas",
           "siguiente_nodo": "diag_extremidad"
         }
       ]
@@ -502,7 +544,7 @@
       "tipo": "pregunta",
       "titulo": "Valorar la extremidad, alinearla y entablillarla",
       "contexto": "Una herida cerca de una fractura se trata como **abierta** hasta demostrar lo contrario.",
-      "texto": "- Dar **analgesia**; entablillar también la **calma**.\n- Palpar los **pulsos distales**: si faltan, **alinear** de inmediato.\n- Entablillar con **tracción** por encima de la rodilla y con férula de **vacío** en el resto.\n- Explorar **motor** y **sensibilidad** y **repetirlo** tras cada maniobra.\n- Buscar los **signos duros** de lesión vascular (la lista).",
+      "texto": "- Palpar los **pulsos distales**: si faltan, **alinear** de inmediato.\n- Dar **analgesia** y entablillar: **férula de tracción** por encima de la rodilla y **férula de vacío** en las demás.\n- Explorar **motor** y **sensibilidad** y **repetirlo** tras cada maniobra.\n- Buscar los **signos duros** de lesión vascular (la lista) y el síndrome **compartimental**.",
       "checklist": {
         "titulo": "Signos duros de lesión vascular",
         "items": [
@@ -516,21 +558,31 @@
       "alertas": [
         {
           "titulo": "Extremidad rosada sin pulso",
-          "texto": "Una extremidad **rosada** pero **sin pulso** tiene una lesión **arterial** hasta demostrar lo contrario."
+          "texto": "Una extremidad **rosada** pero **sin pulso** tiene una lesión arterial hasta demostrar lo contrario: **explorar** el vaso."
         }
       ],
-      "pie_nodo": "¿La extremidad queda perfundida después de alinearla?",
-      "opciones": [
+      "enlaces": [
         {
-          "texto": "Sí: pulsos distales presentes",
-          "siguiente_nodo": "diag_herida",
-          "color": "verde"
+          "texto": "Extremidad sin pulso",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "trat_vascular"
         },
         {
-          "texto": "No: signos duros que persisten tras alinear",
+          "texto": "Síndrome compartimental",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "seg_compartimental"
+        }
+      ],
+      "pie_nodo": "¿Persiste algún signo duro de lesión vascular después de alinearla?",
+      "opciones": [
+        {
+          "texto": "No, ninguno: pulsos distales presentes",
+          "siguiente_nodo": "diag_herida"
+        },
+        {
+          "texto": "Sí, al menos uno",
           "siguiente_nodo": "nodo_tratamiento",
-          "color": "rojo",
-          "contexto": "- Se debe tratar como **IIIC** hasta demostrar lo contrario y **explorar** de inmediato en el **quirófano**."
+          "contexto": "- Se debe tratar como **IIIC** y **explorar** de inmediato en el quirófano, sin esperar la **angiografía**.\n- Se debe cubrir la herida con **gasa húmeda** y un apósito **oclusivo** antes de subir."
         }
       ],
       "referencias": [
@@ -547,6 +599,15 @@
           "titulo": "Analgesia, reducir y entablillar",
           "paginas": "3",
           "texto": "Adequate analgesia is important in all patients suspected of a fracture; additionally, reduction of deformity and splintage reduce bleeding and pain.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "La férula es analgesia",
+          "paginas": "1",
+          "texto": "Splinting is a highly effective form of analgesia and should be performed prehospital.",
           "fuente": "BOA/BAPRAS 2020",
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
@@ -587,6 +648,15 @@
           "anio": "2022",
           "cita": "National Institute for Health and Care Excellence. Fractures (complex): assessment and management (NG37). Londres: NICE; 2016, actualizada en 2022.",
           "url": "https://www.nice.org.uk/guidance/ng37/resources/fractures-complex-assessment-and-management-pdf-1837397402053#page=15"
+        },
+        {
+          "titulo": "El síndrome compartimental también en urgencias",
+          "paginas": "4",
+          "texto": "Compartment syndrome can occur in open fractures and clinicians should be aware of this possibility in the emergency department.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
         },
         {
           "titulo": "Signos duros de lesión vascular",
@@ -644,6 +714,24 @@
           "anio": "2022",
           "cita": "National Institute for Health and Care Excellence. Fractures (complex): assessment and management (NG37). Londres: NICE; 2016, actualizada en 2022.",
           "url": "https://www.nice.org.uk/guidance/ng37/resources/fractures-complex-assessment-and-management-pdf-1837397402053#page=8"
+        },
+        {
+          "titulo": "La angiografía no retrasa la revascularización",
+          "paginas": "7",
+          "texto": "angiography should not delay emergency revascularisation of an ischaemic limb; immediate surgical exploration and shunting is indicated if hard signs of vascular injury persist",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "Fotografiar y cubrir con gasa húmeda y apósito oclusivo",
+          "paginas": "2",
+          "texto": "Once wounds are identified they should be photographed and then covered with a saline-soaked gauze and occlusive dressing.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
         }
       ],
       "media": [
@@ -652,7 +740,7 @@
           "titulo": "Fractura abierta de alta energía",
           "descripcion": "Tibia con los extremos del hueso y el músculo a la vista.",
           "info": "{#FDE047:Elipse amarilla}: los **extremos del hueso**, que salen por la herida y no se reintroducen. {#22D3EE:Elipse cian}: el **músculo** expuesto, signo de daño extenso de tejidos blandos: se presume un **tipo III** hasta el quirófano.",
-          "en_texto": "Palpar los",
+          "en_texto": "herida cerca de una fractura",
           "referencias": [
             {
               "titulo": "No reintroducir el hueso",
@@ -674,9 +762,9 @@
               "url": "https://doi.org/10.2106/00004623-197658040-00004"
             },
             {
-              "titulo": "Pulsos distales y realinear si faltan",
+              "titulo": "Ante la duda, tratarla como abierta",
               "paginas": "3",
-              "texto": "A key initial assessment is for vascular injury by the presence or absence of each of the distal pulses. Vascular deficit mandates immediate realignment.",
+              "texto": "If there is doubt about an open fracture, it is safer to proceed as though open until proven otherwise",
               "fuente": "BOA/BAPRAS 2020",
               "anio": "2020",
               "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
@@ -689,8 +777,34 @@
     "diag_herida": {
       "tipo": "pregunta",
       "titulo": "Fotografiar y cubrir la herida sin lavarla",
-      "contexto": "Lavar la herida fuera del **quirófano** puede **empujar** la suciedad y las bacterias hacia **adentro**.",
-      "texto": "- **Fotografiar** la herida en cuanto se descubre y guardar la foto en la **historia clínica**.\n- Retirar sólo la **contaminación grosera** (cuerpos extraños grandes).\n- Cubrir con gasa empapada en **solución salina 0,9 %** y un apósito **oclusivo**.\n- No **irrigar** ni poner **antisépticos** o antibióticos en el apósito.\n- Avisar al equipo si la herida tuvo contacto con **tierra de cultivo**, agua o **aguas residuales**: cambia la **urgencia** de la cirugía.",
+      "contexto": "El lavado se **reserva** para el quirófano, **después** de resecar el tejido muerto.",
+      "texto": "- Tomar una foto de la herida en cuanto se descubre y guardarla en la **historia clínica**.\n- Retirar sólo la **contaminación grosera** (cuerpos extraños grandes).\n- Cubrir con gasa empapada en **solución salina 0,9 %** y un apósito **oclusivo**.\n- No **irrigar** ni poner **antisépticos** o antibióticos en el apósito.\n- Iniciar el **antibiótico** IV en la **primera hora**, sin esperar las imágenes.\n- Si hubo contacto con **tierra de cultivo**, agua o **aguas residuales** → avisar al **equipo**.",
+      "nota_adicional": "La contaminación **agrícola**, acuática o de aguas residuales cambia la **urgencia**: esa fractura se desbrida de **inmediato**.",
+      "enlaces": [
+        {
+          "texto": "Antibiótico según el tipo",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "trat_clasificar"
+        }
+      ],
+      "discrepancias": [
+        {
+          "asunto": "Lavar la herida antes del quirófano",
+          "posturas": [
+            {
+              "fuente": "BOA/BAPRAS 2020",
+              "dice": "No **irrigar** en urgencias: el lavado se hace en el quirófano, tras resecar la herida.",
+              "paginas": "1"
+            },
+            {
+              "fuente": "MinSalud 2012",
+              "dice": "Hacer un correcto **lavado** de la herida antes de alinear y entablillar.",
+              "paginas": "488-489"
+            }
+          ],
+          "nota": "Este algoritmo sigue a **BOA/BAPRAS**, más reciente: la herida sólo se **cubre** hasta el quirófano."
+        }
+      ],
       "referencias": [
         {
           "titulo": "Fotografiar y cubrir con gasa húmeda y apósito oclusivo",
@@ -738,6 +852,15 @@
           "url": "https://www.boa.ac.uk/asset/3B91AD0A-9081-4253-92F7D90E8DF0FB2C#page=1"
         },
         {
+          "titulo": "Antibiótico IV en la primera hora",
+          "paginas": "1",
+          "texto": "Antibiotics should be administered intravenously as soon as an open fracture is identified, ideally within 1 hour of the injury without delaying transfer to hospital.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
           "titulo": "Avisar la contaminación agrícola, marina o de aguas residuales",
           "paginas": "3",
           "texto": "Information about potential contamination by agricultural, marine, or sewage matter needs to be relayed to the admitting team",
@@ -745,6 +868,25 @@
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
           "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "Muy contaminada: desbridar de inmediato",
+          "paginas": "12",
+          "texto": "highly contaminated fractures such as those exposed to the aquatic environment or sustained in the agricultural environment should be excised immediately in theatre.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "MinSalud: lavar la herida de la fractura abierta",
+          "paginas": "488-489",
+          "texto": "al encontrarnos con una fractura abierta, se debe hacer un correcto lavado de la herida.",
+          "fuente": "MinSalud 2012",
+          "anio": "2012",
+          "cita": "Ministerio de Salud y Protección Social, Universidad de Antioquia. Guías básicas de atención médica prehospitalaria. 2.ª ed. Bogotá: MinSalud; 2012.",
+          "url": "https://www.minsalud.gov.co/Documentos%20y%20Publicaciones/Guias%20Medicas%20de%20Atencion%20Prehospitalaria.pdf#page=246",
+          "imagen_evidencia": "evidencia_fracturas_abiertas_ms12_pag246_m_lavar.png"
         }
       ],
       "opciones": [
@@ -759,7 +901,7 @@
           "titulo": "La herida antes de cubrirla",
           "descripcion": "Tibia expuesta en el lecho de la herida, con gasas manchadas.",
           "info": "{#FDE047:Elipse amarilla}: la **tibia** a la vista. {#22D3EE:Elipse cian}: el **lecho** de la herida, del que sólo se retira la contaminación grosera. {#E11D74:Elipse rosa}: las **gasas**; la foto evita volver a destapar la herida antes del quirófano.",
-          "en_texto": "en cuanto se descubre",
+          "en_texto": "Tomar una foto de la herida",
           "referencias": [
             {
               "titulo": "Fotografiar y cubrir con gasa húmeda y apósito oclusivo",
@@ -795,7 +937,25 @@
     "diag_imagenes": {
       "tipo": "pregunta",
       "titulo": "Pedir las imágenes y definir adónde va el paciente",
-      "texto": "- Tomar radiografías **ortogonales** que incluyan la articulación de **arriba** y la de **abajo**.\n- Si el paciente necesita **TC de trauma**, empezar con un **escanograma** de cabeza a pies que guíe los cortes de la extremidad.\n- Pedir **angio-TC** si se puede hacer en la misma TC; nunca debe **retrasar** la revascularización.\n- Remitir la fractura abierta de **hueso largo**, retropié o mediopié a un centro con **ortopedia** y **cirugía plástica**.",
+      "texto": "- Tomar dos radiografías ortogonales que incluyan la articulación de **arriba** y la de **abajo**.\n- Si necesita **TC de trauma**, empezar con un escanograma de cabeza a pies que **guíe** los cortes de la extremidad.\n- Remitir la fractura abierta de **hueso largo**, retropié o mediopié a un centro con **ortopedia** y **cirugía plástica**.",
+      "burbujas": [
+        {
+          "en_texto": "escanograma de cabeza a pies",
+          "titulo": "¿Qué es el escanograma?",
+          "texto": "Es la imagen **inicial** de la TC, de cabeza a pies; con la **clínica**, sirve para pedir sólo los cortes **específicos** de cada extremidad.",
+          "referencias": [
+            {
+              "titulo": "TC de trauma con escanograma",
+              "paginas": "1",
+              "texto": "the initial sequence should include a head to toes scanogram. This should be used with clinical correlation to direct further specific limb sequences",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            }
+          ]
+        }
+      ],
       "referencias": [
         {
           "titulo": "Radiografías ortogonales con las articulaciones vecinas",
@@ -810,15 +970,6 @@
           "titulo": "TC de trauma con escanograma",
           "paginas": "1",
           "texto": "the initial sequence should include a head to toes scanogram. This should be used with clinical correlation to direct further specific limb sequences",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "La angiografía no retrasa la revascularización",
-          "paginas": "7",
-          "texto": "angiography should not delay emergency revascularisation of an ischaemic limb; immediate surgical exploration and shunting is indicated if hard signs of vascular injury persist",
           "fuente": "BOA/BAPRAS 2020",
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
@@ -854,8 +1005,8 @@
           "recurso": "fx_radiografia.jpg",
           "titulo": "Radiografía de la fractura abierta",
           "descripcion": "Tibia y peroné fracturados, en férula, con la rodilla en la placa.",
-          "info": "{#22D3EE:Elipse cian}: la **rodilla**, la articulación de arriba, que debe entrar en la placa. {#FDE047:Elipse amarilla}: la **fractura desplazada** de la tibia y el peroné. {#E11D74:Elipse rosa}: la **férula**, que no se retira para la radiografía.",
-          "en_texto": "Tomar radiografías",
+          "info": "{#22D3EE:Elipse cian}: la **rodilla**, la articulación de arriba, que debe entrar en la placa. {#FDE047:Elipse amarilla}: la **fractura desplazada** de la tibia y el peroné. {#E11D74:Elipse rosa}: la **férula**.",
+          "en_texto": "dos radiografías ortogonales",
           "referencias": [
             {
               "titulo": "Radiografías ortogonales con las articulaciones vecinas",
@@ -903,7 +1054,7 @@
       "chips": [
         "Primera hora"
       ],
-      "titulo": "Presumir el tipo de Gustilo-Anderson para elegir el antibiótico",
+      "titulo": "Presumir el tipo de Gustilo-Anderson para elegir el camino",
       "contexto": "En urgencias el tipo es **presunto**: el definitivo se pone al **terminar** el desbridamiento, y tiende a **subestimarse**.",
       "texto": "- Dar el antibiótico **IV** en cuanto se reconoce la fractura, idealmente en la **primera hora**, sin **retrasar** el traslado.\n- Presumir el tipo con lo que se ve (la calculadora):\n  - **Tamaño** de la herida y **energía** del trauma.\n  - **Contaminación** y daño de **tejidos blandos**.\n  - **Pulsos** de la extremidad.",
       "calculadora": {
@@ -929,22 +1080,16 @@
           ]
         }
       ],
-      "pie_nodo": "¿Qué tipo de fractura abierta presumes?",
+      "pie_nodo": "¿Hay una lesión arterial que reparar?",
       "opciones": [
         {
-          "texto": "Tipo I o II",
-          "siguiente_nodo": "trat_ab_bajo",
+          "texto": "No: tipo I, II, IIIA o IIIB",
+          "siguiente_nodo": "trat_antibiotico",
           "color": "verde",
-          "descripcion": "Herida de 1 cm o más sin daño extenso de tejidos blandos, o menor de 1 cm y limpia"
+          "descripcion": "Pulsos presentes, cualquiera que sea la herida o la energía del trauma"
         },
         {
-          "texto": "Tipo IIIA o IIIB",
-          "siguiente_nodo": "trat_ab_alto",
-          "color": "naranja",
-          "descripcion": "Alta energía, segmentaria, muy contaminada, arma de fuego o granja; con o sin hueso expuesto"
-        },
-        {
-          "texto": "Tipo IIIC",
+          "texto": "Sí: tipo IIIC",
           "siguiente_nodo": "trat_vascular",
           "color": "rojo",
           "descripcion": "Lesión arterial que hay que reparar"
@@ -1043,9 +1188,27 @@
           "recurso": "fx_gustilo.jpg",
           "titulo": "Gustilo-Anderson en urgencias",
           "descripcion": "Los tres grupos de tipos, con su antibiótico, su plazo y su cobertura.",
-          "info": "{#2FB36D:Verde}: tipos **I y II**, contra grampositivos y desbridar antes de **24 horas**. {#F07F3C:Naranja}: **IIIA y IIIB**, con gramnegativos y antes de **12 horas**. {#EF5454:Rojo}: **IIIC**, al quirófano de inmediato para revascularizar en **3-4 horas**.",
+          "info": "{#2FB36D:Verde}: tipos **I y II**, **ceftriaxona** o amoxicilina-clavulanato y desbridar antes de **24 horas**. {#F07F3C:Naranja}: **IIIA y IIIB**, el mismo antibiótico con BOA (AAOS y EAST añaden **gramnegativos**) y desbridar antes de **12 horas**. {#EF5454:Rojo}: **IIIC**, al quirófano de inmediato para revascularizar en **3-4 horas**.",
           "en_texto": "Presumir el tipo con lo que se ve",
           "referencias": [
+            {
+              "titulo": "Primera línea: amoxicilina-clavulánico o cefalosporina",
+              "paginas": "5",
+              "texto": "First line: (a) co-amoxiclav (1.2 g) 8-hourly intravenously (iv) or (b) an intravenous cephalosporin, e.g. ceftriaxone 2 g daily.",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "Tipo III: piperacilina-tazobactam",
+              "paginas": "28",
+              "texto": "antibiotic prophylaxis with systemic cefazolin or clindamycin is recommended over expanded Gram-negative coverage, although for Type III fractures, piperacillin-tazobactam is preferred.",
+              "fuente": "AAOS 2022",
+              "anio": "2022",
+              "cita": "American Academy of Orthopaedic Surgeons, Major Extremity Trauma Research Consortium. Prevention of Surgical Site Infections After Major Extremity Trauma: Evidence-Based Clinical Practice Guideline. Rosemont: AAOS; 2022.",
+              "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/dod/ssitrauma/ssitraumacpg.pdf#page=28"
+            },
             {
               "titulo": "Grampositivos en I y II; más amplio en el III",
               "paginas": "753",
@@ -1095,40 +1258,49 @@
         }
       ]
     },
-    "trat_ab_bajo": {
+    "trat_antibiotico": {
       "evidencia": {
         "nivel": "I",
         "fuente": "EAST 2011",
-        "texto": "EAST 2011, nivel I: el antibiótico sistémico dirigido a grampositivos se inicia lo antes posible tras el trauma."
+        "texto": "EAST 2011, nivel I: el antibiótico sistémico dirigido a grampositivos se inicia lo antes posible tras el trauma; en el tipo III se añaden gramnegativos."
       },
       "tipo": "pregunta",
-      "titulo": "Cubrir los grampositivos en la fractura tipo I o II",
-      "texto": "- Iniciar una **cefalosporina** IV (los fármacos) o, si la guía local lo usa, **amoxicilina-clavulanato**.\n- Con alergia **leve** a la penicilina, dar cefalosporina; con **anafilaxia**, **clindamicina**.\n- Si hay riesgo de **SARM**, añadir un **glucopéptido**.\n- Al **inducir** la anestesia del primer desbridamiento, dar una dosis de **gentamicina**.\n- Mantenerlo hasta **24 horas** después del desbridamiento.",
+      "titulo": "Dar la primera fase de antibiótico hasta 24 horas después del desbridamiento",
+      "texto": "- Iniciar **ceftriaxona** o **amoxicilina-clavulanato** IV (los fármacos) hasta **24 horas** después del desbridamiento.\n- Si hay **alergia leve** a la penicilina → dar **ceftriaxona**.\n- Si hubo **anafilaxia** → dar **clindamicina**; en el tipo III, más **gentamicina** desde la llegada.\n- Si hay riesgo de **SARM** → añadir **teicoplanina**.\n- Si hubo contaminación **fecal** o de **granja** → añadir **penicilina** en dosis altas.\n- Al **inducir** la anestesia del primer desbridamiento → añadir **gentamicina** por el peso real (la fórmula).",
+      "alertas": [
+        {
+          "titulo": "Sin fluoroquinolonas",
+          "texto": "Las **fluoroquinolonas** pueden **retrasar** la consolidación y aumentar la infección en el tipo III."
+        }
+      ],
+      "nota_adicional": "Con BOA/BAPRAS, el **tipo III** recibe el **mismo esquema**; AAOS y EAST añaden **gramnegativos** desde la llegada (las discrepancias). Si la exposición es **inusual**, consultar pronto con **microbiología**.",
       "farmacos": [
         {
           "nombre": "Ceftriaxona",
           "dosis": "**2 g** IV",
           "pauta": "Cada **24 horas**, desde la **llegada** hasta **24 horas** después del **desbridamiento**.",
-          "paginas": "5"
+          "paginas": "5",
+          "nota": "No **repetirla** en el quirófano antes de **16 horas** de la última dosis."
         },
         {
           "nombre": "Amoxicilina-clavulanato",
           "dosis": "**1,2 g** IV",
-          "pauta": "Cada **8 horas**; no se usa en la **alergia** a la penicilina.",
-          "paginas": "5"
+          "pauta": "Cada **8 horas**; en el **quirófano**, repetirla si se pierde más del **10 %** de la volemia o la cirugía pasa de **3 horas**.",
+          "paginas": "5",
+          "nota": "No se usa en la **alergia** a la penicilina."
         },
         {
           "nombre": "Clindamicina (anafilaxia a la penicilina)",
           "dosis": "**900 mg** IV",
-          "pauta": "Cada **8 horas**, mientras dure la **profilaxis**.",
+          "pauta": "Cada **8 horas**, mientras dure la **primera fase**.",
           "paginas": "5"
         },
         {
           "nombre": "Gentamicina",
           "dosis": "**3 mg/kg** IV, dosis única",
-          "pauta": "Al **inducir** la anestesia del primer desbridamiento, salvo que la haya recibido en las últimas **16 horas**.",
+          "pauta": "Al **inducir** la anestesia del primer desbridamiento; desde la **llegada** en el tipo III con **anafilaxia** a la penicilina. No repetirla antes de **16 horas**.",
           "paginas": "5",
-          "nota": "Por el peso **real**; si supera en más del **20 %** el peso ideal, usar el peso de **dosificación**.",
+          "nota": "Por el peso **real**; si supera en más del **20 %** el peso ideal, usar el peso de **dosificación** (la fórmula).",
           "por_kg": {
             "cantidad": 3,
             "unidad": "mg"
@@ -1137,63 +1309,122 @@
         {
           "nombre": "Teicoplanina (riesgo de SARM)",
           "dosis": "**800 mg** IV",
-          "pauta": "Cada **24 horas**, con una dosis extra de **carga** a las **12 horas**.",
+          "pauta": "Una dosis al **llegar**, otra a las **12 horas** y después cada **24 horas**.",
           "paginas": "5"
+        }
+      ],
+      "formulas": [
+        {
+          "en_texto": "peso real",
+          "titulo": "Peso de dosificación de la gentamicina",
+          "tex": "PD = PI + 0{,}4 \\times (\\text{peso real} - PI)",
+          "variables": [
+            [
+              "PD",
+              "peso de dosificación (kg)"
+            ],
+            [
+              "PI",
+              "peso ideal (kg): **50** en el hombre y **45** en la mujer, más **2,3 kg** por cada pulgada (2,54 cm) por encima de **1,52 m**"
+            ],
+            [
+              "peso real",
+              "peso actual del paciente (kg)"
+            ]
+          ],
+          "nota": "Se usa sólo si el peso real supera en más del **20 %** el peso **ideal**; si no, la dosis va por el peso **real**.",
+          "referencias": [
+            {
+              "titulo": "Gentamicina por el peso real",
+              "paginas": "5",
+              "texto": "Gentamicin dosing is based on the patient's actual body weight. If the patient's actual weight is more than 20% above ideal body weight (IBW)",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "Peso de dosificación de la gentamicina",
+              "paginas": "5",
+              "texto": "the dosing weight (DW) can be determined as follows: DW = IBW + 0.4 × (actual weight − IBW).",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "Peso ideal",
+              "paginas": "5",
+              "texto": "IBW (kg) = (males 50 kg, females 45 kg) + 2.3 kg per inch over 5ft.",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            }
+          ]
         }
       ],
       "discrepancias": [
         {
-          "asunto": "Antibiótico de elección",
+          "asunto": "Antibiótico en el tipo III",
           "posturas": [
             {
               "fuente": "BOA/BAPRAS 2020",
-              "dice": "Amoxicilina-clavulanato o **cefalosporina** (ceftriaxona), más **gentamicina** al desbridar.",
+              "dice": "El **mismo esquema** que en el tipo I y II, con **gentamicina 3 mg/kg** al desbridar.",
               "paginas": "5"
             },
             {
               "fuente": "AAOS 2022",
-              "dice": "**Cefazolina** o clindamicina; añadir gentamicina o vancomicina a la cefazolina **no ayuda**.",
+              "dice": "Se prefiere **piperacilina-tazobactam** en el tipo III.",
+              "paginas": "28"
+            },
+            {
+              "fuente": "EAST 2011",
+              "dice": "Añadir cobertura de **gramnegativos** en el tipo III desde el inicio.",
+              "paginas": "753"
+            }
+          ],
+          "nota": "Con AAOS o EAST, el tipo III recibe **gramnegativos** desde la **llegada**, no sólo al desbridar."
+        },
+        {
+          "asunto": "Antibiótico en el tipo I y II",
+          "posturas": [
+            {
+              "fuente": "BOA/BAPRAS 2020",
+              "dice": "Amoxicilina-clavulanato o **ceftriaxona**, más **gentamicina** al desbridar.",
+              "paginas": "5"
+            },
+            {
+              "fuente": "AAOS 2022",
+              "dice": "**Cefazolina** o clindamicina; añadir gentamicina a la cefazolina **no parece** ayudar.",
               "paginas": "28"
             }
           ],
-          "nota": "Las dos cubren **grampositivos**; difieren en la **gentamicina** al desbridar."
+          "nota": "AAOS no añade la **gentamicina** del desbridamiento."
         },
         {
           "asunto": "Duración",
           "posturas": [
             {
               "fuente": "BOA/BAPRAS 2020",
-              "dice": "Hasta **24 horas** después del desbridamiento.",
+              "dice": "Hasta **24 horas** después del desbridamiento, en todos los tipos.",
               "paginas": "6"
             },
             {
               "fuente": "EAST 2011",
-              "dice": "Hasta **24 horas** después del **cierre** de la herida.",
+              "dice": "Tipo I y II: hasta **24 horas** tras el **cierre** de la herida.",
+              "paginas": "752"
+            },
+            {
+              "fuente": "EAST 2011",
+              "dice": "Tipo III: **72 horas** desde el trauma o hasta **24 horas** tras la cobertura.",
               "paginas": "752"
             }
           ],
-          "nota": "Si la herida no se cierra en el primer acto, EAST **alarga** el antibiótico hasta el cierre."
+          "nota": "Si la herida no se cierra en el primer acto, EAST **alarga** el antibiótico."
         }
       ],
       "referencias": [
-        {
-          "titulo": "Grampositivos lo antes posible",
-          "paginas": "751",
-          "texto": "Systemic antibiotic coverage directed at gram-positive organisms should be initiated as soon as possible after injury.",
-          "fuente": "EAST 2011",
-          "anio": "2011",
-          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
-          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=1"
-        },
-        {
-          "titulo": "Grampositivos en I y II; más amplio en el III",
-          "paginas": "753",
-          "texto": "Gram-positive coverage is recommended for type I and type II fractures. Broader antimicrobial coverage is recommended for type III fractures.",
-          "fuente": "EAST 2011",
-          "anio": "2011",
-          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
-          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=3"
-        },
         {
           "titulo": "Primera línea: amoxicilina-clavulánico o cefalosporina",
           "paginas": "5",
@@ -1231,6 +1462,24 @@
           "url": "https://academic.oup.com/book/29872"
         },
         {
+          "titulo": "Penicilina en dosis altas si hay contaminación fecal o de granja",
+          "paginas": "751",
+          "texto": "High-dose penicillin should be added in the presence of fecal or potential clostridial contamination (e.g., farm- related injuries).",
+          "fuente": "EAST 2011",
+          "anio": "2011",
+          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
+          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=1"
+        },
+        {
+          "titulo": "Penicilina con cualquier tipo de fractura",
+          "paginas": "752",
+          "texto": "In the presence of potential clostridial contamination, penicillin should also be initiated irrespective of fracture type.",
+          "fuente": "EAST 2011",
+          "anio": "2011",
+          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
+          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=2"
+        },
+        {
           "titulo": "Gentamicina al inducir la anestesia del primer desbridamiento",
           "paginas": "5",
           "texto": "At the first excision of the wound, on induction of anaesthesia, a single dose of gentamicin 3 mg/kg",
@@ -1249,6 +1498,24 @@
           "url": "https://academic.oup.com/book/29872"
         },
         {
+          "titulo": "No repetir los antibióticos de una dosis diaria antes de 16 horas",
+          "paginas": "6",
+          "texto": "Do not give additional doses of once-daily antibiotics, e.g. gentamicin, ceftriaxone, or teicoplanin, unless it has been more than 16 hours since the last dose",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "Repetir en sangrado mayor o cirugía larga",
+          "paginas": "6",
+          "texto": "Further intra-operative doses of co-amoxiclav should be given if there is major blood loss (>10% blood volume) or if the procedure lasts more than 3 hours.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
           "titulo": "Fase 1: 24 horas tras el desbridamiento",
           "paginas": "6",
           "texto": "Treatment with antibiotics after wound excision (phase 1) should continue for 24 hours.",
@@ -1256,6 +1523,42 @@
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
           "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "Exposición inusual: consultar con microbiología",
+          "paginas": "5",
+          "texto": "Unusual environmental exposures should prompt early discussion with microbiology.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "Las fluoroquinolonas no aportan",
+          "paginas": "751",
+          "texto": "Moreover, these agents may have a detrimental effect on fracture healing and may result in higher infection rates in type III open fractures.",
+          "fuente": "EAST 2011",
+          "anio": "2011",
+          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
+          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=1"
+        },
+        {
+          "titulo": "Grampositivos lo antes posible",
+          "paginas": "751",
+          "texto": "Systemic antibiotic coverage directed at gram-positive organisms should be initiated as soon as possible after injury.",
+          "fuente": "EAST 2011",
+          "anio": "2011",
+          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
+          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=1"
+        },
+        {
+          "titulo": "Grampositivos en I y II; más amplio en el III",
+          "paginas": "753",
+          "texto": "Gram-positive coverage is recommended for type I and type II fractures. Broader antimicrobial coverage is recommended for type III fractures.",
+          "fuente": "EAST 2011",
+          "anio": "2011",
+          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
+          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=3"
         },
         {
           "titulo": "Cefazolina o clindamicina; gramnegativos en el tipo III",
@@ -1285,15 +1588,6 @@
           "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/dod/ssitrauma/ssitraumacpg.pdf#page=28"
         },
         {
-          "titulo": "Un día de antibiótico salvo en el tipo III",
-          "paginas": "28",
-          "texto": "there is no need to continue antibiotic prophylaxis longer than a day.",
-          "fuente": "AAOS 2022",
-          "anio": "2022",
-          "cita": "American Academy of Orthopaedic Surgeons, Major Extremity Trauma Research Consortium. Prevention of Surgical Site Infections After Major Extremity Trauma: Evidence-Based Clinical Practice Guideline. Rosemont: AAOS; 2022.",
-          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/dod/ssitrauma/ssitraumacpg.pdf#page=28"
-        },
-        {
           "titulo": "Tipos I y II: 24 horas tras el cierre",
           "paginas": "752",
           "texto": "the original guidelines recommend that antibiotics be discontinued 24 hours after successful wound closure for type I and type II fractures.",
@@ -1303,179 +1597,6 @@
           "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=2"
         },
         {
-          "titulo": "Cefalosporina como profilaxis",
-          "paginas": "455",
-          "texto": "the cephalosporins (cephalothin and cefalozin) appeared to be the most effective antibiotics for prophylaxis after open fractures.",
-          "fuente": "Gustilo y Anderson 1976",
-          "anio": "1976",
-          "cita": "Gustilo RB, Anderson JT. Prevention of infection in the treatment of one thousand and twenty-five open fractures of long bones: retrospective and prospective analyses. J Bone Joint Surg Am 1976;58(4):453-8.",
-          "url": "https://doi.org/10.2106/00004623-197658040-00004"
-        }
-      ],
-      "opciones": [
-        {
-          "texto": "Antibiótico iniciado",
-          "siguiente_nodo": "trat_tetanos"
-        }
-      ]
-    },
-    "trat_ab_alto": {
-      "evidencia": {
-        "nivel": "I",
-        "fuente": "EAST 2011",
-        "texto": "EAST 2011, nivel I: en la fractura tipo III se añade cobertura de gramnegativos; con contaminación fecal o de granja, penicilina en dosis altas."
-      },
-      "tipo": "pregunta",
-      "titulo": "Ampliar a gramnegativos en la fractura tipo III",
-      "contexto": "En el tipo III la **infección** es mucho más frecuente y los gérmenes **gramnegativos** pesan más.",
-      "texto": "- Dar el esquema del tipo I y II **más** cobertura de **gramnegativos** (los fármacos).\n- Con **anafilaxia** a la penicilina: **clindamicina** más una dosis de **gentamicina**.\n- Si hubo contaminación **fecal** o de **granja**, añadir **penicilina** en dosis altas.\n- No usar **fluoroquinolonas**: infectan más en el tipo III y frenan la **consolidación**.\n- Repetir la dosis si el sangrado supera el **10 %** de la volemia o la cirugía pasa de **3 horas**.",
-      "farmacos": [
-        {
-          "nombre": "Ceftriaxona",
-          "dosis": "**2 g** IV",
-          "pauta": "Cada **24 horas**, desde la **llegada**.",
-          "paginas": "5"
-        },
-        {
-          "nombre": "Gentamicina",
-          "dosis": "**3 mg/kg** IV, dosis única",
-          "pauta": "Desde la llegada si hay **anafilaxia** a la penicilina; si no, al **inducir** la anestesia del primer desbridamiento.",
-          "paginas": "5",
-          "nota": "No repetirla antes de **16 horas**; por el peso **real**.",
-          "por_kg": {
-            "cantidad": 3,
-            "unidad": "mg"
-          }
-        },
-        {
-          "nombre": "Clindamicina (anafilaxia a la penicilina)",
-          "dosis": "**900 mg** IV",
-          "pauta": "Cada **8 horas**, junto con la **gentamicina**.",
-          "paginas": "5"
-        }
-      ],
-      "discrepancias": [
-        {
-          "asunto": "Cobertura de gramnegativos en el tipo III",
-          "posturas": [
-            {
-              "fuente": "BOA/BAPRAS 2020",
-              "dice": "**Gentamicina 3 mg/kg** en dosis única al desbridar, sobre la cefalosporina o el amoxicilina-clavulanato.",
-              "paginas": "5"
-            },
-            {
-              "fuente": "AAOS 2022",
-              "dice": "Se prefiere **piperacilina-tazobactam**; añadir gentamicina a la cefazolina **no parece** ayudar.",
-              "paginas": "28"
-            },
-            {
-              "fuente": "EAST 2011",
-              "dice": "Añadir cobertura de **gramnegativos**; el aminoglucósido en dosis **única diaria** es seguro.",
-              "paginas": "752"
-            }
-          ],
-          "nota": "Las tres amplían a **gramnegativos**; difieren en el **fármaco**."
-        },
-        {
-          "asunto": "Duración en el tipo III",
-          "posturas": [
-            {
-              "fuente": "BOA/BAPRAS 2020",
-              "dice": "Hasta **24 horas** después del desbridamiento, y una dosis única al **fijar y cubrir**.",
-              "paginas": "6"
-            },
-            {
-              "fuente": "EAST 2011",
-              "dice": "**72 horas** desde el trauma o hasta **24 horas** después de la cobertura.",
-              "paginas": "752"
-            }
-          ],
-          "nota": "Con EAST, el antibiótico del tipo III dura **más**."
-        }
-      ],
-      "referencias": [
-        {
-          "titulo": "Grampositivos en I y II; más amplio en el III",
-          "paginas": "753",
-          "texto": "Gram-positive coverage is recommended for type I and type II fractures. Broader antimicrobial coverage is recommended for type III fractures.",
-          "fuente": "EAST 2011",
-          "anio": "2011",
-          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
-          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=3"
-        },
-        {
-          "titulo": "Cefazolina o clindamicina; gramnegativos en el tipo III",
-          "paginas": "7",
-          "texto": "except for Type III (and possibly Type II) open fractures, for which additional Gram-negative coverage is preferred.",
-          "fuente": "AAOS 2022",
-          "anio": "2022",
-          "cita": "American Academy of Orthopaedic Surgeons, Major Extremity Trauma Research Consortium. Prevention of Surgical Site Infections After Major Extremity Trauma: Evidence-Based Clinical Practice Guideline. Rosemont: AAOS; 2022.",
-          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/dod/ssitrauma/ssitraumacpg.pdf#page=7"
-        },
-        {
-          "titulo": "Tipo III: piperacilina-tazobactam",
-          "paginas": "28",
-          "texto": "antibiotic prophylaxis with systemic cefazolin or clindamycin is recommended over expanded Gram-negative coverage, although for Type III fractures, piperacillin-tazobactam is preferred.",
-          "fuente": "AAOS 2022",
-          "anio": "2022",
-          "cita": "American Academy of Orthopaedic Surgeons, Major Extremity Trauma Research Consortium. Prevention of Surgical Site Infections After Major Extremity Trauma: Evidence-Based Clinical Practice Guideline. Rosemont: AAOS; 2022.",
-          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/dod/ssitrauma/ssitraumacpg.pdf#page=28"
-        },
-        {
-          "titulo": "Anafilaxia: clindamicina y gentamicina en el tipo III",
-          "paginas": "5",
-          "texto": "should receive clindamycin 900 mg iv 8-hourly (+ gentamicin 3 mg/kg single dose for presumed Gustilo grade III fractures",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "Gentamicina al inducir la anestesia del primer desbridamiento",
-          "paginas": "5",
-          "texto": "At the first excision of the wound, on induction of anaesthesia, a single dose of gentamicin 3 mg/kg",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "Penicilina en dosis altas si hay contaminación fecal o de granja",
-          "paginas": "751",
-          "texto": "High-dose penicillin should be added in the presence of fecal or potential clostridial contamination (e.g., farm- related injuries).",
-          "fuente": "EAST 2011",
-          "anio": "2011",
-          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
-          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=1"
-        },
-        {
-          "titulo": "Las fluoroquinolonas no aportan",
-          "paginas": "751",
-          "texto": "Moreover, these agents may have a detrimental effect on fracture healing and may result in higher infection rates in type III open fractures.",
-          "fuente": "EAST 2011",
-          "anio": "2011",
-          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
-          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=1"
-        },
-        {
-          "titulo": "Aminoglucósido en dosis única diaria",
-          "paginas": "752",
-          "texto": "Once-daily aminoglycoside dosing is safe and effective for types II and III fractures.",
-          "fuente": "EAST 2011",
-          "anio": "2011",
-          "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
-          "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=2"
-        },
-        {
-          "titulo": "Repetir en sangrado mayor o cirugía larga",
-          "paginas": "6",
-          "texto": "Further intra-operative doses of co-amoxiclav should be given if there is major blood loss (>10% blood volume) or if the procedure lasts more than 3 hours.",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
-        },
-        {
           "titulo": "Tipo III: 72 horas o 24 horas tras la cobertura",
           "paginas": "752",
           "texto": "In type III fractures, antibiotics should be continued for 72 hours after injury or not >24 hours after soft tissue coverage has been achieved.",
@@ -1483,30 +1604,68 @@
           "anio": "2011",
           "cita": "Hoff WS, Bonadies JA, Cachecho R, Dorlac WC. East Practice Management Guidelines Work Group: update to practice management guidelines for prophylactic antibiotic use in open fractures. J Trauma 2011;70(3):751-4.",
           "url": "https://www.east.org/Content/documents/practicemanagementguidelines/EAST%20PMG_prophyl%20antibiotic_2011.pdf#page=2"
-        },
-        {
-          "titulo": "Infección del tipo III: 9,9 % frente a 44 %",
-          "paginas": "456",
-          "texto": "For the Type III fractures the infection rate in this series was 9.9 per cent in contrast to the 44 per cent rate in the group studied retrospectively",
-          "fuente": "Gustilo y Anderson 1976",
-          "anio": "1976",
-          "cita": "Gustilo RB, Anderson JT. Prevention of infection in the treatment of one thousand and twenty-five open fractures of long bones: retrospective and prospective analyses. J Bone Joint Surg Am 1976;58(4):453-8.",
-          "url": "https://doi.org/10.2106/00004623-197658040-00004"
-        },
-        {
-          "titulo": "Por qué es grave: el hueso expuesto está contaminado",
-          "paginas": "2",
-          "texto": "because the exposed bone is contaminated and the risk of infection increased greatly.",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
         }
       ],
       "opciones": [
         {
           "texto": "Antibiótico iniciado",
           "siguiente_nodo": "trat_tetanos"
+        }
+      ],
+      "media": [
+        {
+          "recurso": "fx_fases_antibiotico.jpg",
+          "titulo": "Las dos fases del antibiótico",
+          "descripcion": "Fase 1 desde la llegada, gentamicina al desbridar y fase 2 al cubrir.",
+          "info": "{#4F8CF6:Azul}: la **fase 1**, de la llegada a **24 horas** tras el desbridamiento. {#F2A23A:Ámbar}: **gentamicina 3 mg/kg** al inducir la anestesia del desbridamiento. {#8B5CF6:Morado}: la **fase 2**, teicoplanina **800 mg** y gentamicina al **fijar y cubrir**; después, **ningún** antibiótico más.",
+          "en_texto": "después del desbridamiento",
+          "referencias": [
+            {
+              "titulo": "Primera línea: amoxicilina-clavulánico o cefalosporina",
+              "paginas": "5",
+              "texto": "First line: (a) co-amoxiclav (1.2 g) 8-hourly intravenously (iv) or (b) an intravenous cephalosporin, e.g. ceftriaxone 2 g daily.",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "Fase 1: 24 horas tras el desbridamiento",
+              "paginas": "6",
+              "texto": "Treatment with antibiotics after wound excision (phase 1) should continue for 24 hours.",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "Gentamicina al inducir la anestesia del primer desbridamiento",
+              "paginas": "5",
+              "texto": "At the first excision of the wound, on induction of anaesthesia, a single dose of gentamicin 3 mg/kg",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "Fase 2: dosis única al fijar y cubrir",
+              "paginas": "6",
+              "texto": "At the time of definitive skeletal stabilisation and definitive soft tissue coverage the patient should receive a single intravenous dose at induction of a glycopeptide, e.g. teicoplanin 800 mg",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "Fase 2: cubrir los gérmenes del hospital",
+              "paginas": "6",
+              "texto": "This is to provide cover for organisms selected out from initial prophylaxis and for nosocomial pathogens (13). No further postoperative antibiotics are required.",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            }
+          ]
         }
       ]
     },
@@ -1516,13 +1675,18 @@
         "Urgente"
       ],
       "titulo": "Explorar y revascularizar de inmediato la extremidad sin pulso",
-      "contexto": "El músculo y el nervio **no toleran** la isquemia: después de **3-4 horas** el daño se vuelve **irreversible**.",
-      "texto": "- Llevar a **quirófano** sin esperar la **angiografía**.\n- Poner primero una **derivación vascular** temporal; luego **fijar** el hueso, **reparar** el vaso y cubrir.\n- Revascularizar en **3-4 horas** como mucho; no hace falta **anticoagular**.\n- Liberar los compartimentos con **fasciotomía** si hay riesgo.\n- Dar el antibiótico del **tipo III** si aún no se ha dado.\n- Tras **reperfundir**, volver a valorar si la extremidad se puede **salvar**.",
+      "contexto": "El músculo se daña desde las **3 horas** de isquemia y queda **irreversible** a las **6 horas**.",
+      "texto": "- En el quirófano, sin esperar la **angiografía**:\n  1. Poner una **derivación vascular** temporal para reperfundir en **3-4 horas** como mucho.\n  2. **Desbridar** el tejido muerto.\n  3. **Fijar** el hueso y **reparar** el vaso.\n- Pedir **angio-TC** sólo dentro de la TC de trauma: nunca debe **retrasar** la cirugía.\n- Tras reperfundir, liberar los **cuatro** compartimentos con un umbral **bajo**.\n- Dar el **antibiótico** y la profilaxis **antitetánica** si aún no se han dado.",
       "enlaces": [
         {
-          "texto": "Antibiótico del tipo III",
+          "texto": "Antibiótico",
           "archivo_objetivo": "INTERNO",
-          "nodo_objetivo": "trat_ab_alto"
+          "nodo_objetivo": "trat_antibiotico"
+        },
+        {
+          "texto": "Tétanos",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "trat_tetanos"
         },
         {
           "texto": "Calcular el MESS",
@@ -1534,17 +1698,24 @@
       "opciones": [
         {
           "texto": "Sí: reperfundida y salvable",
-          "siguiente_nodo": "trat_tetanos",
-          "color": "verde"
+          "siguiente_nodo": "trat_quirofano"
         },
         {
           "texto": "No, o el intento pone en riesgo la vida",
           "siguiente_nodo": "trat_amputacion",
-          "color": "rojo",
           "descripcion": "Isquemia caliente de más de 4-6 horas, aplastamiento extenso de tibia y pie, sangrado incontrolable"
         }
       ],
       "referencias": [
+        {
+          "titulo": "El daño muscular empieza a las 3 horas y es irreversible a las 6",
+          "paginas": "96",
+          "texto": "muscle damage is present at 3 hours ischaemia time and is near complete, and irreversible, at 6 hours",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
         {
           "titulo": "Revascularizar en 3 a 4 horas",
           "paginas": "93",
@@ -1591,6 +1762,24 @@
           "url": "https://academic.oup.com/book/29872"
         },
         {
+          "titulo": "Angio-TC sólo en la misma TC de trauma",
+          "paginas": "7",
+          "texto": "CT angiography may be helpful if it can be performed while the patient is having the 'major trauma series' scan",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "Tras revascularizar, umbral bajo para la fasciotomía",
+          "paginas": "97",
+          "texto": "The revascularised limb is at high risk of developing compartment syndrome and there should be a low threshold for de- compression of all four compartments of the leg",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
           "titulo": "Reperfundir y volver a valorar el salvamento",
           "paginas": "93",
           "texto": "Once circulation is restored and an adequate reperfusion interval observed, re-evaluate the potential for limb salvage.",
@@ -1607,22 +1796,13 @@
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
           "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "La isquemia de más de 6 horas cuenta doble",
-          "paginas": "568-569",
-          "texto": "each score, itself a manifestation of the inadequacy of limb perfusion, was doubled if time since injury exceeded 6 hours (Table IIB).",
-          "fuente": "Johansen 1990",
-          "anio": "1990",
-          "cita": "Johansen K, Daines M, Howey T, Helfet D, Hansen ST Jr. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma 1990;30(5):568-73.",
-          "url": "https://doi.org/10.1097/00005373-199005000-00007"
         }
       ]
     },
     "trat_tetanos": {
       "tipo": "pregunta",
-      "titulo": "Prevenir el tétanos: la fractura abierta es una herida sucia",
-      "texto": "- Preguntar cuándo recibió la **última dosis** de toxoide tetánico y decidir con la tabla.\n- Dar **inmunoglobulina antitetánica** humana si el esquema está **incompleto** o se desconoce.\n- Limpiar y **desbridar** la herida: también previene el tétanos.",
+      "titulo": "Prevenir el tétanos",
+      "texto": "- Tratar la fractura abierta como una **herida sucia**: preguntar la fecha de la **última dosis** de toxoide y decidir con la tabla.\n- Limpiar y **desbridar** la herida: también previene el **tétanos**.",
       "tabla": {
         "titulo": "Profilaxis antitetánica en la herida sucia",
         "columnas": [
@@ -1632,11 +1812,11 @@
         "filas": [
           [
             "Esquema completo",
-            "- Refuerzo si pasaron **más de 5 años** desde la última dosis"
+            "- **Refuerzo** si pasaron **más de 5 años** desde la última dosis"
           ],
           [
-            "Sin esquema o desconocido",
-            "- **3 dosis**: el día **0**, al **mes** y a los **6 meses**\n- **Inmunoglobulina** antitetánica humana"
+            "Incompleto, sin esquema o desconocido",
+            "- **Inmunoglobulina** antitetánica humana\n- Sin esquema o desconocido: **3 dosis**, el día **0**, al **mes** y a los **6 meses**"
           ]
         ],
         "resaltar_primera_columna": true,
@@ -1654,7 +1834,7 @@
         },
         {
           "titulo": "Refuerzo del toxoide según la herida",
-          "paginas": "15",
+          "paginas": "14",
           "texto": "Se debe administrar una dosis de refuerzo para heridas sucias si han transcurrido más de 5 años desde la última dosis y para heridas limpias más de 10 años",
           "fuente": "MinSalud 2022",
           "anio": "2022",
@@ -1664,7 +1844,7 @@
         },
         {
           "titulo": "Sin esquema: tres dosis",
-          "paginas": "15",
+          "paginas": "14",
           "texto": "Si no tiene esquema o se desconoce estado vacunal se recomienda aplicar tres dosis a día 0, al mes y 6 meses.",
           "fuente": "MinSalud 2022",
           "anio": "2022",
@@ -1708,38 +1888,20 @@
       "tipo": "pregunta",
       "titulo": "Programar el desbridamiento según la contaminación y la energía",
       "contexto": "Cada hora de **retraso** aumenta la **infección**, sobre todo en las fracturas IIIB y IIIC de **tibia**.",
-      "texto": "- Fijar el **plazo** con la tabla, contado desde el **trauma**.\n- Operar con **ortopedia** y **cirugía plástica** a la vez: planear juntos el desbridamiento, la **fijación** y la cobertura.\n- Explorar de inmediato si hay **síndrome compartimental**, extremidad **desvascularizada** o lesiones **múltiples**.",
-      "tabla": {
-        "titulo": "Plazo del desbridamiento",
-        "columnas": [
-          "Fractura",
-          "Plazo"
-        ],
-        "filas": [
-          [
-            "Muy contaminada",
-            "- **Inmediato**\n- Agrícola, **acuática** o de aguas residuales"
-          ],
-          [
-            "Alta energía (IIIA o IIIB) sin contaminación grosera",
-            "- Antes de **12 horas**"
-          ],
-          [
-            "Las demás",
-            "- Antes de **24 horas**"
-          ]
-        ],
-        "resaltar_primera_columna": true,
-        "en_texto": "la tabla"
-      },
+      "texto": "- Contar cada plazo desde el momento del trauma:\n  - Si hay contaminación **agrícola**, acuática o de aguas residuales → desbridar de **inmediato**.\n  - Si es de **alta energía** (IIIA o IIIB) sin contaminación grosera → antes de **12 horas**.\n  - Las demás, como las de **baja energía** (tipo I o II) → antes de **24 horas**.\n- Operar con **ortopedia** y **cirugía plástica** a la vez.",
       "discrepancias": [
         {
           "asunto": "Plazo de la fractura de alta energía",
           "posturas": [
             {
-              "fuente": "NICE NG37 y BOA/BAPRAS 2020",
+              "fuente": "NICE NG37",
               "dice": "La IIIA o IIIB sin contaminación grosera, antes de **12 horas**.",
               "paginas": "13"
+            },
+            {
+              "fuente": "BOA/BAPRAS 2020",
+              "dice": "La IIIA o IIIB sin contaminación grosera, antes de **12 horas**.",
+              "paginas": "11"
             },
             {
               "fuente": "AAOS 2022",
@@ -1815,15 +1977,6 @@
           "url": "https://www.nice.org.uk/guidance/ng37/resources/fractures-complex-assessment-and-management-pdf-1837397402053#page=12"
         },
         {
-          "titulo": "Exploración inmediata",
-          "paginas": "15",
-          "texto": "Immediate surgical exploration is indicated in the presence of gross wound contamination, compartment syndrome, devascularised limb, or multiple injuries.",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
-        },
-        {
           "titulo": "Equipo ortoplástico",
           "paginas": "11",
           "texto": "Implementation of an orthoplastic team may decrease length of stay, deep infection, and additional operations to bone",
@@ -1845,7 +1998,7 @@
           "titulo": "Los plazos desde el trauma",
           "descripcion": "Del antibiótico en la primera hora a la cobertura antes de 72 horas.",
           "info": "{#EF5454:Rojo}: muy contaminada, al quirófano **de inmediato**. {#F07F3C:Naranja}: alta energía sin contaminación grosera, antes de **12 horas**. {#F2A23A:Ámbar}: las demás, antes de **24 horas**. {#2FB36D:Verde}: fijación y cobertura definitivas antes de **72 horas**.",
-          "en_texto": "contado desde el",
+          "en_texto": "desde el momento del trauma",
           "referencias": [
             {
               "titulo": "Antibiótico IV en la primera hora",
@@ -1905,7 +2058,7 @@
       },
       "tipo": "pregunta",
       "titulo": "Desbridar todo el tejido muerto y lavar después",
-      "texto": "- **Fotografiar** antes y al terminar.\n- **Ampliar** la herida por las líneas de **fasciotomía**.\n- **Resecar**, de la piel al hueso, el tejido muerto: el músculo, con las **cuatro C** (la lista).\n- **Retirar** los fragmentos óseos que salen con un **tirón** suave.\n- **Lavar** con al menos **3 litros** de solución salina a **baja presión**, sin jabón.\n- **Clasificar** la fractura al **terminar**.\n- **Fijar** en un tiempo aparte, con **campos** e instrumental **nuevos**.",
+      "texto": "- En el quirófano, en este orden:\n  1. **Fotografiar** la herida antes de empezar.\n  2. **Ampliar** la herida por las líneas de **fasciotomía**.\n  3. **Resecar** el tejido muerto capa por capa y juzgar el músculo con las **cuatro C** (la lista).\n  4. **Retirar** los **fragmentos óseos sueltos**.\n  5. **Lavar** con al menos **3 litros** de **solución salina 0,9 %** a baja presión.\n  6. **Clasificar** la fractura al terminar.\n- Hacer la **fijación** como un tiempo aparte, con **campos e instrumental nuevos**.",
       "checklist": {
         "titulo": "Las cuatro C del músculo viable",
         "items": [
@@ -1916,23 +2069,20 @@
         ]
       },
       "nota_adicional": "Los **cultivos** de la herida antes o después del desbridamiento **no sirven**: no predicen la infección.",
-      "pie_nodo": "¿Cómo queda la herida al terminar el desbridamiento?",
+      "pie_nodo": "¿Qué permite la extremidad al terminar el desbridamiento?",
       "opciones": [
         {
-          "texto": "Se puede cubrir en el mismo acto",
+          "texto": "Herida que se puede cubrir en el mismo acto",
           "siguiente_nodo": "trat_cobertura",
-          "color": "verde",
           "descripcion": "Cierre primario o colgajo"
         },
         {
-          "texto": "No se puede cubrir aún",
-          "siguiente_nodo": "trat_temporal",
-          "color": "naranja"
+          "texto": "Herida que aún no se puede cubrir",
+          "siguiente_nodo": "trat_temporal"
         },
         {
-          "texto": "La extremidad no es salvable",
-          "siguiente_nodo": "trat_amputacion",
-          "color": "rojo"
+          "texto": "Extremidad no salvable",
+          "siguiente_nodo": "trat_amputacion"
         }
       ],
       "referencias": [
@@ -2016,28 +2166,14 @@
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
           "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "El desguantamiento circunferencial no es viable",
-          "paginas": "25",
-          "texto": "Thrombosis of the subcutaneous veins usually indicates the need to excise the overlying skin. 3. Circumferentially degloved skin is not viable.",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
         }
       ]
     },
     "trat_temporal": {
-      "evidencia": {
-        "fuerza": "fuerte",
-        "certeza": "alta",
-        "fuente": "AAOS 2022",
-        "texto": "AAOS 2022: tras fijar una fractura abierta, la presión negativa no ofrece ventaja frente a los apósitos sellados; recomendación fuerte, calidad alta."
-      },
       "tipo": "pregunta",
       "titulo": "Estabilizar con fijador externo y cubrir de forma temporal",
-      "texto": "- Poner un **fijador externo** puente estable si no se fija ni se cubre en el primer acto.\n- Cubrir con un apósito **no adherente** que no **deseque** la herida y cambiarlo **lo menos** posible.\n- La **presión negativa** no reemplaza la **cobertura** definitiva.\n- Si se va a pasar a **fijación interna**, hacerlo en **3 días** como mucho.",
+      "texto": "- Poner un fijador externo puente **estable**.\n- Cubrir con un apósito **no adherente** que no **deseque** la herida y cambiarlo **lo menos** posible.\n- Si se va a pasar a **fijación interna**, hacerlo en **3 días** como mucho.",
+      "nota_adicional": "No usar la **presión negativa** como sustituto de la **cobertura definitiva**: prolongarla no rebaja lo que la herida **necesita**.",
       "referencias": [
         {
           "titulo": "Fijador externo puente si no se cubre",
@@ -2106,7 +2242,7 @@
           "titulo": "Fijador externo puente",
           "descripcion": "Pierna con fijador externo y apósito mientras espera la cobertura.",
           "info": "{#FDE047:Elipse amarilla}: los **clavos** en el hueso. {#22D3EE:Elipse cian}: la **barra** que puentea la fractura y la mantiene estable. {#E11D74:Elipse rosa}: los **dedos**, donde se revisan color, llenado y sensibilidad en cada control.",
-          "en_texto": "puente estable",
+          "en_texto": "fijador externo puente",
           "referencias": [
             {
               "titulo": "Fijador externo puente si no se cubre",
@@ -2131,16 +2267,10 @@
       ]
     },
     "trat_cobertura": {
-      "evidencia": {
-        "fuerza": "moderada",
-        "certeza": "moderada",
-        "fuente": "AAOS 2022",
-        "texto": "AAOS 2022: se sugiere cubrir la herida antes de 7 días desde el trauma; recomendación moderada, calidad moderada."
-      },
       "tipo": "pregunta",
       "titulo": "Fijar y cubrir el hueso de forma definitiva en 72 horas",
       "contexto": "Cubrir **pronto** con tejido bien irrigado baja la **infección** y la falla del **colgajo**.",
-      "texto": "- Cubrir en el **mismo acto** del desbridamiento o antes de **72 horas** del trauma.\n- Si se usa **fijación interna**, cubrir en el **mismo** tiempo quirúrgico.\n- Cerrar la herida sólo si no hay contaminación **grosera** y lo deciden **ortopedia** y **plástica** juntos.\n- Al inducir la anestesia, dar la dosis única de la fase 2 de **antibiótico** (los fármacos).",
+      "texto": "- Cubrir en el **mismo acto** del desbridamiento si se puede.\n- Si se usa **fijación interna**, cubrir en el **mismo** tiempo quirúrgico.\n- Cerrar la herida sólo si no hay contaminación **grosera** y lo deciden **ortopedia** y **plástica** juntos.\n- Al inducir la anestesia, dar la segunda fase de antibiótico: **teicoplanina** y **gentamicina** en dosis única (los fármacos).",
       "farmacos": [
         {
           "nombre": "Teicoplanina (fase 2)",
@@ -2153,6 +2283,7 @@
           "dosis": "**3 mg/kg** IV, dosis única",
           "pauta": "Con la teicoplanina, si pasaron más de **16 horas** desde la última dosis. Después, **sin más** antibiótico.",
           "paginas": "6",
+          "nota": "Por el peso **real**; si supera en más del **20 %** el peso ideal, usar el peso de **dosificación**.",
           "por_kg": {
             "cantidad": 3,
             "unidad": "mg"
@@ -2161,7 +2292,7 @@
       ],
       "burbujas": [
         {
-          "en_texto": "fase 2",
+          "en_texto": "segunda fase de antibiótico",
           "titulo": "¿Por qué una segunda fase de antibiótico?",
           "texto": "Las infecciones **profundas** de la IIIB las causan sobre todo gérmenes del **hospital**, resistentes a la profilaxis inicial; esta dosis los **cubre** al cerrar.",
           "referencias": [
@@ -2182,9 +2313,14 @@
           "asunto": "Plazo de la cobertura definitiva",
           "posturas": [
             {
-              "fuente": "BOA/BAPRAS 2020 y NICE NG37",
+              "fuente": "BOA/BAPRAS 2020",
               "dice": "En el mismo acto o antes de **72 horas**.",
               "paginas": "57"
+            },
+            {
+              "fuente": "NICE NG37",
+              "dice": "En el mismo acto o antes de **72 horas**.",
+              "paginas": "13"
             },
             {
               "fuente": "AAOS 2022",
@@ -2192,7 +2328,7 @@
               "paginas": "8"
             }
           ],
-          "nota": "BOA y NICE exigen cubrir en **la mitad** del tiempo."
+          "nota": "BOA y NICE exigen cubrir en **menos de la mitad** del tiempo."
         }
       ],
       "referencias": [
@@ -2278,6 +2414,15 @@
           "url": "https://academic.oup.com/book/29872"
         },
         {
+          "titulo": "Gentamicina por el peso real",
+          "paginas": "5",
+          "texto": "Gentamicin dosing is based on the patient's actual body weight. If the patient's actual weight is more than 20% above ideal body weight (IBW)",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
           "titulo": "Cobertura antes de 7 días",
           "paginas": "8",
           "texto": "Wound Coverage Wound coverage fewer than 7 days from injury date is suggested. Quality of Evidence: Moderate",
@@ -2285,15 +2430,6 @@
           "anio": "2022",
           "cita": "American Academy of Orthopaedic Surgeons, Major Extremity Trauma Research Consortium. Prevention of Surgical Site Infections After Major Extremity Trauma: Evidence-Based Clinical Practice Guideline. Rosemont: AAOS; 2022.",
           "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/dod/ssitrauma/ssitraumacpg.pdf#page=8"
-        },
-        {
-          "titulo": "Antibiótico local",
-          "paginas": "7",
-          "texto": "local antibiotic prophylactic strategies, such as vancomycin powder, tobramycin- impregnated beads, or gentamicin-covered nails, may be beneficial.",
-          "fuente": "AAOS 2022",
-          "anio": "2022",
-          "cita": "American Academy of Orthopaedic Surgeons, Major Extremity Trauma Research Consortium. Prevention of Surgical Site Infections After Major Extremity Trauma: Evidence-Based Clinical Practice Guideline. Rosemont: AAOS; 2022.",
-          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/dod/ssitrauma/ssitraumacpg.pdf#page=7"
         }
       ],
       "opciones": [
@@ -2301,103 +2437,74 @@
           "texto": "Fijada y cubierta",
           "siguiente_nodo": "nodo_seguimiento"
         }
-      ],
-      "media": [
-        {
-          "recurso": "fx_fases_antibiotico.jpg",
-          "titulo": "Las dos fases del antibiótico",
-          "descripcion": "Fase 1 desde la llegada, gentamicina al desbridar y fase 2 al cubrir.",
-          "info": "{#4F8CF6:Azul}: la **fase 1**, de la llegada a **24 horas** tras el desbridamiento. {#F2A23A:Ámbar}: **gentamicina 3 mg/kg** al inducir la anestesia del desbridamiento. {#8B5CF6:Morado}: la **fase 2**, teicoplanina **800 mg** y gentamicina al **fijar y cubrir**; después, **ningún** antibiótico más.",
-          "en_texto": "dosis única",
-          "referencias": [
-            {
-              "titulo": "Primera línea: amoxicilina-clavulánico o cefalosporina",
-              "paginas": "5",
-              "texto": "First line: (a) co-amoxiclav (1.2 g) 8-hourly intravenously (iv) or (b) an intravenous cephalosporin, e.g. ceftriaxone 2 g daily.",
-              "fuente": "BOA/BAPRAS 2020",
-              "anio": "2020",
-              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-              "url": "https://academic.oup.com/book/29872"
-            },
-            {
-              "titulo": "Fase 1: 24 horas tras el desbridamiento",
-              "paginas": "6",
-              "texto": "Treatment with antibiotics after wound excision (phase 1) should continue for 24 hours.",
-              "fuente": "BOA/BAPRAS 2020",
-              "anio": "2020",
-              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-              "url": "https://academic.oup.com/book/29872"
-            },
-            {
-              "titulo": "Gentamicina al inducir la anestesia del primer desbridamiento",
-              "paginas": "5",
-              "texto": "At the first excision of the wound, on induction of anaesthesia, a single dose of gentamicin 3 mg/kg",
-              "fuente": "BOA/BAPRAS 2020",
-              "anio": "2020",
-              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-              "url": "https://academic.oup.com/book/29872"
-            },
-            {
-              "titulo": "Fase 2: dosis única al fijar y cubrir",
-              "paginas": "6",
-              "texto": "At the time of definitive skeletal stabilisation and definitive soft tissue coverage the patient should receive a single intravenous dose at induction of a glycopeptide, e.g. teicoplanin 800 mg",
-              "fuente": "BOA/BAPRAS 2020",
-              "anio": "2020",
-              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-              "url": "https://academic.oup.com/book/29872"
-            },
-            {
-              "titulo": "Fase 2: cubrir los gérmenes del hospital",
-              "paginas": "6",
-              "texto": "This is to provide cover for organisms selected out from initial prophylaxis and for nosocomial pathogens (13). No further postoperative antibiotics are required.",
-              "fuente": "BOA/BAPRAS 2020",
-              "anio": "2020",
-              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-              "url": "https://academic.oup.com/book/29872"
-            }
-          ]
-        }
       ]
     },
     "trat_amputacion": {
       "tipo": "pregunta",
       "titulo": "Decidir la amputación en equipo, no con una escala",
       "contexto": "La amputación **primaria** da resultados a largo plazo **parecidos** a los del salvamento: es una **reconstrucción**.",
-      "texto": "- Amputar **de urgencia** en las indicaciones de la lista.\n- Fuera de ellas, decidir entre **ortopedia**, **plástica**, rehabilitación, el **paciente** y su familia.\n- No decidir con una **escala** de gravedad: el **MESS** sólo orienta.\n- Hacer la amputación primaria **diferida** antes de **72 horas**.\n- Conservar la mayor **longitud** del muñón; no amputar en **guillotina**.",
+      "texto": "- Amputar **de urgencia** en las indicaciones de la lista; si el paciente está **inconsciente**, lo deciden **dos especialistas**.\n- Fuera de la urgencia, decidir en **equipo** con el **paciente**: el MESS sólo orienta.\n- Si se decide amputar fuera de la urgencia (**amputación primaria diferida**), hacerlo antes de **72 horas**.\n- Conservar la mayor **longitud** del muñón; no amputar en **guillotina**.",
       "checklist": {
         "titulo": "Amputación inmediata",
         "items": [
           "**Sangrado** incontrolable que amenaza la vida",
           "Paciente **inestable** en el que salvar la extremidad pone en riesgo su vida",
+          "Amputación traumática **casi completa**",
           "Isquemia **caliente** de más de **4-6 horas**",
-          "**Aplastamiento** extenso de la tibia y el **pie** del mismo lado",
-          "Extremidad **no salvable** según el equipo ortoplástico"
+          "**Aplastamiento** extenso de la tibia y el **pie** del mismo lado"
         ]
       },
-      "nota_adicional": "La **anestesia plantar** al llegar no basta para amputar: se debe **ver** el nervio en la cirugía.",
+      "nota_adicional": "La **anestesia plantar** al llegar no basta para amputar: puede requerir **ver** el nervio en la cirugía.",
+      "burbujas": [
+        {
+          "en_texto": "el MESS sólo orienta",
+          "titulo": "¿Qué es el MESS?",
+          "texto": "Suma la **energía** de la lesión, la **isquemia**, el choque y la edad. En la serie de Johansen, **7 o más** acompañó a **todas** las amputaciones, pero ninguna escala sirve para **decidir** la amputación.",
+          "referencias": [
+            {
+              "titulo": "Qué mide el MESS",
+              "paginas": "568",
+              "texto": "MESS (Mangled Extremity Severity Score) is a simple rating scale for lower extremity trauma, based on skeletal/soft-tissue damage, limb ischemia, shock, and age.",
+              "fuente": "Johansen 1990",
+              "anio": "1990",
+              "cita": "Johansen K, Daines M, Howey T, Helfet D, Hansen ST Jr. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma 1990;30(5):568-73.",
+              "url": "https://doi.org/10.1097/00005373-199005000-00007"
+            },
+            {
+              "titulo": "MESS de 7 o más",
+              "paginas": "570",
+              "texto": "Notably, in both the retrospective study and the prospective trial, all salvaged limbs had scores of 6 or less, and all amputated limbs, 7 or more.",
+              "fuente": "Johansen 1990",
+              "anio": "1990",
+              "cita": "Johansen K, Daines M, Howey T, Helfet D, Hansen ST Jr. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma 1990;30(5):568-73.",
+              "url": "https://doi.org/10.1097/00005373-199005000-00007"
+            },
+            {
+              "titulo": "No decidir con una escala",
+              "paginas": "111",
+              "texto": "is based on a careful multidisciplinary analysis of both injury and patient variables and should not be based on an injury severity score tool.",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "No decidir el salvamento con una escala",
+              "paginas": "12",
+              "texto": "Do not base the decision whether to perform limb salvage or amputation on an injury severity tool score.",
+              "fuente": "NICE NG37",
+              "anio": "2022",
+              "cita": "National Institute for Health and Care Excellence. Fractures (complex): assessment and management (NG37). Londres: NICE; 2016, actualizada en 2022.",
+              "url": "https://www.nice.org.uk/guidance/ng37/resources/fractures-complex-assessment-and-management-pdf-1837397402053#page=12"
+            }
+          ]
+        }
+      ],
       "enlaces": [
         {
           "texto": "Calcular el MESS",
           "tipo": "calculadora",
           "calculadora_objetivo": "https://raw.githubusercontent.com/cosmicalotter/assets-medly/main/data/calculadoras/mess.json"
-        }
-      ],
-      "discrepancias": [
-        {
-          "asunto": "Papel del MESS",
-          "posturas": [
-            {
-              "fuente": "Johansen 1990",
-              "dice": "Un MESS de **7 o más** predijo la amputación en **todos** los casos de su serie.",
-              "paginas": "570"
-            },
-            {
-              "fuente": "NICE NG37 y BOA/BAPRAS 2020",
-              "dice": "No basar la decisión en una **escala** de gravedad: ninguna se **validó** en un estudio prospectivo.",
-              "paginas": "12"
-            }
-          ],
-          "nota": "El MESS **orienta**; la decisión la toma el **equipo** con el paciente."
         }
       ],
       "referencias": [
@@ -2447,6 +2554,15 @@
           "url": "https://academic.oup.com/book/29872"
         },
         {
+          "titulo": "Amputación traumática casi completa",
+          "paginas": "112",
+          "texto": "Incomplete traumatic amputation involving almost complete severance of the limb, often accompanied by extensive injury to the distal segment, requires prompt surgical completion of the amputation.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
           "titulo": "Amputación de urgencia",
           "paginas": "12",
           "texto": "a limb is salvageable but attempted preservation would pose an unacceptable risk to the person's life, or • a limb is deemed unsalvageable after orthoplastic assessment.",
@@ -2459,6 +2575,15 @@
           "titulo": "Isquemia caliente de más de 4 a 6 horas o aplastamiento extenso",
           "paginas": "111",
           "texto": "an avascular limb with a warm ischaemia time greater than 4–6 hours; c) extensive crush injuries, particularly involving both the tibia and the ipsilateral foot.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
+          "titulo": "Amputar al inconsciente: lo deciden dos especialistas",
+          "paginas": "95",
+          "texto": "Where the patient is unconscious and a primary amputation must be performed in order to preserve life, the decision should be made by two consultants",
           "fuente": "BOA/BAPRAS 2020",
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
@@ -2499,24 +2624,6 @@
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
           "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "Qué mide el MESS",
-          "paginas": "568",
-          "texto": "MESS (Mangled Extremity Severity Score) is a simple rating scale for lower extremity trauma, based on skeletal/soft-tissue damage, limb ischemia, shock, and age.",
-          "fuente": "Johansen 1990",
-          "anio": "1990",
-          "cita": "Johansen K, Daines M, Howey T, Helfet D, Hansen ST Jr. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma 1990;30(5):568-73.",
-          "url": "https://doi.org/10.1097/00005373-199005000-00007"
-        },
-        {
-          "titulo": "MESS de 7 o más",
-          "paginas": "570",
-          "texto": "Notably, in both the retrospective study and the prospective trial, all salvaged limbs had scores of 6 or less, and all amputated limbs, 7 or more.",
-          "fuente": "Johansen 1990",
-          "anio": "1990",
-          "cita": "Johansen K, Daines M, Howey T, Helfet D, Hansen ST Jr. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma 1990;30(5):568-73.",
-          "url": "https://doi.org/10.1097/00005373-199005000-00007"
         }
       ],
       "opciones": [
@@ -2551,23 +2658,24 @@
     "seg_vigilancia": {
       "tipo": "pregunta",
       "titulo": "Vigilar la extremidad y prevenir las complicaciones",
-      "texto": "- Revisar y **anotar** pulsos, motor y sensibilidad en cada **control**.\n- En la fractura de **tibia**, vigilar el síndrome **compartimental** durante **48 horas** tras el trauma o la fijación.\n- Dar **tromboprofilaxis** con heparina de **bajo peso molecular**, salvo sangrado o **coagulopatía**.\n- Mantener la glucosa por debajo de **125 mg/dL** e invitar a dejar el **tabaco** y el **alcohol**: aumentan la infección.\n- En el **anciano**, pedir valoración **ortogeriátrica** desde el ingreso.",
-      "pie_nodo": "¿Cómo evoluciona la extremidad?",
+      "texto": "- Revisar y **anotar** pulsos, motor y sensibilidad de forma **repetida**, comparando con el control anterior.\n- En la fractura de **tibia**, vigilar el síndrome **compartimental** durante **48 horas** tras el trauma o la fijación.\n- Dar **tromboprofilaxis** con heparina de **bajo peso molecular**, salvo sangrado o **coagulopatía**.\n- Vigilar la **glucosa**: por encima de **125 mg/dL** tras la cirugía aumenta la **infección**.\n- Informar que el **tabaco** y el consumo alto de **alcohol** aumentan la infección.\n- En el **anciano**, pedir valoración **ortogeriátrica** desde el ingreso.",
+      "pie_nodo": "¿Qué signos tiene la extremidad en este control?",
       "opciones": [
         {
-          "texto": "Bien: sin dolor desproporcionado ni signos de infección",
-          "siguiente_nodo": "seg_alta",
-          "color": "verde"
+          "texto": "Sin signos de alarma tras las 48 horas",
+          "siguiente_nodo": "seg_alta"
+        },
+        {
+          "texto": "Sin signos de alarma, aún dentro de las 48 horas",
+          "siguiente_nodo": "seg_vigilancia"
         },
         {
           "texto": "Dolor desproporcionado, parestesias o dolor al estirar",
-          "siguiente_nodo": "seg_compartimental",
-          "color": "rojo"
+          "siguiente_nodo": "seg_compartimental"
         },
         {
           "texto": "Fiebre, secreción, enrojecimiento o herida que no cierra",
-          "siguiente_nodo": "seg_infeccion",
-          "color": "naranja"
+          "siguiente_nodo": "seg_infeccion"
         }
       ],
       "referencias": [
@@ -2579,6 +2687,15 @@
           "anio": "2022",
           "cita": "National Institute for Health and Care Excellence. Fractures (complex): assessment and management (NG37). Londres: NICE; 2016, actualizada en 2022.",
           "url": "https://www.nice.org.uk/guidance/ng37/resources/fractures-complex-assessment-and-management-pdf-1837397402053#page=8"
+        },
+        {
+          "titulo": "Examen neurovascular repetido y documentado",
+          "paginas": "1",
+          "texto": "Clinical examination of the neurological and vascular status must be thorough, performed repeatedly, and documented, particularly after an intervention has taken place.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
         },
         {
           "titulo": "Documentar el estado neurovascular de ambas extremidades",
@@ -2642,15 +2759,6 @@
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
           "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "Fractura por fragilidad: muchas tipo III",
-          "paginas": "141",
-          "texto": "Despite the low- energy mechanism, there is a high incidence of Gustilo–Anderson III (predominantly IIIA) injuries",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
         }
       ]
     },
@@ -2659,9 +2767,9 @@
       "chips": [
         "Urgente"
       ],
-      "titulo": "Confirmar y descomprimir el síndrome compartimental",
-      "contexto": "Es una **emergencia**: esperar las cinco P (dolor, palidez, parestesias, **sin pulso**, parálisis) lleva a un diagnóstico **tardío**.",
-      "texto": "- Sospecharlo por la **clínica** (la lista): más hallazgos, más **probable**.\n- Si no se puede explorar (inconsciente, **bloqueo** nervioso), medir la **presión** compartimental.\n- Confirmar con la presión de perfusión **menor de 30 mmHg** durante **2 horas**.\n- Liberar los **cuatro** compartimentos de la pierna con **dos incisiones**.\n- Cubrir la fasciotomía con **injerto** antes de **72 horas**.",
+      "titulo": "Confirmar el síndrome compartimental",
+      "contexto": "Esperar a que falte el **pulso** o haya **parálisis** lleva a un diagnóstico **tardío**.",
+      "texto": "- Sospecharlo por la **clínica** (la lista): cuantos más hallazgos tenga, más **probable** es.\n- Si no se puede explorar (**inconsciente**, **bloqueo** nervioso), medir la presión del compartimento.\n- Confirmarlo si la presión de perfusión es **menor de 30 mmHg** durante **2 horas**.\n- Si hay **duda**, repetir la valoración: las mediciones **seriadas** ayudan.",
       "checklist": {
         "titulo": "Clínica del síndrome compartimental",
         "items": [
@@ -2698,6 +2806,18 @@
               "url": "https://academic.oup.com/book/29872"
             }
           ]
+        }
+      ],
+      "pie_nodo": "¿Se confirma el síndrome compartimental?",
+      "opciones": [
+        {
+          "texto": "Sí: clínica clara o perfusión menor de 30 mmHg por 2 horas",
+          "siguiente_nodo": "seg_fasciotomia"
+        },
+        {
+          "texto": "No: perfusión de 30 mmHg o más y clínica dudosa",
+          "siguiente_nodo": "seg_vigilancia",
+          "contexto": "- Se debe seguir **valorando** la extremidad de forma **seriada** hasta aclarar la duda."
         }
       ],
       "referencias": [
@@ -2756,6 +2876,63 @@
           "url": "https://academic.oup.com/book/29872"
         },
         {
+          "titulo": "Valoraciones seriadas ante la duda",
+          "paginas": "103",
+          "texto": "Accurate diagnosis of the condition relies of the collation of clinical features and intracompartmental pressure measurements. Serial assessments can help establish the diagnosis when there is uncertainty.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        }
+      ],
+      "media": [
+        {
+          "recurso": "fx_compartimento.gif",
+          "titulo": "Síndrome compartimental",
+          "descripcion": "La presión del compartimento sube, la perfusión cae y la fasciotomía la recupera.",
+          "info": "{#4F8CF6:Barra azul}: la presión **diastólica**. {#64748B:Barra gris}: la del compartimento, que sube con el edema. La diferencia es la **presión de perfusión**: por debajo de **30 mmHg** durante **2 horas**, {#EF5454:en rojo}, confirma el diagnóstico; la fasciotomía la devuelve a {#2FB36D:verde}.",
+          "en_texto": "medir la presión del compartimento",
+          "referencias": [
+            {
+              "titulo": "Presión de perfusión menor de 30 mmHg por 2 horas",
+              "paginas": "103",
+              "texto": "is a perfusion pressure (diastolic blood pressure— intracompartmental pressure) of less than 30 mmHg for 2 consecutive hours.",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            },
+            {
+              "titulo": "Liberar los cuatro compartimentos",
+              "paginas": "103",
+              "texto": "All four compartments are to be released adequately to enable extrusion of enlarged muscle.",
+              "fuente": "BOA/BAPRAS 2020",
+              "anio": "2020",
+              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+              "url": "https://academic.oup.com/book/29872"
+            }
+          ]
+        }
+      ]
+    },
+    "seg_fasciotomia": {
+      "tipo": "pregunta",
+      "chips": [
+        "Urgente"
+      ],
+      "titulo": "Liberar los cuatro compartimentos de inmediato",
+      "texto": "- Llevar al **quirófano** sin demora: es una **emergencia** quirúrgica.\n- Liberar los **cuatro** compartimentos de la pierna y resecar el músculo **no viable**.\n- Cubrir la fasciotomía con **injerto** de piel en malla de inmediato o antes de **72 horas**.",
+      "referencias": [
+        {
+          "titulo": "El síndrome compartimental es una emergencia",
+          "paginas": "103",
+          "texto": "Compartment syndrome is a surgical emergency and must be diagnosed and treated promptly.",
+          "fuente": "BOA/BAPRAS 2020",
+          "anio": "2020",
+          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
+          "url": "https://academic.oup.com/book/29872"
+        },
+        {
           "titulo": "Liberar los cuatro compartimentos",
           "paginas": "103",
           "texto": "All four compartments are to be released adequately to enable extrusion of enlarged muscle.",
@@ -2782,38 +2959,11 @@
       ],
       "media": [
         {
-          "recurso": "fx_compartimento.gif",
-          "titulo": "Síndrome compartimental",
-          "descripcion": "La presión del compartimento sube, la perfusión cae y la fasciotomía la recupera.",
-          "info": "{#4F8CF6:Barra azul}: la presión **diastólica**. **Barra gris**: la del compartimento, que sube con el edema. La diferencia es la **presión de perfusión**: por debajo de **30 mmHg** durante **2 horas**, {#EF5454:en rojo}, confirma el diagnóstico; la fasciotomía la devuelve a {#2FB36D:verde}.",
-          "en_texto": "Confirmar con la",
-          "referencias": [
-            {
-              "titulo": "Presión de perfusión menor de 30 mmHg por 2 horas",
-              "paginas": "103",
-              "texto": "is a perfusion pressure (diastolic blood pressure— intracompartmental pressure) of less than 30 mmHg for 2 consecutive hours.",
-              "fuente": "BOA/BAPRAS 2020",
-              "anio": "2020",
-              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-              "url": "https://academic.oup.com/book/29872"
-            },
-            {
-              "titulo": "Liberar los cuatro compartimentos",
-              "paginas": "103",
-              "texto": "All four compartments are to be released adequately to enable extrusion of enlarged muscle.",
-              "fuente": "BOA/BAPRAS 2020",
-              "anio": "2020",
-              "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-              "url": "https://academic.oup.com/book/29872"
-            }
-          ]
-        },
-        {
           "recurso": "fx_fasciotomia.jpg",
           "titulo": "Fasciotomía y su cobertura",
           "descripcion": "La fascia abierta en el quirófano y la herida ya cubierta con injerto.",
           "info": "{#FDE047:Elipse amarilla}: la **fascia** abierta, que deja salir el músculo hinchado. {#22D3EE:Elipse cian}: el **injerto en malla** que cubre la herida de la fasciotomía, de inmediato o antes de **72 horas**.",
-          "en_texto": "Liberar los",
+          "en_texto": "Cubrir la fasciotomía",
           "referencias": [
             {
               "titulo": "Liberar los cuatro compartimentos",
@@ -2840,31 +2990,13 @@
     "seg_infeccion": {
       "tipo": "pregunta",
       "titulo": "Reconocer la infección según el momento y tratarla en equipo",
-      "contexto": "La infección es la complicación **mayor** más común de la fractura abierta.",
-      "texto": "- Ubicarla por el **tiempo** desde la cirugía (la tabla).\n- Estudiarla, si el paciente está **estable**, tras suspender el antibiótico: **hemocultivos** si hay fiebre, radiografías y muestras **profundas**.\n- Tratarla con **desbridamiento** y antibiótico según el **cultivo**.\n- Retirar el material de **osteosíntesis**, salvo en la infección **temprana** por gérmenes poco virulentos.\n- Manejarla con **ortopedia**, plástica, **infectología** y radiología.",
-      "tabla": {
-        "titulo": "Infección tras la fractura abierta",
-        "columnas": [
-          "Momento",
-          "Cómo se presenta"
-        ],
-        "filas": [
-          [
-            "Temprana: menos de **2 semanas**",
-            "- Signos **clásicos**: hinchazón, enrojecimiento, dolor\n- Diagnóstico casi siempre **clínico**"
-          ],
-          [
-            "Retardada: **2-10 semanas**",
-            "- Signos **mixtos**\n- Gérmenes **menos virulentos**"
-          ],
-          [
-            "Tardía: más de **10 semanas**",
-            "- Signos **sutiles**, sin manifestaciones **sistémicas**\n- Gérmenes de **baja virulencia**"
-          ]
-        ],
-        "resaltar_primera_columna": true,
-        "en_texto": "la tabla"
-      },
+      "texto": "- Ubicarla según el tiempo desde la cirugía: cambian la **presentación** y los **gérmenes**.\n- Si el paciente está **estable**, suspender el antibiótico y después tomar:\n  - **Hemocultivos**, si hay fiebre.\n  - **Radiografías**.\n  - **Muestras profundas** de la herida.\n- Tratarla con **desbridamiento** y antibiótico según el **cultivo**.\n- Retirar el material de **osteosíntesis**, salvo en la infección **temprana** por gérmenes poco virulentos.\n- Manejarla con **ortopedia**, plástica, **infectología** y radiología.",
+      "enlaces": [
+        {
+          "texto": "Sepsis y choque séptico",
+          "archivo_objetivo": "https://raw.githubusercontent.com/cosmicalotter/assets-medly/main/data/Adultos/sepsis.json"
+        }
+      ],
       "referencias": [
         {
           "titulo": "La infección es la complicación más común",
@@ -2951,7 +3083,7 @@
           "titulo": "La infección según el momento",
           "descripcion": "Temprana, retardada y tardía: signos, gérmenes y qué hacer con el material.",
           "info": "{#EF5454:Rojo}: la **temprana**, antes de **2 semanas**, con signos clásicos. {#F07F3C:Naranja}: la **retardada**, de **2 a 10 semanas**. {#8B5CF6:Morado}: la **tardía**, después de **10 semanas**, sutil y sin fiebre; la radiografía busca el **aflojamiento** del material.",
-          "en_texto": "Ubicarla por el",
+          "en_texto": "según el tiempo desde la cirugía",
           "referencias": [
             {
               "titulo": "Infección temprana: menos de 2 semanas",
@@ -3005,7 +3137,8 @@
     "seg_alta": {
       "tipo": "pregunta",
       "titulo": "Preparar el alta y la rehabilitación",
-      "texto": "- Explicar la **recuperación funcional** esperada y la **rehabilitación**.\n- Aconsejar cuándo volver al **trabajo** y a **conducir**.\n- Enseñar a reconocer el síndrome **compartimental** en casa: **dolor** que no cede o adormecimiento.\n- Tras una amputación, hacer **revisión** ortoplástica por al menos **2 años**: la **cirugía de revisión** mejora el uso de la prótesis.",
+      "texto": "- Explicar la **recuperación funcional** esperada y la **rehabilitación**.\n- Aconsejar cuándo volver al **trabajo** y a **conducir**.\n- Enseñar a reconocer el síndrome **compartimental** en casa (**dolor** que no cede o adormecimiento) → **consultar de inmediato**.",
+      "nota_adicional": "Tras una **amputación**, mantener la revisión **ortoplástica** al menos **2 años**: la **cirugía de revisión** mejora el uso de la prótesis.",
       "referencias": [
         {
           "titulo": "Información sobre la recuperación",
@@ -3029,15 +3162,6 @@
           "titulo": "Revisión ortoplástica al menos 2 años",
           "paginas": "111",
           "texto": "Revision surgery can dramatically improve prosthetic use, limb function, and quality of life, and regular orthoplastic review should continue for at least 2 years.",
-          "fuente": "BOA/BAPRAS 2020",
-          "anio": "2020",
-          "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",
-          "url": "https://academic.oup.com/book/29872"
-        },
-        {
-          "titulo": "Factores de riesgo de amputación secundaria",
-          "paginas": "113",
-          "texto": "Risk factors for amputation included major soft tissue injury, compartment syndrome, an ischaemic time beyond 6 hours and age over 55 years.",
           "fuente": "BOA/BAPRAS 2020",
           "anio": "2020",
           "cita": "Eccles S, Handley B, Khan U, McFadyen I, Nanchahal J, Nayagam S, eds. Standards for the Management of Open Fractures. British Orthopaedic Association y British Association of Plastic, Reconstructive and Aesthetic Surgeons. Oxford: Oxford University Press; 2020.",

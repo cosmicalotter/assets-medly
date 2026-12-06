@@ -39,7 +39,7 @@ window.cuadro = function (i, n) {
   const barra = (x, v, c, r) => `<rect x="${x}" y="${base - v * esc}" width="54" height="${v * esc}" rx="7" fill="${c}"/>
     <text x="${x + 27}" y="${base - v * esc - 8}" text-anchor="middle" font-size="16" font-weight="900" fill="${c}">${Math.round(v)}</text>
     <text x="${x + 27}" y="${base + 20}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#374151">${r}</text>`;
-  const cDP = dP < 30 ? ROJO : dP < 40 ? AMBAR : VERDE;
+  const cDP = dP < 30 ? ROJO : VERDE;
   const panel = `<svg width="316" height="350" viewBox="0 0 316 350">
     <line x1="12" y1="${base - 30 * esc}" x2="296" y2="${base - 30 * esc}" stroke="${ROJO}" stroke-width="2" stroke-dasharray="6 5"/>
     <text x="247" y="${base - 30 * esc - 7}" text-anchor="start" font-size="12" font-weight="800" fill="${ROJO}">30 mmHg</text>
@@ -47,8 +47,8 @@ window.cuadro = function (i, n) {
     <line x1="10" y1="${base}" x2="242" y2="${base}" stroke="#94A3B8" stroke-width="2"/></svg>`;
   const estado = baja > 0.5 ? ["Descomprimido: la perfusión vuelve", VERDE]
     : corte > 0.3 ? ["Fasciotomía: abrir los cuatro compartimentos", TINTA]
-    : dP < 30 ? ["Perfusión menor de 30 mmHg: isquemia", ROJO]
-    : sube > 0.05 ? ["El edema sube la presión dentro de la fascia", AMBAR] : ["Presión normal en el compartimento", VERDE];
+    : dP < 30 ? ["Perfusión menor de 30 mmHg durante 2 horas: isquemia", ROJO]
+    : sube > 0.05 ? ["El edema sube la presión dentro de la fascia", TINTA] : ["Presión normal en el compartimento", VERDE];
   lienzo("Síndrome compartimental", "Presión de perfusión = presión arterial diastólica − presión del compartimento", `
     <div style="display:flex;gap:10px;align-items:center;justify-content:center">
       <svg width="340" height="370" viewBox="0 0 345 370">${corteSvg}</svg>${panel}</div>
