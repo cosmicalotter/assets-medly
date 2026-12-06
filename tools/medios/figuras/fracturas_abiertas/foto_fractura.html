@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script><script src="foto.js"></script></head><body><script>
+// GIF sobre foto real: fractura abierta de tibia de alta energía (آرمین, Wikimedia Commons, dominio público).
+// BOA/BAPRAS 2020 (valoración, pulsos, signos duros); MinSalud 2012 (no reintroducir el hueso); Gustilo y Anderson 1976.
+const M = [
+  { x: 690, y: 370, rx: 150, ry: 85, c: AMARILLO, t: "Extremos del hueso", ty: 262 },
+  { x: 560, y: 705, rx: 175, ry: 95, c: CIAN, t: "Músculo expuesto", tx: 300, ty: 845, ancla: "start" },
+];
+const NOTAS = [
+  [AMARILLO, "<b>Hueso</b> que sale por la herida: no se reintroduce"],
+  [CIAN, "Daño <b>extenso</b> de músculo: presumir un <b>tipo III</b>"],
+  ["transparent", "Palpar los <b>pulsos distales</b> y explorar motor y sensibilidad antes y después de alinear."],
+];
+window.cuadro = function (i, n) {
+  const t = n > 1 ? i / (n - 1) : 1;
+  const k = t < 0.15 ? 0 : t < 0.42 ? 1 : t < 0.7 ? 2 : 3;
+  fotos({
+    titulo: "Fractura abierta de alta energía",
+    sub: "Tibia con los extremos del hueso y el músculo expuestos",
+    paneles: [{ src: "fuentes/commons_Tibia_Shinbone_Shaft_Fracture.JPG", tam: [1280, 960], recorte: [140, 120, 1000, 760], marcas: M.slice(0, Math.min(k, 2)) }],
+    alto: 320,
+    notas: NOTAS.map((x, j) => (j < k ? x : ["transparent", "<span style='opacity:0'>" + x[1] + "</span>"])),
+    fuente: "Foto: آرمین, Wikimedia Commons, dominio público. Recortada y animada por Empirica. Fuentes: BOA/BAPRAS 2020; MinSalud 2012; Gustilo y Anderson 1976.",
+  });
+};
+window.cuadro(39, 40);
+</script></body></html>

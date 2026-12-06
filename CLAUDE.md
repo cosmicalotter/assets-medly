@@ -44,11 +44,12 @@ abrirse.
   una nota. Su entrada se queda en `indices/` para volver a enseñarlo con sólo
   quitar la llave. **Desocultar lo decide el dueño**: se le pregunta antes,
   aunque el algoritmo ya esté terminado. Hoy (6 de diciembre de 2026) hay
-  51 visibles. Adultos (35): patología biliar, crisis hiperglucémicas,
+  52 visibles. Adultos (36): patología biliar, crisis hiperglucémicas,
   atención del parto y distocias, cardiotocografía, anemia, lesión renal
   aguda, asma, ACV isquémico, ACV hemorrágico, cefalea, diabetes tipo 2,
   dengue, enfermedad renal crónica, EPOC, insuficiencia cardíaca,
-  hemorragia digestiva alta, exposición rábica y rabia, vacunación según
+  hemorragia digestiva alta, exposición rábica y rabia, fracturas abiertas
+  (`fracturas_abiertas.json`), vacunación según
   el PAI 2026, hemorragia posparto, hemorragias de la primera mitad del
   embarazo, hipertensión arterial, infección de vías urinarias, infecciones de piel
   y tejidos blandos (`infecciones_piel_tejidos_blandos.json`), neumonía adquirida
