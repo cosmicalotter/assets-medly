@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script><script src="tarjetas.js"></script></head><body><script>
+// Esquema de decisión: antibiótico empírico de la osteomielitis sin implante según el riesgo de SARM y de Pseudomonas (Spellberg 2022, WikiGuidelines).
+tarjetas("¿Qué empírico para la osteomielitis?", "Hueso periférico sin implante, mientras llega el cultivo", [
+  { c: AZUL, t: "Sin factores de riesgo", sub: "S. aureus y gramnegativos", filas: [
+    ["IV", "<b>Ceftriaxona</b>, con o sin vancomicina"],
+    ["Oral", "Trimetoprim-sulfametoxazol, <b>quinolona</b>, clindamicina o linezolid"],
+    ["Luego", "Ajustar al <b>cultivo</b>"]] },
+  { c: ROSA_C, t: "Riesgo de SARM", sub: "Añadir vancomicina", filas: [
+    ["Riesgo", "<b>Colonización</b> conocida, la de más peso"],
+    ["También", "SARM <b>previo</b> o contacto con servicios de salud"],
+    ["Sin ellos", "Con SARM <b>raro</b> en la zona, no cubrirlo"]] },
+  { c: NARANJA, t: "Riesgo de Pseudomonas", sub: "Cefepime en vez de ceftriaxona", filas: [
+    ["Riesgo", "Varios cursos de <b>antibiótico</b> o cultivo previo"],
+    ["También", "Herida con <b>gangrena</b> o cirugía reciente"],
+    ["Sin ellos", "No cubrirla de <b>rutina</b>"]] },
+], "<b style='color:#FCD34D'>Clindamicina y linezolid</b> no cubren gramnegativos: solos, sólo si se está seguro de que no los hay.",
+"Esquema de Empirica. Fuente: Spellberg B et al. JAMA Netw Open 2022;5:e2211321 (WikiGuidelines).");
+</script></body></html>

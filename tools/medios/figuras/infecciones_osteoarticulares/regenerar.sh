@@ -23,6 +23,7 @@ jpg foto_equipo "$D/oa_artroscopia_lca.jpg"
 jpg foto_protesis "$D/oa_rx_protesis.jpg"
 jpg foto_aflojamiento "$D/oa_aflojamiento.jpg"
 jpg foto_espaciador "$D/oa_espaciador.jpg"
+jpg foto_brodie "$D/oa_brodie.jpg"
 # Esquemas de decisión, de pasos y de datos
 jpg entidades "$D/oa_entidades.jpg"
 jpg ebjis "$D/oa_ebjis.jpg"
@@ -32,6 +33,10 @@ jpg biopsia "$D/oa_biopsia.jpg"
 jpg dair "$D/oa_dair.jpg"
 jpg duraciones "$D/oa_duraciones.jpg"
 jpg oral "$D/oa_via_oral.jpg"
+jpg biopsia_hueso "$D/oa_biopsia_hueso.jpg"
+jpg empirico_om "$D/oa_empirico_om.jpg"
+jpg oral_iv "$D/oa_oral_iv.jpg"
+jpg duracion_om "$D/oa_duracion_om.jpg"
 # GIF sobre imagen real, de flujo y de fisiología
 gif foto_rm "$D/oa_espondilodiscitis.gif" 30 220 3000 128
 gif columna "$D/oa_seis_semanas.gif" 40 200 3000 96
