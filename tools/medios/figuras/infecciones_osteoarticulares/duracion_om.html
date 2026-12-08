@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Gráfico de datos: duración del antibiótico en la osteomielitis sin implante según el control quirúrgico (Spellberg 2022, WikiGuidelines, tabla 4).
+const CIAN_A = "#0891B2", S = 6, X0 = 230, X1 = 650, xs = (s) => X0 + (X1 - X0) * s / S;
+const F = [
+  ["Sin implante", "Recomendación clara", [[0, 6, CIAN_A]], "Hasta 6 semanas"],
+  ["Hueso desbridado", "Revisión clínica: pueden bastar", [[0, 3, CIAN_A], [3, 4, tinte(CIAN_A, 45)]], "3-4 semanas"],
+  ["Resección total", "Revisión clínica", [[0, 5 / 7, VERDE]], "Nada o hasta 2-5 días"],
+];
+const fila = ([t, f, tramos, r], i) => {
+  const y = 26 + i * 96, fin = xs(tramos.at(-1)[1]);
+  return `<text x="0" y="${y + 22}" font-size="17" font-weight="800" fill="${TINTA}">${t}</text><text x="0" y="${y + 42}" font-size="13" fill="#6B7280">${f}</text>
+    ${tramos.map(([a, b, c]) => `<rect x="${xs(a)}" y="${y + 4}" width="${xs(b) - xs(a)}" height="40" rx="8" fill="${c}"/>`).join("")}
+    ${fin > 520 ? `<text x="${fin - 12}" y="${y + 30}" font-size="16" font-weight="800" fill="#fff" text-anchor="end">${r}</text>` : `<text x="${fin + 10}" y="${y + 30}" font-size="16" font-weight="800" fill="${TINTA}">${r}</text>`}`;
+};
+const eje = [0, 1, 2, 3, 4, 5, 6].map((s) => `<line x1="${xs(s)}" y1="14" x2="${xs(s)}" y2="302" stroke="#E5E7EB"/><text x="${xs(s)}" y="322" text-anchor="middle" font-size="13.5" fill="#6B7280">${s}</text>`).join("");
+lienzo("¿Cuánto dura el antibiótico?", "Osteomielitis de un hueso sin implante, con el foco controlado",
+  `<svg width="668" height="340" viewBox="0 0 668 340">${eje}${F.map(fila).join("")}<text x="${X1}" y="338" text-anchor="end" font-size="13.5" fill="#6B7280">semanas</text></svg>
+   <div style="display:flex;gap:8px">
+     <div class="item" style="background:#F7F8FA;flex:1"><b style="color:${CIAN_A}">■</b> <b>Foco controlado</b>: sin abscesos sin drenar de <b>2-3 cm</b> o más</div>
+     <div class="item" style="background:#F7F8FA;flex:1"><b style="color:${VERDE}">■</b> Tras resecar <b>todo</b> el hueso infectado, no pasar de <b>5 días</b></div></div>`,
+  "Gráfico de Empirica. Fuente: Spellberg B et al. JAMA Netw Open 2022;5:e2211321 (WikiGuidelines), tabla 4.");
+</script></body></html>
