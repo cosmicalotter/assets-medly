@@ -3,9 +3,9 @@
 const S = 26, X0 = 190, X1 = 650, xs = (s) => X0 + (X1 - X0) * s / S;
 const F = [
   ["Tras el DAIR", "EBJIS 2025", [[0, 1, ROJO], [1, 12, NARANJA]], "12 semanas"],
-  ["DAIR, cadera", "IDSA 2013", [[0, 2, ROJO], [2, 6, tinte(ROJO, 45)], [6, 13, AMBAR]], "3 meses"],
-  ["DAIR, rodilla", "IDSA 2013", [[0, 2, ROJO], [2, 6, tinte(ROJO, 45)], [6, 26, AMBAR]], "6 meses"],
-  ["Recambio en un tiempo", "IDSA 2013", [[0, 2, ROJO], [2, 6, tinte(ROJO, 45)], [6, 13, AMBAR]], "3 meses"],
+  ["DAIR, cadera", "IDSA 2013 · estafilococo", [[0, 2, ROJO], [2, 6, tinte(ROJO, 45)], [6, 13, AMBAR]], "3 meses"],
+  ["DAIR, rodilla", "IDSA 2013 · estafilococo", [[0, 2, ROJO], [2, 6, tinte(ROJO, 45)], [6, 26, AMBAR]], "6 meses"],
+  ["Recambio en un tiempo", "IDSA 2013 · estafilococo", [[0, 2, ROJO], [2, 6, tinte(ROJO, 45)], [6, 13, AMBAR]], "3 meses"],
   ["Prótesis retirada", "IDSA 2013", [[0, 4, AZUL], [4, 6, tinte(AZUL, 45)]], "4-6 semanas"],
 ];
 const fila = ([t, f, tramos, r], i) => {
@@ -18,8 +18,8 @@ const eje = [0, 4, 8, 12, 16, 20, 24].map((s) => `<line x1="${xs(s)}" y1="10" x2
 lienzo("¿Cuánto dura el antibiótico de la prótesis?", "Depende de si la prótesis se queda o se retira",
   `<svg width="668" height="340" viewBox="0 0 668 340">${eje}${F.map(fila).join("")}<text x="${X1}" y="326" text-anchor="end" font-size="13" fill="#6B7280" dx="14">sem</text></svg>
    <div style="display:flex;gap:8px;font-size:13px">
-     <div class="item" style="background:#F7F8FA;flex:1"><b style="color:${ROJO}">■</b> IV; lo claro, el rango (<b>2-6</b> sem)</div>
-     <div class="item" style="background:#F7F8FA;flex:1.6"><b style="color:${NARANJA}">■</b><b style="color:${AMBAR}">■</b> Vía oral; estafilococo: <b>rifampicina</b> más quinolona</div>
+     <div class="item" style="background:#F7F8FA;flex:1"><b style="color:${ROJO}">■</b> IV con <b>rifampicina</b> en el estafilococo; lo claro, el rango (<b>2-6</b> sem)</div>
+     <div class="item" style="background:#F7F8FA;flex:1.6"><b style="color:${NARANJA}">■</b><b style="color:${AMBAR}">■</b> Vía oral: <b>rifampicina</b> más quinolona</div>
      <div class="item" style="background:#F7F8FA;flex:1.3"><b style="color:${AZUL}">■</b> IV o <b>oral</b> que se absorba bien</div></div>`,
   "Gráfico de Empirica. Fuentes: Sigmund IK et al. J Bone Joint Infect 2025 (EBJIS); Osmon DR et al. Clin Infect Dis 2013 (IDSA).");
 </script></body></html>
