@@ -97,6 +97,7 @@ python3 tools/norma.py --vocabulario [<alg>] # español de España que se cuela 
 python3 tools/calculadoras.py [<escala>]     # calculadoras: errores y nota 0-100
 python3 tools/fuentes.py [<alg>]             # «Abrir fuente»: PDF sin #page, fuentes que no son PDF
 python3 tools/fuentes.py <alg> --url <pdf> --aplicar  # ancla cada cita en su página física
+python3 tools/recortes.py [--aplicar]        # recortes que no se pueden enseñar: los señala y los oculta
 node tools/medios/capturar.js …              # HTML → PNG o cuadros de GIF
 python3 tools/medios/armar_gif.py …          # cuadros → GIF
 ```
@@ -133,7 +134,11 @@ Firebase directamente, saltándose `indices/`.
    como la OMS, la OPS o la Revista Colombiana de Obstetricia) y con NICE, que
    sólo licencia el uso comercial en el Reino Unido. Sí llevan
    recorte las CC BY o CC BY-SA, el dominio público (CDC) y las del Gobierno
-   de Colombia (MinSalud). Detalle en `NORMA.md` §7.
+   de Colombia (MinSalud). Detalle en `NORMA.md` §7. **Los que había de
+   antes están ocultos, no borrados** (lo decidió el dueño el 23 de diciembre
+   de 2026): la llave se llama `imagen_evidencia_oculta`, que nada lee, y la
+   imagen sigue en su carpeta. No se vuelven a enseñar sin permiso escrito de
+   la guía; `tools/recortes.py` los cuenta, los oculta y los devuelve.
 7. Un marcador `TODO_EVIDENCIA:` / `TODO_IMG:` / `TODO_CALC_` / `TODO_LINK_`
    es trabajo pendiente, no un error: la app lo oculta. Se resuelve o se deja
    y se lista en el PR; nunca se rellena con algo inventado.

@@ -707,6 +707,9 @@ título no repite la pill y el texto no vuelve a decir el título.
   del Gobierno de Colombia (MinSalud, INS). Ante la duda, se mira la primera
   página del PDF: «© … Published by Elsevier», «All rights reserved» sin
   licencia CC, o una licencia con «NC» → sin recorte.
+  Los que ya había de esas guías van **ocultos** como
+  `imagen_evidencia_oculta` (diciembre de 2026): se dejan así, y antes del PR
+  `python3 tools/recortes.py` sale sin error.
 - **«Abrir fuente»: el PDF original, en la página exacta** (decidido con el
   dueño en noviembre de 2026). La app abre la `url` de cada referencia tal
   cual en el navegador, así que:
