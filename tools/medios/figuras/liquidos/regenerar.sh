@@ -27,3 +27,6 @@ png composicion "$D/liquidos_composicion.png"
 png glucosa "$D/liquidos_glucosa.png"
 png fases_iv "$D/liquidos_fases_iv.png"
 png neo_peso "$D/liquidos_neo_peso.png"
+# Dengue y quemaduras (diciembre de 2026)
+gif dengue_nino "$D/dengue_nino_escalones.gif" 6 1100 4500 64
+gif quemado "$D/quemado_dos_soluciones.gif" 26 260 4500 64

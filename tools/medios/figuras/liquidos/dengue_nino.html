@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Dengue en el niño: carga o bolo y bajada por escalones (OPS 2020, p. 12 y 14).
+const FILAS = [
+  { t: "Con signos de alarma", c: NARANJA, p: [["10 mL/kg", "en 1 h"], ["5-7", "2-4 h"], ["3-5", "2-4 h"], ["2-4", "24-48 h"]] },
+  { t: "En choque", c: ROJO, p: [["20 mL/kg", "en 15-30 min"], ["10", "1-2 h"], ["5-7", "4-6 h"], ["3-5", "2-4 h"], ["2-4", "24-48 h"]] },
+];
+const ALT = [136, 118, 102, 86, 74];
+function dibujar(k) { // k: pasos encendidos (0-5)
+  const filas = FILAS.map((f) => {
+    const corr = f.p.length === 4 ? [0, 2, 3, 4] : [0, 1, 2, 3, 4];
+    const cajas = f.p.map(([v, d], i) => {
+      const on = corr[i] < k, ya = corr[i] === k - 1;
+      return `<div style="flex:1;height:${ALT[corr[i]]}px;border-radius:10px;border:2px solid ${on ? f.c : "#CBD5E1"};background:${on ? tinte(f.c, ya ? 45 : 20) : "#F8FAFC"};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;color:${on ? "#1F2A37" : "#94A3B8"}">
+        <b style="font-size:${i ? 17 : 18}px">${v}${i ? "" : ""}</b><span style="font-size:12px">${i ? "mL/kg/h" : d}</span>${i ? `<span style="font-size:12px">${corr[i] < 4 || true ? d : ""}</span>` : ""}</div>`;
+    }).join("");
+    return `<div><div style="font-size:15px;font-weight:800;margin-bottom:5px;color:${f.c === ROJO ? "#B91C1C" : "#C2410C"}">${f.t}</div><div style="display:flex;gap:8px;align-items:flex-end;height:138px;border-bottom:2px solid #CBD5E1">${cajas}</div></div>`;
+  }).join("");
+  lienzo("Dengue: cargar y bajar por escalones", "Lactato de Ringer o solución salina 0,9 %, con control cada hora",
+    `<div style="display:flex;flex-direction:column;gap:14px">${filas}</div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="caja" style="background:${tinte(NARANJA, 12)};border:1px solid ${tinte(NARANJA, 45)}"><span><b>No mejora:</b> repetir la carga, hasta <b>3</b>; después, tratar como <b>choque</b>.</span></div>
+     <div class="caja" style="background:${tinte(ROJO, 10)};border:1px solid ${tinte(ROJO, 45)}"><span><b>Sigue en choque:</b> repetir el bolo, hasta <b>3</b>; después, <b>UCI</b> y vasoactivo.</span></div></div>`,
+    "Esquema. Fuente: OPS 2020, Algoritmos para el manejo clínico de los casos de dengue (p. 12 y 14).");
+}
+dibujar(5);
+window.cuadro = (i, n) => dibujar(n > 1 ? Math.round(5 * i / (n - 1)) : 5);
+</script></body></html>
