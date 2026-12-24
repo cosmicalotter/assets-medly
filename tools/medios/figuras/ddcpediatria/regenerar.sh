@@ -18,6 +18,10 @@ gif() { node tools/medios/capturar.js "$H/$1.html" "$TMP/$1" --cuadros "$3" >/de
 
 # Esquema propio animado
 gif edades "$D/ddc_edades.gif" 30 300 4000 64
+# Clasificación IHDI, en esquema propio
+png ihdi "$D/ddc_ihdi.png"
 # Imágenes de Commons, traducidas
 png foto_espectro "$D/ddc_espectro.png"
 jpg foto_eco "$D/ddc_ecografia.jpg"
+# Radiografía con grado IV de IHDI (Ismiarto 2019, CC BY)
+jpg foto_rx "$D/ddc_rx_ihdi4.jpg"

@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Clasificación IHDI: dónde cae el punto H respecto a las líneas de Hilgenreiner, Perkins y diagonal
+// (Narayanan 2015; Ismiarto 2019, CC BY; Pediatría 2022, p. 138). Cadera izquierda del paciente, en esquema: la pelvis queda a la izquierda del dibujo.
+const G = [
+  { g: "Grado I", c: VERDE, dx: -24, dy: 46, t: "<b>En la línea de Perkins o hacia dentro.</b> Cadera en su sitio; puede haber displasia." },
+  { g: "Grado II", c: AMBAR, dx: 20, dy: 54, t: "<b>Fuera de Perkins</b>, sin pasar la diagonal. Remitir de urgencia." },
+  { g: "Grado III", c: NARANJA, dx: 50, dy: 22, t: "<b>Fuera de la diagonal</b>, sin subir de Hilgenreiner. Remitir de urgencia." },
+  { g: "Grado IV", c: ROJO, dx: 38, dy: -30, t: "<b>Por encima de Hilgenreiner.</b> Remitir de urgencia." },
+];
+const AZ = "#2563EB", NA = "#EA580C", MO = "#7C3AED";
+function panel(p) {
+  const X = 84, Y = 104; // cruce de Hilgenreiner y Perkins; fuera = derecha
+  const hx = X + p.dx, hy = Y + p.dy;
+  return `<div style="border:2px solid ${tinte(p.c, 60)};border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+  <div style="background:${tinte(p.c, 22)};padding:4px 10px;font-weight:800;font-size:15px">${p.g}</div>
+  <svg width="100%" viewBox="0 0 162 236" style="flex:1;background:#fff">
+    <path d="M6,${Y - 4} Q36,${Y - 8} 48,${Y - 30} Q62,${Y - 60} ${X},${Y - 34} L${X + 6},${Y - 60} Q70,${Y - 92} 40,${Y - 96} L6,${Y - 92} Z" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>
+    <path d="M${hx - 21},${hy} L${hx + 21},${hy} L${hx + 17},${hy + 26} L${hx + 17},232 L${hx - 15},232 L${hx - 15},${hy + 26} Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+    <line x1="2" y1="${Y}" x2="160" y2="${Y}" stroke="${AZ}" stroke-width="2.6"/>
+    <line x1="${X}" y1="22" x2="${X}" y2="232" stroke="${NA}" stroke-width="2.6"/>
+    <line x1="${X}" y1="${Y}" x2="${X + 74}" y2="${Y + 74}" stroke="${MO}" stroke-width="2.6" stroke-dasharray="6 4"/>
+    <circle cx="${hx}" cy="${hy}" r="6.5" fill="${p.c}" stroke="#111827" stroke-width="2"/>
+    <text x="${hx}" y="${hy + 23}" font-size="14" font-weight="800" text-anchor="middle" fill="#111827">H</text>
+  </svg>
+  <div style="background:${tinte(p.c, 10)};padding:7px 9px;font-size:12px;line-height:1.3;min-height:80px">${p.t}</div></div>`;
+}
+const ley = [[AZ, "Hilgenreiner"], [NA, "Perkins"], [MO, "Diagonal a 45°"], ["#111827", "H: mitad del borde superior de la metáfisis del fémur"]]
+  .map(([c, t]) => `<span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600"><i style="width:18px;height:4px;border-radius:2px;background:${c}"></i>${t}</span>`).join("");
+lienzo("Clasificación IHDI de la radiografía", "Dónde cae el punto H del fémur respecto a tres líneas de la pelvis",
+  `<div style="display:flex;gap:16px;flex-wrap:wrap">${ley}</div><div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px">${G.map(panel).join("")}</div>`,
+  "Esquema propio. Fuentes: Narayanan 2015 (J Pediatr Orthop 35:478) e Ismiarto 2019 (Malays Orthop J 13(3):60).");
+</script></body></html>
