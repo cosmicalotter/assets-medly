@@ -3,7 +3,7 @@
   "version": "MinSalud 2026 · Res. 459/2012 · Medicina Legal 2025 · MinSalud PEP 2017 · CDC 2021",
   "descripcion": "En este algoritmo se aborda la atención en urgencias de la violencia sexual y de la sospecha de abuso en todas las edades: recepción, valoración, profilaxis, protección y seguimiento.",
   "especialidad": "Medicina de urgencias",
-  "actualizado": "Noviembre 2026",
+  "actualizado": "Diciembre 2026",
   "autores": [
     "Equipo Empirica"
   ],
@@ -36,6 +36,10 @@
         {
           "texto": "Seguimiento",
           "siguiente_nodo": "nodo_seguimiento"
+        },
+        {
+          "texto": "Situaciones especiales",
+          "siguiente_nodo": "nodo_situaciones"
         }
       ],
       "referencias": [
@@ -5369,6 +5373,616 @@
           "imagen_evidencia": "evidencia_violencia_sexual_pag50_paso_15_cierre_caso_2.png"
         }
       ]
+    },
+    "nodo_situaciones": {
+      "tipo": "pregunta",
+      "estilo": "rama",
+      "texto": "Situaciones especiales",
+      "pie_nodo": "¿Qué situación vas a atender?",
+      "opciones": [
+        {
+          "texto": "Sólo hubo tocamiento",
+          "siguiente_nodo": "sit_tocamiento",
+          "color": "turquesa",
+          "descripcion": "Contacto sexual sin penetración, con o sin ropa"
+        },
+        {
+          "texto": "Los dos son menores de 14 años",
+          "siguiente_nodo": "sit_menores",
+          "color": "naranja",
+          "descripcion": "La víctima y quien la agredió no han cumplido 14 años"
+        },
+        {
+          "texto": "Víctima de 14 años o más y agresor menor de 14",
+          "siguiente_nodo": "sit_agresor_menor",
+          "color": "morado",
+          "descripcion": "Quien agredió no ha cumplido 14 años"
+        }
+      ]
+    },
+    "sit_tocamiento": {
+      "tipo": "pregunta",
+      "titulo": "Atender el tocamiento como violencia sexual",
+      "texto": "- Atenderlo como **acto sexual** violento o abusivo: es violencia sexual **sin penetración**, y también **sobre la ropa**.\n- Hacer el **examen general**; decidir el **genital** según el relato y los hallazgos y, si no se hace, **registrar la razón**.\n- Tomar **frotis de la piel** donde hubo mordedura o **succión**.\n- No dar **PEP** para el VIH si el contacto fue sólo con **piel intacta**.",
+      "nota_adicional": "El tocamiento casi nunca deja **marcas**: un examen **normal** no lo descarta.",
+      "pie_nodo": "¿La víctima es menor de 18 años?",
+      "opciones": [
+        {
+          "texto": "Sí: niña, niño o adolescente",
+          "siguiente_nodo": "sit_tocamiento_reporte",
+          "color": "turquesa"
+        },
+        {
+          "texto": "No: adulto",
+          "siguiente_nodo": "nodo_proteccion",
+          "color": "azul"
+        }
+      ],
+      "enlaces": [
+        {
+          "texto": "Tomar las muestras",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "val_forense"
+        },
+        {
+          "texto": "Examen en niños",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "val_nna_examen"
+        }
+      ],
+      "referencias": [
+        {
+          "titulo": "Acto sexual violento o abusivo (MinSalud 2026)",
+          "paginas": "14",
+          "texto": "puede configurarse a partir de una o varias conductas coercitivas o abusivas, como roces o tocamientos de connotación sexual por fuera de las vías vaginal y anal",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=14",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag14_acto_sexual_violento_o_abusivo.png"
+        },
+        {
+          "titulo": "Sin desnudez también es violencia (MinSalud 2026)",
+          "paginas": "14",
+          "texto": "Conductas de connotación sexual que no necesariamente requieren desnudez.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=14",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag14_desnudez_tambien_violencia.png"
+        },
+        {
+          "titulo": "Cuándo no hace falta el examen genital (MinSalud 2026)",
+          "paginas": "49",
+          "texto": "será a criterio del profesional y en correlación con los hallazgos y el relato de la víctima definir la pertinencia de este o no",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=49",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag49_cuando_hace_falta_examen_genital.png"
+        },
+        {
+          "titulo": "Registrar por qué no se examinó (MinSalud 2026)",
+          "paginas": "49",
+          "texto": "En el caso de que no se realice el examen genital se debe registrar las razones de forma clara y especifica por las cuales no se llevó a cabo.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=49",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag49_registrar_examino.png"
+        },
+        {
+          "titulo": "Frotis de mordedura o succión (Medicina Legal 2025)",
+          "paginas": "136",
+          "texto": "Retire el material con un escobillón humedecido con 2-3 gotas de agua destilada estéril, pasando varias veces por el sitio de toma",
+          "fuente": "Medicina Legal 2025",
+          "anio": "2025",
+          "url": "https://www.medicinalegal.gov.co",
+          "cita": "Instituto Nacional de Medicina Legal y Ciencias Forenses. Procedimiento técnico basado en la evidencia para el abordaje forense y atención integral a víctimas de violencia sexual. Bogotá: INMLCF; 2025.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag136_frotis_mordedura_o_succion.png"
+        },
+        {
+          "titulo": "Piel intacta: PEP no recomendada (MinSalud PEP 2017)",
+          "paginas": "19",
+          "texto": "Cualquier tipo de exposición con fluidos no infectantes (2) •Exposiciones sobre piel intacta.",
+          "fuente": "MinSalud PEP 2017",
+          "anio": "2017",
+          "url": "https://www.saludcapital.gov.co/CTDLab/Publicaciones/2024/Prot_Ries_Bio-ITS-VIH-H.pdf#page=19",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo para la atención por exposición de riesgo biológico laboral o no laboral, ante las infecciones de transmisión sexual, el VIH, el VHB y el VHC. Bogotá: MinSalud; 2017.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag19_piel_intacta_pep_recomendada.png"
+        },
+        {
+          "titulo": "El tocamiento no deja marcas (AAP 2013)",
+          "paginas": "e562",
+          "texto": "Many types of molestation (eg, oral genital contact or fondling) leave no permanent scars or marks.",
+          "fuente": "AAP 2013",
+          "anio": "2013",
+          "url": "https://doi.org/10.1542/peds.2013-1741",
+          "cita": "Jenny C, Crawford-Jakubiak JE; Committee on Child Abuse and Neglect, American Academy of Pediatrics. The Evaluation of Children in the Primary Care Setting When Sexual Abuse Is Suspected. Pediatrics. 2013;132(2):e558-e567."
+        }
+      ]
+    },
+    "sit_tocamiento_reporte": {
+      "tipo": "pregunta",
+      "titulo": "Reportar el tocamiento a las autoridades",
+      "texto": "- Dar **aviso inmediato** a la **policía judicial** y al **ICBF**, aunque no haya penetración ni lesiones.\n- Denunciar dentro de las **24 h** siguientes a conocer el hecho.\n- Con una víctima **menor de 14 años**, reportarlo siempre: es **delito por la sola edad**, aunque diga que consintió.\n- Notificar el **evento 875** al SIVIGILA y codificar **T74.2** (actos sexuales).",
+      "burbujas": [
+        {
+          "en_texto": "delito por la sola edad",
+          "titulo": "¿Qué delito es?",
+          "texto": "El **artículo 209** del Código Penal lo llama **actos sexuales con menor de 14 años**: los distintos del acceso carnal, hechos con el niño, **en su presencia** o induciéndolo.",
+          "referencias": [
+            {
+              "titulo": "Actos sexuales con menor de 14 años (art. 209, Medicina Legal 2025)",
+              "paginas": "45",
+              "texto": "El que realizare actos sexuales diversos del acceso carnal con persona menor de catorce (14) años o en su presencia, o la induzca a prácticas sexuales",
+              "fuente": "Medicina Legal 2025",
+              "anio": "2025",
+              "url": "https://www.medicinalegal.gov.co",
+              "cita": "Instituto Nacional de Medicina Legal y Ciencias Forenses. Procedimiento técnico basado en la evidencia para el abordaje forense y atención integral a víctimas de violencia sexual. Bogotá: INMLCF; 2025.",
+              "imagen_evidencia": "evidencia_violencia_sexual_pag45_actos_sexuales_menor_14_anos.png"
+            }
+          ]
+        }
+      ],
+      "opciones": [
+        {
+          "texto": "Reporte hecho",
+          "siguiente_nodo": "nodo_seguimiento"
+        }
+      ],
+      "enlaces": [
+        {
+          "texto": "Valorar la salud mental",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prot_salud_mental"
+        },
+        {
+          "texto": "Rutas de protección",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prot_nna"
+        }
+      ],
+      "referencias": [
+        {
+          "titulo": "Aviso inmediato a policía e ICBF (MinSalud 2026)",
+          "paginas": "78",
+          "texto": "las Instituciones Prestadoras de Servicios están en la obligación de dar aviso inmediato a la policía judicial y al ICBF.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=78",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag78_momento_12_nna.png"
+        },
+        {
+          "titulo": "Denunciar en 24 horas (Ley 1146, art. 15)",
+          "paginas": "art. 15",
+          "texto": "el Estado y la sociedad tienen el deber de denunciar oportunamente a las autoridades competentes cualquier indicio o caso de abuso sexual contra niños, niñas y adolescentes dentro de las 24 horas siguientes al conocimiento del hecho",
+          "fuente": "Ley 1146/2007",
+          "anio": "2007",
+          "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1146_2007.html",
+          "cita": "Congreso de Colombia. Ley 1146 de 2007, por medio de la cual se expiden normas para la prevención de la violencia sexual y atención integral de los niños, niñas y adolescentes abusados sexualmente. Bogotá; 2007."
+        },
+        {
+          "titulo": "Toda conducta sexual en menores de 14 años es delito (MinSalud 2026)",
+          "paginas": "67",
+          "texto": "donde de acuerdo con lo que indica la ley penal, toda conducta sexual constituye un delito, por lo tanto, se presume la condición de víctima de violencia sexual",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=67",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag67_toda_conducta_sexual_menores_14.png"
+        },
+        {
+          "titulo": "Evento 875 (MinSalud 2026)",
+          "paginas": "86",
+          "texto": "La notificación del evento 875 es de OBLIGATORIO CUMPLIMIENTO en todo el territorio nacional.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=86",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag86_capitulo_iii_sivigila.png"
+        },
+        {
+          "titulo": "Código T74.2 (MinSalud 2026)",
+          "paginas": "83",
+          "texto": "por acceso canal abusivo, actos sexuales, acoso y violencias sexuales en niños, niñas y adolescentes se registran mediante el T74.2 Abuso sexual",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=83",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag83_capitulo_iii_rips_2.png"
+        }
+      ]
+    },
+    "sit_menores": {
+      "tipo": "pregunta",
+      "titulo": "Atender y proteger a los dos niños",
+      "contexto": "Por debajo de los **14 años** la ley presume **víctima** a todo niño en una conducta sexual y a ninguno lo juzga como **responsable penal**.",
+      "texto": "- Dar a la **víctima** la atención completa: valoración, **profilaxis** y salud mental.\n- Garantizar al **otro niño** el mismo acceso a **salud** y **protección**.\n- Hablar con cada uno **por separado**, con **preguntas abiertas**.\n- Explicar a las familias que el niño que agredió **no será juzgado** ni **privado de la libertad**.",
+      "nota_adicional": "Hay conductas sexuales **propias del desarrollo**; si la duda sigue, no **descartar** la sospecha sin una evaluación **especializada**.",
+      "opciones": [
+        {
+          "texto": "Los dos atendidos",
+          "siguiente_nodo": "sit_menores_reporte"
+        }
+      ],
+      "enlaces": [
+        {
+          "texto": "Valorar a la víctima",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "val_nna_anamnesis"
+        },
+        {
+          "texto": "Decidir la profilaxis",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "pro_tiempo"
+        }
+      ],
+      "referencias": [
+        {
+          "titulo": "Toda conducta sexual en menores de 14 años es delito (MinSalud 2026)",
+          "paginas": "67",
+          "texto": "donde de acuerdo con lo que indica la ley penal, toda conducta sexual constituye un delito, por lo tanto, se presume la condición de víctima de violencia sexual",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=67",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag67_toda_conducta_sexual_menores_14.png"
+        },
+        {
+          "titulo": "Menores de 14 años: sin responsabilidad penal (art. 142)",
+          "paginas": "70",
+          "texto": "las personas menores de catorce (14) años, no serán juzgadas ni declaradas responsables penalmente, privadas de libertad, bajo denuncia o sindicación de haber cometido una conducta punible.",
+          "fuente": "Ley 1098/2006",
+          "anio": "2006",
+          "url": "https://www.icbf.gov.co/sites/default/files/codigoinfancialey1098.pdf#page=70",
+          "cita": "Congreso de Colombia. Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia. Edición del Instituto Colombiano de Bienestar Familiar. Bogotá: ICBF; 2006.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag70_menores_14_anos_responsabilidad_penal.png"
+        },
+        {
+          "titulo": "Protección y salud para los dos (ICBF 2016)",
+          "paginas": "2",
+          "texto": "Tanto a la Víctima como el Ofensor se le debe garantizar el acceso a:",
+          "fuente": "ICBF 2016",
+          "anio": "2016",
+          "url": "https://www.valledelcauca.gov.co/loader.php?lServicio=Tools2&lTipo=viewpdf&id=42367#page=2",
+          "cita": "Instituto Colombiano de Bienestar Familiar. Ruta de actuaciones para el restablecimiento de derechos de niños, niñas y adolescentes víctimas de violencia sexual. Santiago de Cali: ICBF; 2016.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag2_proteccion_salud_dos.png"
+        },
+        {
+          "titulo": "Anamnesis individual (MinSalud 2026)",
+          "paginas": "39",
+          "texto": "Por razones de confidencialidad y seguridad se recomienda realizar la anamnesis de forma individual, ofreciendo la opción de una persona acompañante según el contexto del caso",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=39",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag39_momento_5_anamnesis_individual_4.png"
+        },
+        {
+          "titulo": "Preguntas abiertas a niños (MinSalud 2026)",
+          "paginas": "40",
+          "texto": "Comience la entrevista realizando preguntas abiertas como: ¿por qué crees que estas aquí?, o ¿por qué te han dicho que te traen aquí?",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=40",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag40_anamnesis_nna_3.png"
+        },
+        {
+          "titulo": "Variaciones normales de la conducta sexual (AAP 2013)",
+          "paginas": "e564",
+          "texto": "Pediatricians should be aware of normal, developmentally appropriate variations in children’s sexual behaviors.",
+          "fuente": "AAP 2013",
+          "anio": "2013",
+          "url": "https://doi.org/10.1542/peds.2013-1741",
+          "cita": "Jenny C, Crawford-Jakubiak JE; Committee on Child Abuse and Neglect, American Academy of Pediatrics. The Evaluation of Children in the Primary Care Setting When Sexual Abuse Is Suspected. Pediatrics. 2013;132(2):e558-e567."
+        },
+        {
+          "titulo": "No descartar sin evaluación (UNICEF 2016)",
+          "paginas": "17",
+          "texto": "no debería descartarse la sospecha antes de una cuidadosa evaluación por parte de profesionales especializados",
+          "fuente": "UNICEF 2016",
+          "anio": "2016",
+          "url": "https://www.unicef.org/argentina/informes/abuso-sexual-contra-ninos-ninas-y-adolescentes",
+          "cita": "UNICEF Argentina. Abuso sexual contra niños, niñas y adolescentes: una guía para tomar acciones y proteger sus derechos. Buenos Aires: UNICEF; 2016."
+        }
+      ]
+    },
+    "sit_menores_reporte": {
+      "tipo": "pregunta",
+      "titulo": "Activar la protección de los dos niños",
+      "texto": "- Dar **aviso inmediato** al **ICBF** y a la **policía judicial**.\n- Pedir al **defensor de familia** la **verificación de derechos** de los dos; si no hay, al **comisario**.\n- Al niño que agredió sólo le corresponden **restablecimiento de derechos**, **educación** y protección, no una sanción penal.\n- Notificar el **evento 875** por la víctima y codificar **T74.2**.",
+      "opciones": [
+        {
+          "texto": "Rutas activadas",
+          "siguiente_nodo": "nodo_seguimiento"
+        }
+      ],
+      "enlaces": [
+        {
+          "texto": "Valorar la salud mental",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prot_salud_mental"
+        },
+        {
+          "texto": "Ficha 875 y RIPS",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prot_notificar"
+        }
+      ],
+      "referencias": [
+        {
+          "titulo": "Aviso inmediato a policía e ICBF (MinSalud 2026)",
+          "paginas": "78",
+          "texto": "las Instituciones Prestadoras de Servicios están en la obligación de dar aviso inmediato a la policía judicial y al ICBF.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=78",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag78_momento_12_nna.png"
+        },
+        {
+          "titulo": "Defensor de familia (MinSalud 2026)",
+          "paginas": "80",
+          "texto": "El defensor o la defensora de familia será competente respecto de cualquier forma de violencia sexual, sin distinción de quien cometa la vulneración.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=80",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag80_momento_12_competencia_2.png"
+        },
+        {
+          "titulo": "Comisario si no hay defensor (MinSalud 2026)",
+          "paginas": "80",
+          "texto": "En el caso que en el municipio no se cuente con Defensor de Familia, se debe informar al Comisario de Familia del municipio",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=80",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag80_momento_12_agresor_fuera.png"
+        },
+        {
+          "titulo": "A quién se entrega el menor de 14 años (art. 142)",
+          "paginas": "70",
+          "texto": "deberá ser entregada inmediatamente por la policía de infancia y adolescencia ante la autoridad competente para la verificación de la garantía de sus derechos",
+          "fuente": "Ley 1098/2006",
+          "anio": "2006",
+          "url": "https://www.icbf.gov.co/sites/default/files/codigoinfancialey1098.pdf#page=70",
+          "cita": "Congreso de Colombia. Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia. Edición del Instituto Colombiano de Bienestar Familiar. Bogotá: ICBF; 2006.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag70_quien_entrega_menor_14_anos.png"
+        },
+        {
+          "titulo": "Medidas para el menor de 14 años (art. 143)",
+          "paginas": "70",
+          "texto": "sólo se le aplicarán medidas de verificación de la garantía de derechos, de su restablecimiento y deberán vincularse a procesos de educación y de protección dentro del Sistema Nacional de Bienestar Familiar",
+          "fuente": "Ley 1098/2006",
+          "anio": "2006",
+          "url": "https://www.icbf.gov.co/sites/default/files/codigoinfancialey1098.pdf#page=70",
+          "cita": "Congreso de Colombia. Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia. Edición del Instituto Colombiano de Bienestar Familiar. Bogotá: ICBF; 2006.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag70_medidas_menor_14_anos.png"
+        },
+        {
+          "titulo": "Evento 875 (MinSalud 2026)",
+          "paginas": "86",
+          "texto": "La notificación del evento 875 es de OBLIGATORIO CUMPLIMIENTO en todo el territorio nacional.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=86",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag86_capitulo_iii_sivigila.png"
+        },
+        {
+          "titulo": "Código T74.2 (MinSalud 2026)",
+          "paginas": "83",
+          "texto": "por acceso canal abusivo, actos sexuales, acoso y violencias sexuales en niños, niñas y adolescentes se registran mediante el T74.2 Abuso sexual",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=83",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag83_capitulo_iii_rips_2.png"
+        }
+      ]
+    },
+    "sit_agresor_menor": {
+      "tipo": "pregunta",
+      "titulo": "Atender a la víctima y proteger al menor de 14 años",
+      "texto": "- Dar a la **víctima** la atención completa: valoración, **profilaxis** y salud mental.\n- Precisar si hubo **fuerza**, **amenaza** o incapacidad de resistir: desde los **14 años**, la edad sola no define el delito.\n- Valorar también al **menor de 14 años**: en toda conducta sexual se **presume víctima**.\n- Garantizarle **salud** y **protección**; no responde **penalmente**.",
+      "burbujas": [
+        {
+          "en_texto": "no responde **penalmente**",
+          "titulo": "¿Desde qué edad responde?",
+          "texto": "Desde los **14** y hasta los **18 años** al momento del hecho, en el **sistema de responsabilidad penal para adolescentes**; antes de los 14, sólo hay **protección**.",
+          "referencias": [
+            {
+              "titulo": "Responsabilidad penal para adolescentes (art. 139)",
+              "paginas": "69",
+              "texto": "delitos cometidos por personas que tengan entre catorce (14) y dieciocho (18) años al momento de cometer el hecho punible",
+              "fuente": "Ley 1098/2006",
+              "anio": "2006",
+              "url": "https://www.icbf.gov.co/sites/default/files/codigoinfancialey1098.pdf#page=69",
+              "cita": "Congreso de Colombia. Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia. Edición del Instituto Colombiano de Bienestar Familiar. Bogotá: ICBF; 2006.",
+              "imagen_evidencia": "evidencia_violencia_sexual_pag69_responsabilidad_penal_adolescentes.png"
+            }
+          ]
+        }
+      ],
+      "opciones": [
+        {
+          "texto": "Los dos atendidos",
+          "siguiente_nodo": "sit_agresor_reporte"
+        }
+      ],
+      "enlaces": [
+        {
+          "texto": "Decidir la profilaxis",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "pro_tiempo"
+        },
+        {
+          "texto": "Tomar las muestras",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "val_forense"
+        }
+      ],
+      "referencias": [
+        {
+          "titulo": "Definición de violencias sexuales (MinSalud 2026)",
+          "paginas": "12",
+          "texto": "Todo acto o comportamiento de tipo sexual ejercido sobre una persona a través del uso de la fuerza; la amenaza del uso de la fuerza",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=12",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag12_glosario_definicion_violencias_sexuales.png"
+        },
+        {
+          "titulo": "Incapacidad de resistir provocada (Res. 459/2012)",
+          "paginas": "10",
+          "texto": "el acceso carnal o el acto sexual cometido sobre una persona a la que el agresor ha puesto en una situación de incapacidad de resistir el acto",
+          "fuente": "Res. 459/2012",
+          "anio": "2012",
+          "url": "https://www.minsalud.gov.co/sites/rid/lists/bibliotecadigital/ride/de/dij/resolucion-0459-de-2012.pdf#page=10",
+          "cita": "Ministerio de Salud y Protección Social. Resolución 459 de 2012, por la cual se adopta el Protocolo y Modelo de Atención Integral en Salud para Víctimas de Violencia Sexual. Bogotá: MinSalud; 2012.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag10_glosario_violacion_2.png"
+        },
+        {
+          "titulo": "Toda conducta sexual en menores de 14 años es delito (MinSalud 2026)",
+          "paginas": "67",
+          "texto": "donde de acuerdo con lo que indica la ley penal, toda conducta sexual constituye un delito, por lo tanto, se presume la condición de víctima de violencia sexual",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=67",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag67_toda_conducta_sexual_menores_14.png"
+        },
+        {
+          "titulo": "Menores de 14 años: sin responsabilidad penal (art. 142)",
+          "paginas": "70",
+          "texto": "las personas menores de catorce (14) años, no serán juzgadas ni declaradas responsables penalmente, privadas de libertad, bajo denuncia o sindicación de haber cometido una conducta punible.",
+          "fuente": "Ley 1098/2006",
+          "anio": "2006",
+          "url": "https://www.icbf.gov.co/sites/default/files/codigoinfancialey1098.pdf#page=70",
+          "cita": "Congreso de Colombia. Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia. Edición del Instituto Colombiano de Bienestar Familiar. Bogotá: ICBF; 2006.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag70_menores_14_anos_responsabilidad_penal.png"
+        },
+        {
+          "titulo": "Protección y salud para los dos (ICBF 2016)",
+          "paginas": "2",
+          "texto": "Tanto a la Víctima como el Ofensor se le debe garantizar el acceso a:",
+          "fuente": "ICBF 2016",
+          "anio": "2016",
+          "url": "https://www.valledelcauca.gov.co/loader.php?lServicio=Tools2&lTipo=viewpdf&id=42367#page=2",
+          "cita": "Instituto Colombiano de Bienestar Familiar. Ruta de actuaciones para el restablecimiento de derechos de niños, niñas y adolescentes víctimas de violencia sexual. Santiago de Cali: ICBF; 2016.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag2_proteccion_salud_dos.png"
+        }
+      ]
+    },
+    "sit_agresor_reporte": {
+      "tipo": "pregunta",
+      "titulo": "Reportar según la edad de la víctima",
+      "texto": "- **Víctima de 14 a 17 años** → aviso inmediato a la **policía judicial** y al **ICBF**.\n- **Víctima adulta** → comunicar el caso a la **comisaría de familia** e informarle que puede **denunciar** y pedir medidas de protección.\n- **Menor de 14 años que agredió** → avisar al **defensor de familia** para la **verificación de derechos**; no va a la justicia penal.\n- Notificar el **evento 875** en todos los casos.",
+      "opciones": [
+        {
+          "texto": "Rutas activadas",
+          "siguiente_nodo": "nodo_seguimiento"
+        }
+      ],
+      "enlaces": [
+        {
+          "texto": "Valorar la salud mental",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prot_salud_mental"
+        },
+        {
+          "texto": "Ficha 875 y RIPS",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prot_notificar"
+        }
+      ],
+      "referencias": [
+        {
+          "titulo": "Aviso inmediato a policía e ICBF (MinSalud 2026)",
+          "paginas": "78",
+          "texto": "las Instituciones Prestadoras de Servicios están en la obligación de dar aviso inmediato a la policía judicial y al ICBF.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=78",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag78_momento_12_nna.png"
+        },
+        {
+          "titulo": "Comunicar a la comisaría (MinSalud 2026)",
+          "paginas": "81",
+          "texto": "deberá comunicar a la Comisaría de Familia del lugar donde ocurrieron los hechos, remitiendo resumen de la atención y entregando copia de esta a la persona víctima",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=81",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag81_momento_12_adultos_2.png"
+        },
+        {
+          "titulo": "Medidas de protección en adultos (MinSalud 2026)",
+          "paginas": "81",
+          "texto": "deberán orientar e informar a la víctima que tiene la posibilidad de solicitar ante la Comisaría de Familia del lugar donde ocurrieron los hechos, medidas de protección",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=81",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag81_momento_12_adultos.png"
+        },
+        {
+          "titulo": "Denuncia en adultos (MinSalud 2026)",
+          "paginas": "82",
+          "texto": "ante la entidad que disponga de un servidor con funciones de policía judicial, es el caso de la SIJIN, o si en el municipio no se cuenta",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=82",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag82_momento_12_adultos.png"
+        },
+        {
+          "titulo": "A quién se entrega el menor de 14 años (art. 142)",
+          "paginas": "70",
+          "texto": "deberá ser entregada inmediatamente por la policía de infancia y adolescencia ante la autoridad competente para la verificación de la garantía de sus derechos",
+          "fuente": "Ley 1098/2006",
+          "anio": "2006",
+          "url": "https://www.icbf.gov.co/sites/default/files/codigoinfancialey1098.pdf#page=70",
+          "cita": "Congreso de Colombia. Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia. Edición del Instituto Colombiano de Bienestar Familiar. Bogotá: ICBF; 2006.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag70_quien_entrega_menor_14_anos.png"
+        },
+        {
+          "titulo": "Medidas para el menor de 14 años (art. 143)",
+          "paginas": "70",
+          "texto": "sólo se le aplicarán medidas de verificación de la garantía de derechos, de su restablecimiento y deberán vincularse a procesos de educación y de protección dentro del Sistema Nacional de Bienestar Familiar",
+          "fuente": "Ley 1098/2006",
+          "anio": "2006",
+          "url": "https://www.icbf.gov.co/sites/default/files/codigoinfancialey1098.pdf#page=70",
+          "cita": "Congreso de Colombia. Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia. Edición del Instituto Colombiano de Bienestar Familiar. Bogotá: ICBF; 2006.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag70_medidas_menor_14_anos.png"
+        },
+        {
+          "titulo": "Defensor de familia (MinSalud 2026)",
+          "paginas": "80",
+          "texto": "El defensor o la defensora de familia será competente respecto de cualquier forma de violencia sexual, sin distinción de quien cometa la vulneración.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=80",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag80_momento_12_competencia_2.png"
+        },
+        {
+          "titulo": "Evento 875 (MinSalud 2026)",
+          "paginas": "86",
+          "texto": "La notificación del evento 875 es de OBLIGATORIO CUMPLIMIENTO en todo el territorio nacional.",
+          "fuente": "MinSalud 2026",
+          "anio": "2026",
+          "url": "https://www2.minsalud.gov.co/Anexos_Normatividad_Nuevo/DOCUMENTO%20TECNICO%20PROTOCOLO%20VS%20FINAL%2022-04-2026_20260422135327.pdf#page=86",
+          "cita": "Ministerio de Salud y Protección Social. Protocolo de atención integral en salud para personas víctimas de violencias sexuales. Documento técnico del proyecto de resolución que deroga la Resolución 459 de 2012. Bogotá: MinSalud; 22 de abril de 2026.",
+          "imagen_evidencia": "evidencia_violencia_sexual_pag86_capitulo_iii_sivigila.png"
+        }
+      ]
     }
   },
   "referencias": [
@@ -5448,6 +6062,24 @@
       "anio": "2025",
       "url": "https://www.cdc.gov/mmwr/volumes/74/rr/rr7401a1.htm",
       "cita": "Tanner MR, O'Shea JG, Byrd KM, et al. Antiretroviral Postexposure Prophylaxis After Sexual, Injection Drug Use, or Other Nonoccupational Exposure to HIV — CDC Recommendations, United States, 2025. MMWR Recomm Rep. 2025;74(1):1-56."
+    },
+    {
+      "fuente": "Ley 1098/2006",
+      "anio": "2006",
+      "url": "https://www.icbf.gov.co/sites/default/files/codigoinfancialey1098.pdf",
+      "cita": "Congreso de Colombia. Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia. Edición del Instituto Colombiano de Bienestar Familiar. Bogotá: ICBF; 2006."
+    },
+    {
+      "fuente": "Ley 1146/2007",
+      "anio": "2007",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1146_2007.html",
+      "cita": "Congreso de Colombia. Ley 1146 de 2007, por medio de la cual se expiden normas para la prevención de la violencia sexual y atención integral de los niños, niñas y adolescentes abusados sexualmente. Bogotá; 2007."
+    },
+    {
+      "fuente": "ICBF 2016",
+      "anio": "2016",
+      "url": "https://www.valledelcauca.gov.co/loader.php?lServicio=Tools2&lTipo=viewpdf&id=42367",
+      "cita": "Instituto Colombiano de Bienestar Familiar. Ruta de actuaciones para el restablecimiento de derechos de niños, niñas y adolescentes víctimas de violencia sexual. Santiago de Cali: ICBF; 2016."
     }
   ]
 }
