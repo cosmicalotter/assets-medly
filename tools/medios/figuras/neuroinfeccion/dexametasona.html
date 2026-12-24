@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Dexametasona: a quién y hasta cuándo (Zainel 2021, CC BY; Cochrane 2015; CPS 2020; NICE NG240 1.8).
+const card = (c, ct, ti, ev, tx) => `<div style="flex:1;border:2px solid ${c};background:${tinte(c, 12)};border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:7px">
+  <div style="font-weight:800;font-size:17px;line-height:1.2">${ti}</div>
+  <div style="align-self:flex-start;background:${ct};color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 11px">${ev}</div>
+  <div style="font-size:15px;line-height:1.36">${tx}</div></div>`;
+const P = [[0, ROJO, "0 h", "Con la <b>primera dosis</b> del antibiótico"], [1, AMBAR, "4 h", "Límite para empezarla (CPS); NICE, <b>12 h</b>"], [2, MORADO, "48 h", "¿Hib o neumococo? <b>Sigue</b>. ¿Otro o ninguno? <b>Suspender</b>"], [3, VERDE, "4 días", "Fin del tratamiento, <b>máximo</b>"]];
+const X = (i) => 84 + i * 167;
+const linea = `<div style="position:relative;height:150px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px">
+  <svg width="668" height="66" viewBox="0 0 668 66" style="position:absolute;left:0;top:0"><line x1="${X(0)}" y1="46" x2="${X(3)}" y2="46" stroke="#94A3B8" stroke-width="4"/>
+  ${P.map(([i, c, t]) => `<circle cx="${X(i)}" cy="46" r="10" fill="${c}"/><text x="${X(i)}" y="25" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2A37">${t}</text>`).join("")}</svg>
+  ${P.map(([i, c, t, x]) => `<div style="position:absolute;top:66px;left:${X(i) - 76}px;width:152px;text-align:center;font-size:13.6px;line-height:1.32">${x}</div>`).join("")}</div>`;
+lienzo("Dexametasona: a quién y hasta cuándo", "No es para todas las meningitis: el beneficio depende del germen",
+  `<div style="display:flex;gap:10px;flex:1">
+    ${card(VERDE, "#15803D", "Haemophilus influenzae tipo b", "Evidencia buena", "En niños, menos <b>sordera grave</b> (RR 0,34) y menos secuelas. <b>Darla.</b>")}
+    ${card(AMBAR, "#B26B10", "Neumococo", "Evidencia menor", "Menos mortalidad al sumar adultos y niños (RR 0,84); en niños no se demostró menos sordera. <b>Considerarla.</b>")}
+    ${card(ROJO, "#B91C1C", "Meningococo, otros gérmenes y viral", "Sin beneficio claro", "<b>No seguirla.</b> En el menor de 3 meses, consultar a infectología.")}</div>${linea}
+   <div class="caja" style="background:#1F2A37;color:#fff;font-size:14.5px;padding:10px 13px"><b style="color:#5EEAD4">0,15 mg/kg</b> IV cada 6 horas, máximo 10 mg por dosis. <b>El antibiótico no espera.</b></div>`,
+  "Esquema de Empirica. Fuentes: Zainel 2021 (CC BY 4.0), Cochrane 2015, CPS 2020, NICE NG240 (1.8) y RCH Melbourne.");
+</script></body></html>

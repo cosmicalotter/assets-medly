@@ -38,3 +38,5 @@ gif gram "$D/neuro_gram.gif" 32 380 2600 256
 gif primera_hora "$D/neuro_primeras_horas.gif" 40 200 3000 128
 gif hernia "$D/neuro_hernia_puncion.gif" 48 180 3000 128
 gif vhs_dias "$D/neuro_vhs_dias.gif" 48 200 3000 128
+# Esquema de decisión
+node tools/medios/capturar.js "$H/dexametasona.html" "$D/neuro_dexametasona.png" >/dev/null
