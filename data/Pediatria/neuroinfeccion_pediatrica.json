@@ -574,7 +574,7 @@
         {
           "texto": "Sí",
           "siguiente_nodo": "nodo_tratamiento",
-          "contexto": "- Se debe seguir el tratamiento empírico **sin repetir la ceftriaxona** ya puesta.\n- En la enfermedad meningocócica **no se dan corticoides** de rutina: la dexametasona, sólo si se confirma una **meningitis**."
+          "contexto": "- Se debe seguir el tratamiento empírico **sin repetir la ceftriaxona** ya puesta.\n- En la enfermedad meningocócica **no se dan corticoides** de rutina."
         },
         {
           "texto": "No, sigue en choque",
@@ -850,6 +850,11 @@
           "texto": "Hipertensión endocraneal",
           "archivo_objetivo": "INTERNO",
           "nodo_objetivo": "trat_hic"
+        },
+        {
+          "texto": "Dexametasona: a quién",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "trat_dexa"
         }
       ],
       "pie_nodo": "¿Está ya estable para la imagen?",
@@ -1609,9 +1614,9 @@
       ],
       "burbujas": [
         {
-          "en_texto": "Pedir al LCR",
+          "en_texto": "por la punción",
           "titulo": "¿Dónde y cómo se punciona?",
-          "texto": "Entre **L3 y L4** o **L4 y L5**, donde la columna cruza la línea que une las **crestas ilíacas**. La aguja lleva **fiador** y se dirige hacia el **ombligo**. El niño va de lado y flexionado, o sentado si es recién nacido.",
+          "texto": "Entre **L3 y L4** o **L4 y L5**, donde la columna cruza la línea que une las **crestas ilíacas**. La aguja lleva **fiador** y se dirige hacia el **ombligo**. El niño va de lado y flexionado, o sentado, **sin hiperflexionar el cuello**: puede comprometer la respiración.",
           "referencias": [
             {
               "titulo": "Espacio de punción",
@@ -1639,6 +1644,15 @@
               "anio": "2022",
               "url": "https://seup.org/pdf_public/Prort_Enferm/07_Puncion_lumbar.pdf#page=5",
               "cita": "Rodríguez Collazo B. Procedimiento punción lumbar. En: Procedimientos de enfermería en urgencias de pediatría. Sociedad Española de Urgencias de Pediatría (SEUP); 2022."
+            },
+            {
+              "titulo": "Sin hiperflexión del cuello",
+              "paginas": "6",
+              "texto": "La hiperflexión excesiva del cuello puede llevar a un compromiso respiratorio.",
+              "fuente": "SEUP 2022",
+              "anio": "2022",
+              "cita": "Rodríguez Collazo B. Procedimiento punción lumbar. En: Procedimientos de enfermería en urgencias de pediatría. Sociedad Española de Urgencias de Pediatría (SEUP); 2022.",
+              "url": "https://seup.org/pdf_public/Prort_Enferm/07_Puncion_lumbar.pdf#page=6"
             }
           ]
         }
@@ -2087,7 +2101,7 @@
       ],
       "opciones": [
         {
-          "texto": "Antibiótico en marcha",
+          "texto": "Antibiótico elegido: antes de la primera dosis",
           "siguiente_nodo": "trat_dexa"
         }
       ],
@@ -2402,10 +2416,10 @@
       "tipo": "pregunta",
       "titulo": "Decidir la dexametasona: no es para todas las meningitis",
       "contexto": "El beneficio **depende del germen**: es claro en el Haemophilus influenzae tipo b y dudoso en el **neumococo** del niño.",
-      "texto": "- Darla justo **antes** o con la primera dosis del antibiótico; si no se pudo, hasta **4 h** después.\n- No **retrasar** el antibiótico para esperarla.\n- Revisarla a las **48 h**:\n  - con **Hib** o neumococo confirmado, completar **4 días**\n  - con otro germen, **suspenderla**\n  - sin germen, suspenderla o consultar a **infectología**",
+      "texto": "- Darla justo **antes** o con la primera dosis del antibiótico; lo ideal es hasta **4 h** después y nunca tras **12 h** sin consultar a infectología.\n- **Suspenderla** apenas aparezca otro germen o el LCR no parezca bacteriano.\n- Con **Hib** o neumococo, completar **4 días**.\n- Sin germen a las **48 h**, suspenderla o consultar a **infectología**.",
       "tabla": {
         "titulo": "Qué evidencia hay en niños",
-        "en_texto": "**Hib** o neumococo confirmado",
+        "en_texto": "**Hib** o neumococo",
         "columnas": [
           "Germen",
           "Evidencia",
@@ -2423,18 +2437,8 @@
             "- **Se puede considerar**; si se confirma, 4 días"
           ],
           [
-            "**Meningococo**",
+            "**Meningococo**, otros gérmenes y viral",
             "- Sin **beneficio** demostrado",
-            "- **No**: suspenderla"
-          ],
-          [
-            "**Listeria**, estreptococo B, enterobacterias",
-            "- Sin recomendación a favor",
-            "- **No**: suspenderla"
-          ],
-          [
-            "**Viral**",
-            "- No aplica",
             "- **No**: suspenderla"
           ]
         ],
@@ -2445,7 +2449,6 @@
           "nombre": "Dexametasona",
           "dosis": "**0,15 mg/kg** IV cada **6 h** (**0,6 mg/kg/día**), máx. **10 mg** por dosis",
           "pauta": "Con la **primera dosis** del antibiótico o hasta **4 h** después; máximo **4 días**.",
-          "nota": "No **retrasar** el antibiótico para esperarla.",
           "paginas": "corticoides",
           "por_kg": {
             "cantidad": 0.15,
@@ -2459,7 +2462,7 @@
         "fuerza": "fuerte",
         "certeza": "baja",
         "fuente": "OMS 2025",
-        "texto": "OMS 2025: corticoide IV con la primera dosis del antibiótico en niños y adultos con sospecha de meningitis bacteriana, recomendación fuerte, certeza baja."
+        "texto": "OMS 2025: corticoide IV con la primera dosis del antibiótico en niños y adultos con sospecha de meningitis bacteriana, recomendación fuerte, certeza baja. El algoritmo es más selectivo: la decide según el germen, como la CPS 2020."
       },
       "alertas": [
         {
@@ -2513,9 +2516,14 @@
               "fuente": "CPS 2020",
               "dice": "Con **cocobacilos gramnegativos** en el Gram (Hib); con neumococo presunto, se puede considerar.",
               "paginas": "corticoides"
+            },
+            {
+              "fuente": "RCH Melbourne",
+              "dice": "Desde los **2 meses**; antes, no se aconseja.",
+              "paginas": "tratamiento"
             }
           ],
-          "nota": "La CPS la reserva para el **Hib** y el neumococo; NICE y la OMS, para **toda sospecha** fuerte."
+          "nota": "El algoritmo sigue a la CPS: clara en el **Hib** y opcional en el neumococo. NICE y la OMS la dan en **toda sospecha** fuerte."
         },
         {
           "asunto": "Hasta cuándo empezar la dexametasona",
@@ -2529,9 +2537,14 @@
               "fuente": "NICE NG240",
               "dice": "Hasta **12 h**; después, decidir con infectología.",
               "paginas": "43"
+            },
+            {
+              "fuente": "RCH Melbourne",
+              "dice": "Lo ideal, hasta **4 h**; nunca después de **12 h**.",
+              "paginas": "tratamiento"
             }
           ],
-          "nota": "Entre las **4 y 12 h**, NICE aún da la **dexametasona** y la CPS ya no."
+          "nota": "Entre las **4 y 12 h** aún se puede dar, según NICE y el RCH, aunque con **menos beneficio**."
         }
       ],
       "media": [
@@ -2539,8 +2552,8 @@
           "recurso": "neuro_dexametasona.png",
           "titulo": "Dexametasona: a quién y hasta cuándo",
           "descripcion": "El beneficio según el germen y los momentos de decidir.",
-          "info": "{#2FB36D:Verde}: el **Hib**, donde la evidencia es buena. {#F2A23A:Amarillo}: el **neumococo**, donde es menor. {#EF5454:Rojo}: el meningococo, los otros gérmenes y la meningitis viral, donde **se suspende**. Se da con el antibiótico o hasta **4 h** después y se revisa a las **48 h**.",
-          "en_texto": "Revisarla a las **48 h**",
+          "info": "{#2FB36D:Verde}: el **Hib**, donde la evidencia es buena. {#F2A23A:Amarillo}: el **neumococo** o la sospecha fuerte sin Gram, donde es menor. {#EF5454:Rojo}: los demás gérmenes y la viral, donde **se suspende**. Lo ideal es darla con el antibiótico y revisarla a las **48 h**.",
+          "en_texto": "**Suspenderla** apenas",
           "referencias": [
             {
               "titulo": "Depende del germen",
@@ -2564,7 +2577,7 @@
           ]
         }
       ],
-      "pie_nodo": "¿Cuál es el caso?",
+      "pie_nodo": "¿Qué germen sospechas y qué edad tiene?",
       "opciones": [
         {
           "texto": "Cocobacilos gramnegativos o sospecha de Hib",
@@ -2578,7 +2591,7 @@
           "siguiente_nodo": "trat_lcr",
           "color": "naranja",
           "descripcion": "Mayor de 3 meses",
-          "contexto": "- Se puede **considerar**; NICE y la OMS la dan. Se debe suspender si a las **48 h** no hay Hib ni neumococo."
+          "contexto": "- Se puede **dar** con la primera dosis, como NICE y la OMS. Se debe suspender si a las **48 h** no hay Hib ni neumococo."
         },
         {
           "texto": "De 1 a 3 meses",
@@ -2823,6 +2836,15 @@
           "anio": "2025",
           "cita": "World Health Organization. WHO guidelines on meningitis diagnosis, treatment and care. Geneva: WHO; 2025. Licence: CC BY-NC-SA 3.0 IGO.",
           "url": "https://iris.who.int/bitstream/handle/10665/381006/9789240108042-eng.pdf#page=22"
+        },
+        {
+          "titulo": "Hasta 4 horas y nunca después de 12",
+          "paginas": "tratamiento",
+          "texto": "If giving the first dose of IV dexamethasone after initial antibiotic administration, this should ideally be done within 4 hours and not more than 12 hours after starting antibiotics",
+          "fuente": "RCH Melbourne",
+          "anio": "2024",
+          "cita": "The Royal Children’s Hospital Melbourne. Clinical practice guidelines: meningitis and encephalitis. Melbourne: RCH.",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Meningitis_encephalitis/"
         }
       ]
     },
@@ -3123,7 +3145,7 @@
           "texto": "Otro germen",
           "siguiente_nodo": "trat_bact_vigilancia",
           "color": "gris",
-          "contexto": "- Se debe consultar a **infectología** para elegir el antibiótico y la duración."
+          "contexto": "- Se debe **suspender la dexametasona** y consultar a **infectología** para elegir el antibiótico y la duración."
         },
         {
           "texto": "Ninguno",
@@ -3182,6 +3204,15 @@
           "anio": "2020",
           "cita": "Le Saux N; Canadian Paediatric Society, Infectious Diseases and Immunization Committee. Guidelines for the management of suspected and confirmed bacterial meningitis in Canadian children older than 2 months of age. Position statement, 2020 (reafirmada en 2026).",
           "url": "https://cps.ca/en/documents/position/management-of-bacterial-meningitis"
+        },
+        {
+          "titulo": "1.8.3: seguir o suspender la dexametasona",
+          "paginas": "43",
+          "texto": "continue dexamethasone if it is pneumococcus or Haemophilus influenzae type b stop dexamethasone for all other organisms.",
+          "fuente": "NICE NG240",
+          "anio": "2024",
+          "cita": "National Institute for Health and Care Excellence. Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management (NG240). London: NICE; 2024.",
+          "url": "https://www.nice.org.uk/guidance/ng240/resources/meningitis-bacterial-and-meningococcal-disease-recognition-diagnosis-and-management-pdf-66143949881029#page=43"
         }
       ],
       "media": [
