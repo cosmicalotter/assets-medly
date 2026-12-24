@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// VSR: estrategia combinada (MinSalud, lineamiento de anticuerpos monoclonales, septiembre de 2026, p. 28-31 y 36).
+const X = (s) => 20 + (s - 24) * 17.6; // semanas de gestación 24-40
+const t = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.f || 13}" font-weight="${o.w || 500}" text-anchor="${o.a || "middle"}" fill="${o.c || "#1F2A37"}">${s}</text>`;
+let s = `<svg width="668" height="112" viewBox="0 0 668 112">`;
+s += `<rect x="${X(28)}" y="22" width="${X(36.9) - X(28)}" height="34" rx="8" fill="${tinte(TEAL, 32)}" stroke="${TEAL}" stroke-width="2"/>` + t((X(28) + X(36.9)) / 2, 44, "Vacuna a la madre", { w: 800 });
+s += `<line x1="${X(24)}" y1="72" x2="648" y2="72" stroke="#64748B" stroke-width="2"/>`;
+[24, 28, 32, 36, 40].forEach((w) => { s += `<line x1="${X(w)}" y1="67" x2="${X(w)}" y2="77" stroke="#64748B" stroke-width="2"/>` + t(X(w), 94, w === 40 ? "Nace" : w); });
+s += t(X(24) - 6, 109, "Semanas de gestación", { a: "start", f: 11.5, c: "#475569" });
+const XN = X(40), X6 = 640;
+s += `<rect x="${XN}" y="22" width="${X6 - XN}" height="34" rx="8" fill="${tinte(VERDE, 28)}" stroke="${VERDE}" stroke-width="2"/>` + t((XN + X6) / 2, 44, "Protegido hasta los 6 meses", { w: 800 });
+s += t(X6, 94, "6 meses", { a: "end" });
+s += `<path d="M${X(36.9) + 5} 39 H${XN - 7}" stroke="#334155" stroke-width="2.2"/><path d="M${XN - 12} 34 L${XN - 5} 39 L${XN - 12} 44" fill="none" stroke="#334155" stroke-width="2.2"/>` + t((X(36.9) + XN) / 2, 15, "≥14 días", { f: 12.5, w: 700 });
+s += `</svg>`;
+const caja = (c, ti, tx) => `<div class="caja" style="background:${tinte(c, 12)};border:1.5px solid ${tinte(c, 60)};flex-direction:column;align-items:flex-start;gap:3px;justify-content:flex-start"><div style="font-size:16.5px;font-weight:800;margin-bottom:4px">${ti}</div><div style="font-size:16px;line-height:1.38">${tx}</div></div>`;
+lienzo("VSR: ¿a la madre, al bebé o a los dos?", "Abrysvo a la madre entre las semanas 28 y 36, o nirsevimab al bebé", s +
+  `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;flex:1">
+   ${caja(VERDE, "Sólo la vacuna materna", "Vacunada <b>14 días o más</b> antes del parto y bebé <b>sin riesgo</b>.<br>No necesita nirsevimab.")}
+   ${caja(NARANJA, "Nirsevimab al bebé", "Madre <b>sin vacuna</b>, con <b>menos de 14 días</b> o sin dato.")}
+   ${caja(ROJO, "Los dos", "Con <b>alto riesgo</b>, aunque la madre esté vacunada: prematuro de menos de <b>35 semanas</b>, cardiopatía, displasia broncopulmonar, Down, inmunosupresión…")}</div>
+   <div class="caja" style="background:${tinte(AZUL, 10)};border:1px solid ${tinte(AZUL, 45)}"><span><b>Nirsevimab, dosis única IM:</b> 50 mg con menos de 5 kg; 100 mg desde 5 kg. <b>Palivizumab:</b> sólo si no hay nirsevimab.</span></div>`,
+  "Esquema. Fuente: MinSalud 2026, lineamiento de anticuerpos monoclonales contra el VSR (p. 28-31 y 36).");
+</script></body></html>

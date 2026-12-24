@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Hepatitis B y BCG al nacer según la madre y el peso (MinSalud ETMI-Plus 2023, SCP 2026, AAP 2026).
+const F = [
+  [ROJO, "Madre con HBsAg positivo", "Vacuna <b>+ HBIG</b> en 12 horas, en sitios distintos, con cualquier peso", "Al nacer"],
+  [NARANJA, "HBsAg de la madre desconocido", "Vacuna en 12 horas y <b>HBsAg a la madre</b>.<br>HBIG: si pesa menos de 2.000 g, en 12 horas; si pesa más, antes de 7 días si es positiva o no hay resultado", "Al nacer"],
+  [MORADO, "Madre con VIH o anti-TNF, o sospecha de inmunodeficiencia", "Vacuna en 12 horas", "<b>Diferir</b>: hasta descartar VIH o inmunodeficiencia, o después de los 9 meses (anti-TNF)"],
+  [AZUL, "Sólo pesa 2.000 g o menos", "Vacuna en 12 horas", "<b>Esperar</b> a pasar de 2.000 g; si egresa antes con más de 1.000 g, se puede aplicar"],
+];
+const cab = (t) => `<div style="font-weight:800;font-size:14px;color:#475569">${t}</div>`;
+lienzo("Hepatitis B y BCG al nacer", "Qué cambia según las pruebas de la madre y el peso",
+  `<div style="display:grid;grid-template-columns:186px 1fr 214px;gap:6px;align-items:stretch">
+   ${cab("Situación")}${cab("Hepatitis B")}${cab("BCG")}
+   ${F.map(([c, a, b, d]) => `<div style="background:${tinte(c, 26)};border:2px solid ${c};border-radius:10px;padding:6px 10px;font-weight:800;font-size:14.5px;line-height:1.25;display:flex;align-items:center">${a}</div>
+     <div style="background:${tinte(c, 9)};border-radius:10px;padding:6px 10px;font-size:13.4px;line-height:1.26;display:flex;align-items:center"><span>${b}</span></div>
+     <div style="background:${tinte(c, 9)};border-radius:10px;padding:6px 10px;font-size:13.4px;line-height:1.26;display:flex;align-items:center"><span>${d}</span></div>`).join("")}</div>
+   <div class="caja" style="background:#F1F5F9;border:1px solid #CBD5E1"><span><b>HBIG:</b> inmunoglobulina contra la hepatitis B. <b>BCG:</b> hasta los 11 meses y 29 días.</span></div>`,
+  "Esquema. Fuentes: MinSalud 2023, ETMI-Plus (p. 38); SCP 2026, anexo (p. 3); AAP 2026.");
+</script></body></html>
