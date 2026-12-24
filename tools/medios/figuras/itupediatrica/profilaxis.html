@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script src="base.js"></script></head><body><script>
+// Profilaxis antibiótica: a quién, con qué según la edad y hasta cuándo (guía colombiana 2023, AAP 2026, EAU 2026, consenso suizo 2021).
+const card = (c, ct, ti, li) => `<div style="flex:1;border:2px solid ${c};border-radius:14px;background:${tinte(c, 9)};overflow:hidden">
+  <div style="background:${ct};color:#fff;padding:8px 13px;font-weight:900;font-size:16.5px">${ti}</div>
+  <div style="padding:10px 13px;display:flex;flex-direction:column;gap:8px;font-size:14.6px;line-height:1.32">${li.map((x) => `<div>${x}</div>`).join("")}</div></div>`;
+const E = [["Hasta 30 días", "<b>Amoxicilina</b><br>10 mg/kg cada 12 h", AZUL], ["1 a 2 meses", "Decidir con <b>infectología</b><br>o nefrología", GRIS], ["2 a 3 meses", "<b>TMP-SMX</b><br>2 mg/kg/día de TMP", MORADO], ["Desde 3 meses", "<b>TMP-SMX</b> o <b>nitrofurantoína</b><br>2 mg/kg/día", MORADO]];
+lienzo("Profilaxis: a quién y con qué", "No es para todo niño con ITU: baja las recurrencias, no las cicatrices",
+  `<div style="display:flex;gap:10px;flex:1">
+   ${card(VERDE, "#15803D", "Sí", ["ITU febril con ecografía <b>alterada</b>, hasta completar estudios", "ITU <b>recurrente</b>, mientras se controla la causa", "Reflujo <b>IV-V</b>", "<b>Megauréter</b>, el primer año"])}
+   ${card(AMBAR, "#B26B10", "Con la familia", ["Reflujo <b>III</b> sin recurrencia", "Otro reflujo de <b>alto riesgo</b>, como el que tiene disfunción vesical e intestinal"])}
+   ${card(ROJO, "#B91C1C", "No de rutina", ["<b>Primera</b> ITU con ecografía normal", "Reflujo <b>I-II</b> sin disfunción ni recurrencia"])}</div>
+   <div style="display:flex;gap:8px">${E.map(([a, b, c]) => `<div style="flex:1;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;border-top:5px solid ${c};padding:9px 10px;text-align:center"><div style="font-weight:900;font-size:14.5px">${a}</div><div style="font-size:13px;line-height:1.35;margin-top:3px">${b}</div></div>`).join("")}</div>
+   <div class="caja" style="background:#1F2A37;color:#fff;font-size:14.5px;padding:11px 13px">Anotar la duración desde el inicio y revisarla a los <b style="color:#5EEAD4">3-6 meses</b>. Nunca indefinida.</div>`,
+  "Esquema de Empirica. Fuentes: guía colombiana 2023, AAP 2026 (KAS 6), EAU 2026 (12.7.1), consenso suizo 2021 y ESPID 2025. TMP-SMX: trimetoprim-sulfametoxazol.");
+</script></body></html>

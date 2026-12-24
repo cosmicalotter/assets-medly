@@ -34,3 +34,4 @@ gif cum_reflujo "$D/itu_cum_reflujo.gif" 40 220 3000 128
 gif linea_tiempo "$D/itu_evolucion.gif" 40 200 3000 128
 gif nitritos "$D/itu_nitritos.gif" 48 180 2600 96
 gif grados_rvu "$D/itu_grados_reflujo.gif" 60 160 1600 96
+node tools/medios/capturar.js "$H/profilaxis.html" "$D/itu_profilaxis.png" >/dev/null

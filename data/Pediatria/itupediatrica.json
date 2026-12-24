@@ -1,9 +1,9 @@
 {
   "titulo": "Infección urinaria en niños",
-  "version": "AAP 2026 · EAU 2026 · Consenso suizo 2021 · ESPID 2025",
+  "version": "AAP 2026 · EAU 2026 · Consenso suizo 2021 · ESPID 2025 · Guía colombiana 2023",
   "descripcion": "En este algoritmo se aborda la ITU del niño de 8 días a la adolescencia: la orina según la edad, el tratamiento, las imágenes y la prevención. No cubre la ITU hospitalaria ni la asociada a sonda.",
   "especialidad": "Infectología Pediátrica",
-  "actualizado": "Noviembre 2026",
+  "actualizado": "Diciembre 2026",
   "carpeta_imagenes": "itupediatrica",
   "carpeta_evidencia": "itupediatrica",
   "autores": [
@@ -73,6 +73,13 @@
       "anio": "2018",
       "url": "https://www.nice.org.uk/guidance/ng111/resources/pyelonephritis-acute-antimicrobial-prescribing-pdf-66141593379781",
       "cita": "National Institute for Health and Care Excellence. Pyelonephritis (acute): antimicrobial prescribing (NG111). London: NICE; 2018."
+    },
+    {
+      "titulo": "Guía colombiana 2023 (ACONEPE y Sociedad Colombiana de Urología)",
+      "fuente": "Guía colombiana 2023",
+      "anio": "2023",
+      "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757",
+      "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
     }
   ],
   "nodos": {
@@ -3933,6 +3940,11 @@
           "texto": "Dosis IV por edad",
           "archivo_objetivo": "INTERNO",
           "nodo_objetivo": "trat_parenteral"
+        },
+        {
+          "texto": "Profilaxis: antibiótico y dosis",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prev_cap_esquema"
         }
       ],
       "referencias": [
@@ -5361,8 +5373,8 @@
         },
         {
           "texto": "Segunda o más, 2 años o más con disfunción vesical e intestinal",
-          "siguiente_nodo": "trat_prevencion",
-          "contexto": "- Se sugiere tratar primero la **disfunción**; la CUM se decide **con la familia**."
+          "siguiente_nodo": "prev_cap",
+          "contexto": "- Se debe tratar la **disfunción** y decidir la **profilaxis** mientras se controla; la CUM se decide **con la familia**."
         },
         {
           "texto": "Primera ITU típica",
@@ -5481,6 +5493,15 @@
           "cita": "Buettcher M, Trueck J, Niederer-Loher A, et al. Swiss consensus recommendations on urinary tract infections in children. Eur J Pediatr 2021;180:663-674. Licencia CC BY 4.0.",
           "url": "https://link.springer.com/content/pdf/10.1007/s00431-020-03714-4.pdf#page=5",
           "imagen_evidencia": "evidencia_itupediatrica_pag5_s_no_ecoli.png"
+        },
+        {
+          "titulo": "ITU recurrente",
+          "paginas": "1267",
+          "texto": "Infección urinaria recurrente hasta completar estudios o lograr el control de los factores de riesgo incluido disfunción del tracto urinario inferior con o sin estreñimiento.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
         }
       ]
     },
@@ -5597,7 +5618,7 @@
     "diag_vcug_indicado": {
       "tipo": "pregunta",
       "titulo": "Pedir la cistouretrografía miccional",
-      "texto": "- Hacer la **CUM** con la orina **estéril**.\n- En la **niña**, la urosonografía miccional con contraste evita la radiación; en el **varón** no descarta las válvulas de uretra posterior.\n- Valorar la **profilaxis** mientras llega la CUM.\n- Manejar toda imagen anormal con **urología o nefrología**.",
+      "texto": "- Hacer la **CUM** con la orina **estéril**.\n- En la **niña**, la urosonografía miccional con contraste evita la radiación; en el **varón** no descarta las válvulas de uretra posterior.\n- Dar **profilaxis** mientras llega la CUM si la ecografía está alterada o la ITU es recurrente.\n- Manejar toda imagen anormal con **urología o nefrología**.",
       "nota_adicional": "La CUM rinde sobre todo **hasta los 3 años**; después, la ITU recurrente suele deberse a **disfunción vesical e intestinal** o estreñimiento.",
       "evidencia": {
         "fuerza": "condicional",
@@ -5608,11 +5629,12 @@
       "pie_nodo": "¿Qué mostró la cistouretrografía?",
       "opciones": [
         {
-          "texto": "Sin reflujo, o RVU I-II sin disfunción",
-          "siguiente_nodo": "trat_prevencion"
+          "texto": "Sin reflujo, o RVU I-II de bajo riesgo",
+          "siguiente_nodo": "trat_prevencion",
+          "descripcion": "Sin disfunción ni pielonefritis recurrente"
         },
         {
-          "texto": "RVU III o de alto riesgo",
+          "texto": "RVU III, de alto riesgo o megauréter",
           "siguiente_nodo": "prev_cap",
           "descripcion": "Grado IV-V, reflujo intrarrenal, cicatrices, anomalía renal, pielonefritis recurrente, bacteriemia con UCI o disfunción vesical"
         }
@@ -5765,6 +5787,24 @@
           "anio": "2026",
           "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
           "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
+        },
+        {
+          "titulo": "Primera ITU febril con ecografía alterada",
+          "paginas": "1267",
+          "texto": "Primer episodio de ITU febril asociado a alteraciones en ecografía de vías urinarias hasta completar estudios.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "ITU recurrente",
+          "paginas": "1267",
+          "texto": "Infección urinaria recurrente hasta completar estudios o lograr el control de los factores de riesgo incluido disfunción del tracto urinario inferior con o sin estreñimiento.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
         }
       ],
       "contexto": "La CUM muestra hasta dónde sube el reflujo y gradúa la **dilatación** de la vía.",
@@ -5828,127 +5868,92 @@
             }
           ]
         }
+      ],
+      "enlaces": [
+        {
+          "texto": "Profilaxis: antibiótico y dosis",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prev_cap_esquema"
+        }
       ]
     },
     "prev_cap": {
-      "titulo": "Decidir la profilaxis con la familia y remitir",
+      "titulo": "Decidir a quién darle profilaxis antibiótica",
       "chips": [
         "Reflujo"
       ],
-      "contexto": "La profilaxis **reduce las ITU** en el reflujo alto, pero **no las cicatrices**.",
-      "texto": "- Decidir la profilaxis **con la familia**: es una **opción** en el RVU III y en el de alto riesgo.\n- Remitir a **urología o nefrología** para elegir entre observar, profilaxis, **inyección endoscópica** o reimplante.\n- Revisarla a los **3-6 meses**; no pasar de ahí sin reevaluar.\n- Con **2 ITU** en profilaxis, considerar cambiar de antibiótico.",
-      "farmacos": [
-        {
-          "nombre": "Trimetoprim-sulfametoxazol",
-          "dosis": "**2 mg/kg** de trimetoprim en la noche, o **1 mg/kg** cada **12 h** si usa pañal",
-          "pauta": "**Profilaxis**, mayor de **30 días**.",
-          "paginas": "669",
-          "por_kg": {
-            "cantidad": 2,
-            "unidad": "mg",
-            "periodo": "dia",
-            "tope": 320
-          }
-        },
-        {
-          "nombre": "Nitrofurantoína",
-          "dosis": "**2 mg/kg** en la noche, o **1 mg/kg** cada **12 h**, máx. **100 mg** por dosis",
-          "pauta": "**Profilaxis**, mayor de **30 días**.",
-          "paginas": "669",
-          "por_kg": {
-            "cantidad": 2,
-            "unidad": "mg",
-            "periodo": "dia",
-            "tope": 100
-          }
-        },
-        {
-          "nombre": "Amoxicilina (neonato)",
-          "dosis": "**10 mg/kg** cada **12 h**",
-          "pauta": "**Profilaxis** sólo en el **neonato**.",
-          "paginas": "669",
-          "por_kg": {
-            "cantidad": 10,
-            "unidad": "mg",
-            "periodo": "dosis",
-            "tomas": 2
-          }
-        }
-      ],
-      "alertas": [
-        {
-          "titulo": "Sin cefalosporinas ni quinolonas",
-          "texto": "No usar **cefalosporinas** ni **quinolonas** como profilaxis de rutina: seleccionan **resistencias**. En el neonato se acepta la amoxicilina."
-        }
-      ],
+      "contexto": "La profilaxis **reduce las ITU**, pero **no las cicatrices**, y aumenta la **resistencia**: no es para todo niño con ITU.",
+      "texto": "- No darla de **rutina** tras la primera ITU.\n- Buscar al niño en la tabla de **indicaciones**.\n- Explicar **riesgos y beneficios** y decidirla **con la familia**.\n- Remitir a **urología o nefrología** para elegir entre observar, profilaxis, **inyección endoscópica** o reimplante.",
       "evidencia": {
-        "fuerza": "condicional",
-        "certeza": "baja",
-        "fuente": "AAP 2026",
-        "texto": "AAP 2026 (KAS 6): no profilaxis de rutina en el reflujo de bajo riesgo; opción en el grado III y en el de alto riesgo, con decisión compartida (buena práctica)."
+        "fuerza": "fuerte",
+        "fuente": "Guía colombiana 2023",
+        "texto": "Guía colombiana 2023: iniciar la profilaxis en los casos de la tabla y no de rutina tras la primera ITU, fuerte a favor. AAP 2026 (KAS 6): no de rutina en el reflujo de bajo riesgo, condicional, certeza baja; opción en el grado III y en el de alto riesgo."
       },
-      "discrepancias": [
-        {
-          "asunto": "Profilaxis en el RVU III",
-          "posturas": [
-            {
-              "fuente": "AAP 2026",
-              "dice": "**Opción**, según lo que valore la familia.",
-              "paginas": "21"
-            },
-            {
-              "fuente": "ESPID 2025",
-              "dice": "**Sí**, en el RVU de alto grado (III-IV).",
-              "paginas": "e217"
-            },
-            {
-              "fuente": "Consenso suizo 2021",
-              "dice": "Sólo en el **IV-V**; el III, caso a caso.",
-              "paginas": "670"
-            },
-            {
-              "fuente": "Autore 2023",
-              "dice": "**No de rutina** en el III-IV.",
-              "paginas": "18"
-            }
-          ],
-          "nota": "El algoritmo sigue a la AAP: profilaxis **opcional** en el **RVU III**, decidida con la familia."
-        },
-        {
-          "asunto": "Cuándo revisar la profilaxis",
-          "posturas": [
-            {
-              "fuente": "ESPID 2025",
-              "dice": "No pasar de **3-6 meses** sin reevaluar.",
-              "paginas": "e217"
-            },
-            {
-              "fuente": "Consenso suizo 2021",
-              "dice": "Revisarla a los **6-12 meses**.",
-              "paginas": "670"
-            }
-          ],
-          "nota": "El algoritmo sigue a **ESPID**: revisarla a los **3-6 meses**; el consenso suizo, a los **6-12**."
-        },
-        {
-          "asunto": "Edad mínima de la profilaxis",
-          "posturas": [
-            {
-              "fuente": "Consenso suizo 2021",
-              "dice": "Trimetoprim-sulfametoxazol y nitrofurantoína desde los **30 días**.",
-              "paginas": "669"
-            },
-            {
-              "fuente": "EAU 2026",
-              "dice": "Trimetoprim-sulfametoxazol y nitrofurantoína **no antes de 2 meses**.",
-              "paginas": "51"
-            }
-          ],
-          "nota": "Entre **1 y 2 meses**, la EAU no los daría: queda la **amoxicilina** del neonato."
-        }
-      ],
       "nota_adicional": "Con **megauréter**, la EAU recomienda la profilaxis el **primer año** de vida; con un uréter de **7 mm** o más, la profilaxis **puede** beneficiar.",
       "referencias": [
+        {
+          "titulo": "Primer episodio: no de rutina",
+          "paginas": "1267",
+          "texto": "No se recomienda el uso rutinario de antibiótico profiláctico en casos de primer episodio de ITU.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Primera ITU febril con ecografía alterada",
+          "paginas": "1267",
+          "texto": "Primer episodio de ITU febril asociado a alteraciones en ecografía de vías urinarias hasta completar estudios.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "ITU recurrente",
+          "paginas": "1267",
+          "texto": "Infección urinaria recurrente hasta completar estudios o lograr el control de los factores de riesgo incluido disfunción del tracto urinario inferior con o sin estreñimiento.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Reflujo I a III con ITU febril recurrente",
+          "paginas": "1267",
+          "texto": "ITU febril recurrente en RVU grado I, II y III.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Reflujo IV y V",
+          "paginas": "1267",
+          "texto": "RVU grado IV y V hasta su manejo definitivo.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Riesgos y beneficios con los padres",
+          "paginas": "1268",
+          "texto": "La profilaxis antibiótica debe discutirse de forma individual con los padres incluyendo explicación sobre riesgos y beneficios.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Remitir a nefrología o urología",
+          "paginas": "1269",
+          "texto": "se recomienda que estos pacientes sean remitidos a consulta con nefrología y/o urología pediátrica.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=31",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
         {
           "titulo": "KAS 6: no profilaxis en el reflujo de bajo riesgo",
           "paginas": "21",
@@ -6072,6 +6077,689 @@
           "imagen_evidencia": "evidencia_itupediatrica_pag7_e_cap_neo.png"
         },
         {
+          "titulo": "Profilaxis: evidencia en conflicto",
+          "paginas": "51",
+          "texto": "Its use causes a reduction of the number of recurrent symptomatic UTIs, but long-term use of antibacterial prophylaxis has also been associated with increased microbial resistance",
+          "fuente": "EAU 2026",
+          "anio": "2026",
+          "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
+          "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=51"
+        },
+        {
+          "titulo": "Profilaxis en el megauréter",
+          "paginas": "51",
+          "texto": "The Panel recommend chemoprophylaxis for the first year of life in patients with evidence of megaureter.",
+          "fuente": "EAU 2026",
+          "anio": "2026",
+          "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
+          "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=51"
+        },
+        {
+          "titulo": "Uréter de 7 mm o más",
+          "paginas": "51",
+          "texto": "A prospective multicentre study demonstrated that a ureteral diameter of 7mm or greater indicates a higher risk of UTI, and that these patients may benefit from chemoprophylaxis administration",
+          "fuente": "EAU 2026",
+          "anio": "2026",
+          "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
+          "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=51"
+        },
+        {
+          "titulo": "Megauréter y dilatación mayor de 7 mm",
+          "paginas": "19",
+          "texto": "Continuous antibiotic prophylaxis may be considered in children with hydroureteronephrosis and ureteral dilation > 7 mm or primary obstructive megaureter.",
+          "fuente": "Autore 2023 (Italia)",
+          "anio": "2023",
+          "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
+          "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=19",
+          "imagen_evidencia": "evidencia_itupediatrica_pag19_i_megaureter.png"
+        },
+        {
+          "titulo": "Reflujo III-IV: no de rutina",
+          "paginas": "18",
+          "texto": "continuous antibiotic prophylaxis is not routinely recommended in children with high-grade (III–IV) or dilating VUR.",
+          "fuente": "Autore 2023 (Italia)",
+          "anio": "2023",
+          "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
+          "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=18",
+          "imagen_evidencia": "evidencia_itupediatrica_pag18_i_rvu_alto.png"
+        },
+        {
+          "titulo": "Primer año de vida, con cualquier grado",
+          "paginas": "73",
+          "texto": "Treat all symptomatic patients diagnosed within the first year of life initially with continuous antibiotic prophylaxis, regardless of the grade of reflux or presence of renal scars.",
+          "fuente": "EAU 2026",
+          "anio": "2026",
+          "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=73",
+          "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026)."
+        },
+        {
+          "titulo": "Recurrentes: corta, hasta descartar anomalías",
+          "paginas": "18",
+          "texto": "Short-term prophylaxis may be considered until the exclusion of urological anomalies.",
+          "fuente": "Autore 2023 (Italia)",
+          "anio": "2023",
+          "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=18",
+          "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
+          "imagen_evidencia": "evidencia_itupediatrica_pag18_recurrentes_corta_hasta_descartar_anomalias.png"
+        },
+        {
+          "titulo": "ITU recurrentes sin anomalías",
+          "paginas": "18",
+          "texto": "A history of recurrent UTIs without underlying urological anomalies does not constitute a sufficient indication for continuous antibiotic prophylaxis.",
+          "fuente": "Autore 2023 (Italia)",
+          "anio": "2023",
+          "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
+          "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=18",
+          "imagen_evidencia": "evidencia_itupediatrica_pag18_i_recurrentes.png"
+        },
+        {
+          "titulo": "Vigilancia estrecha en todo reflujo",
+          "paginas": "18",
+          "texto": "Close surveillance based on early diagnosis (i.e., urinalysis and urine culture) and prompt antibiotic therapy in symptomatic/febrile children is recommended in children with VUR of any grade.",
+          "fuente": "Autore 2023 (Italia)",
+          "anio": "2023",
+          "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
+          "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=18",
+          "imagen_evidencia": "evidencia_itupediatrica_pag18_i_vigilancia.png"
+        }
+      ],
+      "opciones": [
+        {
+          "texto": "Sí, está indicada",
+          "siguiente_nodo": "prev_cap_esquema",
+          "color": "verde",
+          "descripcion": "Ecografía alterada en estudio, ITU recurrente, RVU IV-V o megauréter"
+        },
+        {
+          "texto": "Es opcional y la familia la prefiere",
+          "siguiente_nodo": "prev_cap_esquema",
+          "color": "naranja",
+          "descripcion": "RVU III o de alto riesgo sin recurrencia"
+        },
+        {
+          "texto": "No, o la familia prefiere vigilar",
+          "siguiente_nodo": "trat_prevencion",
+          "color": "gris",
+          "contexto": "- Ante fiebre o síntomas, se debe pedir **uroanálisis y urocultivo** pronto y tratar **sin demora**."
+        }
+      ],
+      "media": [
+        {
+          "recurso": "itu_profilaxis.png",
+          "titulo": "Profilaxis: a quién y con qué",
+          "descripcion": "Quién la recibe, quién no y el antibiótico según la edad.",
+          "info": "{#2FB36D:Verde}: está **indicada**. {#F2A23A:Amarillo}: es una **opción** que se decide con la familia. {#EF5454:Rojo}: **no** se da de rutina. Abajo, el antibiótico según la **edad** y la revisión, como máximo cada **6 meses**.",
+          "en_texto": "No darla de **rutina**",
+          "referencias": [
+            {
+              "titulo": "Primer episodio: no de rutina",
+              "paginas": "1267",
+              "texto": "No se recomienda el uso rutinario de antibiótico profiláctico en casos de primer episodio de ITU.",
+              "fuente": "Guía colombiana 2023",
+              "anio": "2023",
+              "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+              "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+            },
+            {
+              "titulo": "Primera ITU febril con ecografía alterada",
+              "paginas": "1267",
+              "texto": "Primer episodio de ITU febril asociado a alteraciones en ecografía de vías urinarias hasta completar estudios.",
+              "fuente": "Guía colombiana 2023",
+              "anio": "2023",
+              "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+              "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+            },
+            {
+              "titulo": "Reflujo IV y V",
+              "paginas": "1267",
+              "texto": "RVU grado IV y V hasta su manejo definitivo.",
+              "fuente": "Guía colombiana 2023",
+              "anio": "2023",
+              "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=29",
+              "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+            }
+          ]
+        },
+        {
+          "recurso": "itu_grados_reflujo.gif",
+          "titulo": "Los grados del reflujo",
+          "descripcion": "Hasta dónde sube el contraste y cuánto dilata la vía en cada grado.",
+          "info": "Al orinar, la **vejiga** se contrae y el contraste sube por el **uréter**. En el grado **I** no llega a la pelvis; en el **II** llega sin dilatarla; del **III** al **V** la vía se dilata cada vez más, hasta el **reflujo intrarrenal**. El **IV-V** es de alto riesgo.",
+          "en_texto": "elegir entre observar, profilaxis",
+          "referencias": [
+            {
+              "titulo": "Grados I y II del reflujo",
+              "paginas": "70",
+              "texto": "Grade I Reflux does not reach the renal pelvis; varying degrees of ureteral dilatation Grade II Reflux reaches the renal pelvis; no dilatation of the collecting system; normal fornices",
+              "fuente": "EAU 2026",
+              "anio": "2026",
+              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
+              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
+            },
+            {
+              "titulo": "Grado III del reflujo",
+              "paginas": "70",
+              "texto": "Grade III Mild or moderate dilatation of the ureter, with or without kinking; moderate dilatation of the collecting system; normal or minimally deformed fornices",
+              "fuente": "EAU 2026",
+              "anio": "2026",
+              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
+              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
+            },
+            {
+              "titulo": "Grado IV del reflujo",
+              "paginas": "70",
+              "texto": "Grade IV Moderate dilatation of the ureter, with or without kinking; moderate dilatation of the collecting system; blunt fornices, but impressions of the papillae still visible",
+              "fuente": "EAU 2026",
+              "anio": "2026",
+              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
+              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
+            },
+            {
+              "titulo": "Grado V del reflujo",
+              "paginas": "70",
+              "texto": "Grade V Gross dilatation and kinking of the ureter; marked dilatation of the collecting system; papillary impressions no longer visible; intraparenchymal reflux",
+              "fuente": "EAU 2026",
+              "anio": "2026",
+              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
+              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
+            },
+            {
+              "titulo": "Reflujo de bajo riesgo",
+              "paginas": "21",
+              "texto": "The panel defines low-risk VUR as a child having both a lower-grade VUR (I-II) and no presence of BBD (excluding functional constipation), per the Rome criteria.",
+              "fuente": "AAP 2026",
+              "anio": "2026",
+              "cita": "Alverson BK, Hains DS, Downs SM, et al. Clinical practice guideline for the diagnosis and treatment of urinary tract infection in children from 8 days to 5 years of age. Pediatrics 2026;158(4):e2026078565.",
+              "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-078565/1971229/pediatrics.2026078565.pdf#page=21"
+            },
+            {
+              "titulo": "Reflujo de alto riesgo",
+              "paginas": "21",
+              "texto": "For children with high-risk VUR, CAP is an option. The panel defined high-risk VUR as the presence of any of the following: Grade IV or V VUR Intrarenal reflux",
+              "fuente": "AAP 2026",
+              "anio": "2026",
+              "cita": "Alverson BK, Hains DS, Downs SM, et al. Clinical practice guideline for the diagnosis and treatment of urinary tract infection in children from 8 days to 5 years of age. Pediatrics 2026;158(4):e2026078565.",
+              "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-078565/1971229/pediatrics.2026078565.pdf#page=21"
+            },
+            {
+              "titulo": "Reflujo de grado III",
+              "paginas": "21",
+              "texto": "CAP is a reasonable option for patients with grade III VUR for patients and caregivers who place a higher value on the uncertain reduction in the risk of infections",
+              "fuente": "AAP 2026",
+              "anio": "2026",
+              "cita": "Alverson BK, Hains DS, Downs SM, et al. Clinical practice guideline for the diagnosis and treatment of urinary tract infection in children from 8 days to 5 years of age. Pediatrics 2026;158(4):e2026078565.",
+              "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-078565/1971229/pediatrics.2026078565.pdf#page=21"
+            }
+          ]
+        }
+      ],
+      "tipo": "pregunta",
+      "tabla": {
+        "titulo": "A quién darle profilaxis y hasta cuándo",
+        "en_texto": "tabla de **indicaciones**",
+        "columnas": [
+          "Situación",
+          "Profilaxis",
+          "Hasta cuándo"
+        ],
+        "filas": [
+          [
+            "Primera ITU con ecografía **normal**",
+            "**No**",
+            "—"
+          ],
+          [
+            "Primera ITU febril con ecografía **alterada**",
+            "**Sí**",
+            "Completar los **estudios**"
+          ],
+          [
+            "ITU **recurrente**",
+            "**Sí**, temporal",
+            "Completar los estudios o controlar la **disfunción** y el estreñimiento"
+          ],
+          [
+            "RVU **I-II** sin disfunción ni recurrencia",
+            "**No**",
+            "—"
+          ],
+          [
+            "RVU **I-III** con ITU febril **recurrente**",
+            "**Sí**",
+            "Revisarla cada **6 meses** como máximo"
+          ],
+          [
+            "RVU **III** o de alto riesgo sin recurrencia",
+            "**Opción**, con la familia",
+            "Revisarla cada **6 meses** como máximo"
+          ],
+          [
+            "RVU **IV-V**",
+            "**Sí**",
+            "Manejo **definitivo** del reflujo"
+          ],
+          [
+            "**Megauréter** o uréter de **7 mm** o más",
+            "**Sí** o considerarla",
+            "Primer **año** de vida"
+          ]
+        ],
+        "resaltar_primera_columna": true
+      },
+      "discrepancias": [
+        {
+          "asunto": "Profilaxis según el grado del reflujo",
+          "posturas": [
+            {
+              "fuente": "Guía colombiana 2023",
+              "dice": "**Sí** en el I-III con ITU febril **recurrente** y en el IV-V hasta el manejo definitivo.",
+              "paginas": "1267"
+            },
+            {
+              "fuente": "AAP 2026",
+              "dice": "**Opción**, según lo que valore la familia.",
+              "paginas": "21"
+            },
+            {
+              "fuente": "ESPID 2025",
+              "dice": "**Sí**, en el RVU de alto grado (III-IV).",
+              "paginas": "e217"
+            },
+            {
+              "fuente": "Consenso suizo 2021",
+              "dice": "Sólo en el **IV-V**; el III, caso a caso.",
+              "paginas": "670"
+            },
+            {
+              "fuente": "Autore 2023",
+              "dice": "**No de rutina** en el III-IV.",
+              "paginas": "18"
+            },
+            {
+              "fuente": "EAU 2026",
+              "dice": "A todo reflujo **sintomático** del primer año de vida, sin importar el grado (débil).",
+              "paginas": "73"
+            }
+          ],
+          "nota": "El algoritmo sigue a la **guía colombiana**; en el RVU III **sin recurrencia** la deja opcional, como la **AAP**."
+        },
+        {
+          "asunto": "ITU recurrente con la vía urinaria normal",
+          "posturas": [
+            {
+              "fuente": "Guía colombiana 2023",
+              "dice": "**Sí**, hasta completar los estudios o controlar los factores de riesgo.",
+              "paginas": "1267"
+            },
+            {
+              "fuente": "ESPID 2025",
+              "dice": "**Sí** en el niño mayor con **múltiples** recurrencias.",
+              "paginas": "e217"
+            },
+            {
+              "fuente": "Autore 2023",
+              "dice": "La recurrencia sola **no basta**; corta, hasta descartar anomalías.",
+              "paginas": "18"
+            }
+          ],
+          "nota": "El algoritmo sigue a la **guía colombiana**: profilaxis **temporal**, nunca indefinida."
+        }
+      ],
+      "burbujas": [
+        {
+          "en_texto": "**reduce las ITU**",
+          "titulo": "¿Cuánto protege?",
+          "texto": "En el ensayo **RIVUR** (**607** niños de 2 a 72 meses con RVU I-IV) bajó la recurrencia en **50 %**. **No** redujo las cicatrices renales y aumentó la **resistencia**.",
+          "referencias": [
+            {
+              "titulo": "RIVUR: 50 % menos ITU, sin menos cicatrices",
+              "paginas": "72",
+              "texto": "The RIVUR study showed that prophylaxis reduced the risk of recurrent UTI by 50%, but not renal scarring and its consequences (hypertension and renal failure), at the cost of increased antimicrobial resistance.",
+              "fuente": "EAU 2026",
+              "anio": "2026",
+              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=72",
+              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026)."
+            }
+          ]
+        }
+      ],
+      "pie_nodo": "¿Tiene indicación de profilaxis?"
+    },
+    "prev_cap_esquema": {
+      "titulo": "Elegir el antibiótico, la dosis y la duración",
+      "texto": "- Elegirlo por la **edad** y la **resistencia local**, no por el antibiograma del último urocultivo.\n- Dar **una dosis en la noche**; si usa pañal, repartirla en **dos tomas**.\n- Anotar desde el inicio la **duración planeada**.\n- Revisar la indicación a los **3-6 meses**; si va a pasar de **6 meses**, valorar con **infectología**.\n- Si hace una ITU, tratarla con **otro antibiótico**; con **dos**, considerar cambiar la profilaxis o la cirugía.",
+      "tabla": {
+        "titulo": "Qué antibiótico según la edad",
+        "en_texto": "Elegirlo por la **edad**",
+        "columnas": [
+          "Edad",
+          "Profilaxis"
+        ],
+        "filas": [
+          [
+            "Hasta **30 días**",
+            "**Amoxicilina**"
+          ],
+          [
+            "De **1 a 2 meses**",
+            "Decidir con **infectología** o nefrología: las guías no coinciden"
+          ],
+          [
+            "De **2 a 3 meses**",
+            "**Trimetoprim-sulfametoxazol**"
+          ],
+          [
+            "Desde los **3 meses**",
+            "- **Trimetoprim-sulfametoxazol**\n- **Nitrofurantoína**"
+          ]
+        ],
+        "resaltar_primera_columna": true
+      },
+      "farmacos": [
+        {
+          "nombre": "Trimetoprim-sulfametoxazol",
+          "dosis": "**2 mg/kg** de trimetoprim en la noche, o **1 mg/kg** cada **12 h** si usa pañal",
+          "pauta": "**Profilaxis** desde los **30 días**; la EAU, desde los **2 meses**.",
+          "paginas": "669",
+          "por_kg": {
+            "cantidad": 2,
+            "unidad": "mg",
+            "periodo": "dia",
+            "tope": 320
+          },
+          "nota": "**Primera opción**, con la nitrofurantoína. No en la **hiperbilirrubinemia**."
+        },
+        {
+          "nombre": "Nitrofurantoína",
+          "dosis": "**2 mg/kg** en la noche, o **1 mg/kg** cada **12 h**, máx. **100 mg** por dosis",
+          "pauta": "**Profilaxis** desde los **3 meses** (guía colombiana).",
+          "paginas": "669",
+          "por_kg": {
+            "cantidad": 2,
+            "unidad": "mg",
+            "periodo": "dia",
+            "tope": 100
+          },
+          "nota": "**Primera opción**, con el trimetoprim-sulfametoxazol."
+        },
+        {
+          "nombre": "Cefalexina",
+          "dosis": "**25-30 mg/kg/día**",
+          "pauta": "**Profilaxis**, si no se pueden usar las dos primeras.",
+          "nota": "La guía **no dice** en cuántas tomas ni da **dosis máxima**.",
+          "paginas": "1268",
+          "por_kg": {
+            "desde": 25,
+            "hasta": 30,
+            "unidad": "mg",
+            "periodo": "dia"
+          }
+        },
+        {
+          "nombre": "Amoxicilina (neonato)",
+          "dosis": "**10 mg/kg** cada **12 h**",
+          "pauta": "**Profilaxis** sólo en el **neonato**.",
+          "paginas": "669",
+          "por_kg": {
+            "cantidad": 10,
+            "unidad": "mg",
+            "periodo": "dosis",
+            "tomas": 2
+          }
+        }
+      ],
+      "alertas": [
+        {
+          "titulo": "Sin quinolonas; cefalosporinas, sólo si no hay otra",
+          "texto": "No usar **quinolonas** y evitar las **cefalosporinas** como profilaxis de rutina: seleccionan **resistencias**."
+        }
+      ],
+      "nota_adicional": "Para la **cistouretrografía**, la guía colombiana sugiere antibiótico por **3 días**, a **dosis terapéutica**: el día antes, el del examen y el siguiente.",
+      "burbujas": [
+        {
+          "en_texto": "**una dosis en la noche**",
+          "titulo": "¿De dónde sale la dosis?",
+          "texto": "**No hay** evidencia suficiente para una dosis única. Un grupo italiano acepta entre **un cuarto y un tercio** de la dosis de tratamiento, por opinión de **expertos**.",
+          "referencias": [
+            {
+              "titulo": "Dosis: un cuarto a un tercio",
+              "paginas": "19",
+              "texto": "Doses from one-quarter to one-third of the standard treatment dosage may be appropriate",
+              "fuente": "Autore 2023 (Italia)",
+              "anio": "2023",
+              "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=19",
+              "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
+              "imagen_evidencia": "evidencia_itupediatrica_pag19_dosis_cuarto_tercio.png"
+            }
+          ]
+        }
+      ],
+      "evidencia": {
+        "fuerza": "fuerte",
+        "fuente": "Guía colombiana 2023",
+        "texto": "Guía colombiana 2023: elegir el agente según la resistencia local, fuerte a favor; documentar la duración y revisar la indicación máximo cada 6 meses, buena práctica."
+      },
+      "discrepancias": [
+        {
+          "asunto": "Cefalosporinas como profilaxis",
+          "posturas": [
+            {
+              "fuente": "Guía colombiana 2023",
+              "dice": "Sugiere **cefalexina** a 25-30 mg/kg/día.",
+              "paginas": "1268"
+            },
+            {
+              "fuente": "EAU 2026",
+              "dice": "Sólo en casos **excepcionales**.",
+              "paginas": "51"
+            },
+            {
+              "fuente": "Consenso suizo 2021",
+              "dice": "**No**: ningún betalactámico, salvo amoxicilina en el neonato.",
+              "paginas": "670"
+            },
+            {
+              "fuente": "Autore 2023",
+              "dice": "**No**, por la resistencia.",
+              "paginas": "19"
+            }
+          ],
+          "nota": "El algoritmo la deja como **alternativa**, cuando no se puede dar trimetoprim-sulfametoxazol ni **nitrofurantoína**."
+        },
+        {
+          "asunto": "Cuándo revisar la profilaxis",
+          "posturas": [
+            {
+              "fuente": "Guía colombiana 2023",
+              "dice": "Como **máximo** cada **6 meses**; si pasa de 6, valorar con infectología.",
+              "paginas": "1268"
+            },
+            {
+              "fuente": "ESPID 2025",
+              "dice": "No pasar de **3-6 meses** sin reevaluar.",
+              "paginas": "e217"
+            },
+            {
+              "fuente": "Consenso suizo 2021",
+              "dice": "Revisarla a los **6-12 meses**.",
+              "paginas": "670"
+            }
+          ],
+          "nota": "El algoritmo sigue a la **guía colombiana** y a **ESPID**: no pasar de **6 meses** sin reevaluar."
+        },
+        {
+          "asunto": "Edad mínima de la profilaxis",
+          "posturas": [
+            {
+              "fuente": "Guía colombiana 2023",
+              "dice": "Nitrofurantoína **no antes de 3 meses**.",
+              "paginas": "1268"
+            },
+            {
+              "fuente": "Consenso suizo 2021",
+              "dice": "Trimetoprim-sulfametoxazol y nitrofurantoína desde los **30 días**.",
+              "paginas": "669"
+            },
+            {
+              "fuente": "EAU 2026",
+              "dice": "Trimetoprim-sulfametoxazol y nitrofurantoína **no antes de 2 meses**.",
+              "paginas": "51"
+            }
+          ],
+          "nota": "El algoritmo toma el límite **más prudente** de la nitrofurantoína: **3 meses**. Entre **1 y 2 meses**, decidir con infectología o nefrología."
+        },
+        {
+          "asunto": "Cambiar la profilaxis si hace una ITU",
+          "posturas": [
+            {
+              "fuente": "Consenso suizo 2021",
+              "dice": "Considerarlo con **dos o más** ITU.",
+              "paginas": "670-671"
+            },
+            {
+              "fuente": "Autore 2023",
+              "dice": "**No hay evidencia** suficiente para recomendarlo.",
+              "paginas": "19"
+            }
+          ],
+          "nota": "El algoritmo sigue al consenso suizo: **considerarlo** con la segunda ITU."
+        }
+      ],
+      "enlaces": [
+        {
+          "texto": "ITU con profilaxis: qué dar",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "trat_cap"
+        }
+      ],
+      "opciones": [
+        {
+          "texto": "Profilaxis en marcha",
+          "siguiente_nodo": "trat_prevencion"
+        }
+      ],
+      "referencias": [
+        {
+          "titulo": "Tabla 5: trimetoprim-sulfametoxazol",
+          "paginas": "1268",
+          "texto": "TMP-SMX 2 mg/kg/día",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Tabla 5: nitrofurantoína",
+          "paginas": "1268",
+          "texto": "Nitrofurantoina* 2 mg/kg/día",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Nitrofurantoína: no antes de 3 meses",
+          "paginas": "1268",
+          "texto": "No usar en menores de 3 meses.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Tabla 5: cefalexina",
+          "paginas": "1268",
+          "texto": "Cefalexina 25-30 mg/kg/día",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Según la resistencia local",
+          "paginas": "1268",
+          "texto": "La elección del agente antimicrobiano para profilaxis antibiótica debe estar ajustada a los perfiles de resistencia antimicrobiana local.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Documentar la duración y revisar cada 6 meses",
+          "paginas": "1268",
+          "texto": "Siempre que se inicie profilaxis se debe documentar la duración planificada. La indicación debe revisarse máximo cada 6 meses y definir su continuidad en relación con la evolución clínica",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Más de 6 meses: infectología",
+          "paginas": "1268",
+          "texto": "Se sugiere la evaluación por infectología pediátrica en situaciones especiales como ITU por gérmenes multiresistentes y tiempo de profilaxis superior a 6 meses.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Cistouretrografía: 3 días",
+          "paginas": "1268",
+          "texto": "Se recomienda el uso de profilaxis antibiótica por 3 días para la realización de CUGM, iniciando un día antes y terminando un día después del examen.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=30",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Cistouretrografía: dosis terapéutica",
+          "paginas": "1269",
+          "texto": "Con respecto a la dosis profiláctica para la realización de CUGM y urodinamia, se recomienda dosis terapéutica por 3 días, iniciando el día previo al procedimiento.",
+          "fuente": "Guía colombiana 2023",
+          "anio": "2023",
+          "url": "https://rcientificas.uninorte.edu.co/index.php/salud/article/download/15034/214421446971/214421469757#page=31",
+          "cita": "Espitaleta Z, Figueroa VH, Meza Martínez AI, Guerrero Tinoco GA, Carrascal Guzmán MI, et al. Recomendaciones basadas en guías de práctica clínica sobre diagnóstico, tratamiento y seguimiento de infección de tracto urinario en pacientes pediátricos en Colombia. Salud Uninorte. 2023;39(3):1239-1270. doi:10.14482/sun.39.03.456.987. Licencia CC BY-NC 4.0."
+        },
+        {
+          "titulo": "Primera línea: nitrofurantoína y trimetoprim",
+          "paginas": "51",
+          "texto": "Substances of first choice are nitrofurantoin and trimethoprim. In exceptional cases, oral cephalosporin can be used.",
+          "fuente": "EAU 2026",
+          "anio": "2026",
+          "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=51",
+          "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026)."
+        },
+        {
+          "titulo": "Sin evidencia para cambiar tras una ITU",
+          "paginas": "19",
+          "texto": "There is insufficient evidence to recommend changing the prophylactic antibiotic after a breakthrough UTI in children already on prophylaxis.",
+          "fuente": "Autore 2023 (Italia)",
+          "anio": "2023",
+          "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=19",
+          "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
+          "imagen_evidencia": "evidencia_itupediatrica_pag19_evidencia_cambiar_tras_itu.png"
+        },
+        {
+          "titulo": "Con profilaxis, otro antibiótico",
+          "paginas": "e215",
+          "texto": "For children on antibiotic prophylaxis, a different antibiotic choice is needed (GRADE C).",
+          "fuente": "ESPID 2025",
+          "anio": "2025",
+          "cita": "Bryant PA, Bitsori M, Vardaki K, Vaezipour N, Khan M, Buettcher M. Guidelines for complicated urinary tract infections in children: a review by the European Society for Pediatric Infectious Diseases. Pediatr Infect Dis J 2025;44(6):e211-e223. Licencia CC BY 4.0.",
+          "url": "https://europepmc.org/articles/PMC12058373?pdf=render#page=5",
+          "imagen_evidencia": "evidencia_itupediatrica_pag5_e_profilaxis_otro.png"
+        },
+        {
+          "titulo": "Tabla 2: trimetoprima-sulfametoxazol en la cistitis",
+          "paginas": "669",
+          "texto": "Trimethoprim-sulfamethoxazole 3–5 mg/kg/dose 2× daily p.o. 320 mg Based on trimethoprim; age > 30 days; contraindicated in hyperbilirubinaemia",
+          "fuente": "Consenso suizo 2021",
+          "anio": "2021",
+          "cita": "Buettcher M, Trueck J, Niederer-Loher A, et al. Swiss consensus recommendations on urinary tract infections in children. Eur J Pediatr 2021;180:663-674. Licencia CC BY 4.0.",
+          "url": "https://link.springer.com/content/pdf/10.1007/s00431-020-03714-4.pdf#page=7",
+          "imagen_evidencia": "evidencia_itupediatrica_pag7_s_t2_tmp.png"
+        },
+        {
           "titulo": "Profilaxis: 3 a 6 meses",
           "paginas": "e217",
           "texto": "Duration of CAP should not exceed 3–6 months followed by critical reevaluation (GRADE D).",
@@ -6172,43 +6860,6 @@
           "imagen_evidencia": "evidencia_itupediatrica_pag7_e_cap_farmaco.png"
         },
         {
-          "titulo": "Profilaxis: evidencia en conflicto",
-          "paginas": "51",
-          "texto": "Its use causes a reduction of the number of recurrent symptomatic UTIs, but long-term use of antibacterial prophylaxis has also been associated with increased microbial resistance",
-          "fuente": "EAU 2026",
-          "anio": "2026",
-          "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
-          "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=51"
-        },
-        {
-          "titulo": "Profilaxis en el megauréter",
-          "paginas": "51",
-          "texto": "The Panel recommend chemoprophylaxis for the first year of life in patients with evidence of megaureter.",
-          "fuente": "EAU 2026",
-          "anio": "2026",
-          "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
-          "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=51"
-        },
-        {
-          "titulo": "Uréter de 7 mm o más",
-          "paginas": "51",
-          "texto": "A prospective multicentre study demonstrated that a ureteral diameter of 7mm or greater indicates a higher risk of UTI, and that these patients may benefit from chemoprophylaxis administration",
-          "fuente": "EAU 2026",
-          "anio": "2026",
-          "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
-          "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=51"
-        },
-        {
-          "titulo": "Megauréter y dilatación mayor de 7 mm",
-          "paginas": "19",
-          "texto": "Continuous antibiotic prophylaxis may be considered in children with hydroureteronephrosis and ureteral dilation > 7 mm or primary obstructive megaureter.",
-          "fuente": "Autore 2023 (Italia)",
-          "anio": "2023",
-          "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
-          "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=19",
-          "imagen_evidencia": "evidencia_itupediatrica_pag19_i_megaureter.png"
-        },
-        {
           "titulo": "Recomendación 11: cirugía en el reflujo alto",
           "paginas": "671",
           "texto": "with recurrent infections on prophylactic antibiotics or parental hesitancy to use antibiotics, surgical intervention (e.g., endoscopic injections of bulking agents or ureteric reimplantation) may be an alternative",
@@ -6219,16 +6870,6 @@
           "imagen_evidencia": "evidencia_itupediatrica_pag9_s_cirugia.png"
         },
         {
-          "titulo": "Reflujo III-IV: no de rutina",
-          "paginas": "18",
-          "texto": "continuous antibiotic prophylaxis is not routinely recommended in children with high-grade (III–IV) or dilating VUR.",
-          "fuente": "Autore 2023 (Italia)",
-          "anio": "2023",
-          "cita": "Autore G, Bernardi L, Ghidini F, et al. Antibiotic prophylaxis for the prevention of urinary tract infections in children: guideline and recommendations from the Emilia-Romagna pediatric urinary tract infections (UTI-Ped-ER) study group. Antibiotics 2023;12(6):1040. Licencia CC BY 4.0.",
-          "url": "https://mdpi-res.com/d_attachment/antibiotics/antibiotics-12-01040/article_deploy/antibiotics-12-01040.pdf#page=18",
-          "imagen_evidencia": "evidencia_itupediatrica_pag18_i_rvu_alto.png"
-        },
-        {
           "titulo": "Tabla 1: profilaxis, edad mínima",
           "paginas": "51",
           "texto": "Sulfamethoxazole 1-2 Not recommended under two months of age Sulfamethoxazole 1-2 Up to three months of age",
@@ -6236,86 +6877,6 @@
           "anio": "2026",
           "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
           "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=51"
-        }
-      ],
-      "opciones": [
-        {
-          "texto": "Profilaxis decidida",
-          "siguiente_nodo": "trat_prevencion"
-        }
-      ],
-      "media": [
-        {
-          "recurso": "itu_grados_reflujo.gif",
-          "titulo": "Los grados del reflujo",
-          "descripcion": "Hasta dónde sube el contraste y cuánto dilata la vía en cada grado.",
-          "info": "Al orinar, la **vejiga** se contrae y el contraste sube por el **uréter**. En el grado **I** no llega a la pelvis; en el **II** llega sin dilatarla; del **III** al **V** la vía se dilata cada vez más, hasta el **reflujo intrarrenal**. El **IV-V** es de alto riesgo.",
-          "en_texto": "en el RVU III y en el de alto riesgo",
-          "referencias": [
-            {
-              "titulo": "Grados I y II del reflujo",
-              "paginas": "70",
-              "texto": "Grade I Reflux does not reach the renal pelvis; varying degrees of ureteral dilatation Grade II Reflux reaches the renal pelvis; no dilatation of the collecting system; normal fornices",
-              "fuente": "EAU 2026",
-              "anio": "2026",
-              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
-              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
-            },
-            {
-              "titulo": "Grado III del reflujo",
-              "paginas": "70",
-              "texto": "Grade III Mild or moderate dilatation of the ureter, with or without kinking; moderate dilatation of the collecting system; normal or minimally deformed fornices",
-              "fuente": "EAU 2026",
-              "anio": "2026",
-              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
-              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
-            },
-            {
-              "titulo": "Grado IV del reflujo",
-              "paginas": "70",
-              "texto": "Grade IV Moderate dilatation of the ureter, with or without kinking; moderate dilatation of the collecting system; blunt fornices, but impressions of the papillae still visible",
-              "fuente": "EAU 2026",
-              "anio": "2026",
-              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
-              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
-            },
-            {
-              "titulo": "Grado V del reflujo",
-              "paginas": "70",
-              "texto": "Grade V Gross dilatation and kinking of the ureter; marked dilatation of the collecting system; papillary impressions no longer visible; intraparenchymal reflux",
-              "fuente": "EAU 2026",
-              "anio": "2026",
-              "cita": "Radmayr C, Bogaert G, Bujons A, et al. EAU Guidelines on Paediatric Urology, cap. 12: infecciones urinarias en niños. Arnhem: European Association of Urology; 2026 (actualización de marzo de 2026).",
-              "url": "https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Paediatric-Urology-2026.pdf#page=70"
-            },
-            {
-              "titulo": "Reflujo de bajo riesgo",
-              "paginas": "21",
-              "texto": "The panel defines low-risk VUR as a child having both a lower-grade VUR (I-II) and no presence of BBD (excluding functional constipation), per the Rome criteria.",
-              "fuente": "AAP 2026",
-              "anio": "2026",
-              "cita": "Alverson BK, Hains DS, Downs SM, et al. Clinical practice guideline for the diagnosis and treatment of urinary tract infection in children from 8 days to 5 years of age. Pediatrics 2026;158(4):e2026078565.",
-              "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-078565/1971229/pediatrics.2026078565.pdf#page=21"
-            },
-            {
-              "titulo": "Reflujo de alto riesgo",
-              "paginas": "21",
-              "texto": "For children with high-risk VUR, CAP is an option. The panel defined high-risk VUR as the presence of any of the following: Grade IV or V VUR Intrarenal reflux",
-              "fuente": "AAP 2026",
-              "anio": "2026",
-              "cita": "Alverson BK, Hains DS, Downs SM, et al. Clinical practice guideline for the diagnosis and treatment of urinary tract infection in children from 8 days to 5 years of age. Pediatrics 2026;158(4):e2026078565.",
-              "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-078565/1971229/pediatrics.2026078565.pdf#page=21"
-            },
-            {
-              "titulo": "Reflujo de grado III",
-              "paginas": "21",
-              "texto": "CAP is a reasonable option for patients with grade III VUR for patients and caregivers who place a higher value on the uncertain reduction in the risk of infections",
-              "fuente": "AAP 2026",
-              "anio": "2026",
-              "cita": "Alverson BK, Hains DS, Downs SM, et al. Clinical practice guideline for the diagnosis and treatment of urinary tract infection in children from 8 days to 5 years of age. Pediatrics 2026;158(4):e2026078565.",
-              "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-078565/1971229/pediatrics.2026078565.pdf#page=21"
-            }
-          ]
         }
       ]
     },
@@ -6525,6 +7086,13 @@
         {
           "texto": "Disfunción y estreñimiento revisados",
           "siguiente_nodo": "prev_no_antibiotica"
+        }
+      ],
+      "enlaces": [
+        {
+          "texto": "Profilaxis: a quién dársela",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "prev_cap"
         }
       ]
     },
