@@ -127,7 +127,7 @@
         {
           "texto": "Niños",
           "siguiente_nodo": "nodo_ninos",
-          "descripcion": "De 0 a 5 años, con el esquema al día"
+          "descripcion": "De 0 a 8 años, con el esquema al día"
         },
         {
           "texto": "Atrasados",
@@ -291,47 +291,47 @@
         {
           "texto": "6 semanas",
           "siguiente_nodo": "nin_2m",
-          "descripcion": "De 1 mes y medio a menos de 3 meses"
+          "descripcion": "De 6 semanas a menos de 3 meses"
         },
         {
           "texto": "3 meses",
           "siguiente_nodo": "nin_4m",
-          "descripcion": "De 3 a 4 meses"
+          "descripcion": "De 3 meses a menos de 4 meses y medio"
         },
         {
           "texto": "4 meses y medio",
           "siguiente_nodo": "nin_18sem",
-          "descripcion": "De 4 meses y medio a 5 meses"
+          "descripcion": "De 4 meses y medio a menos de 6"
         },
         {
           "texto": "6 meses",
           "siguiente_nodo": "nin_6m",
-          "descripcion": "6 meses"
+          "descripcion": "De 6 a menos de 7 meses"
         },
         {
           "texto": "7 meses",
           "siguiente_nodo": "nin_7m",
-          "descripcion": "De 7 a 8 meses"
+          "descripcion": "De 7 a menos de 9 meses"
         },
         {
           "texto": "9 meses",
           "siguiente_nodo": "nin_9m",
-          "descripcion": "De 9 a 11 meses"
+          "descripcion": "De 9 a menos de 12 meses"
         },
         {
           "texto": "12 meses",
           "siguiente_nodo": "nin_12m",
-          "descripcion": "De 12 a 17 meses"
+          "descripcion": "De 12 a menos de 18 meses"
         },
         {
           "texto": "18 meses",
           "siguiente_nodo": "nin_18m",
-          "descripcion": "De 18 meses a 4 años"
+          "descripcion": "De 18 meses a menos de 5 años"
         },
         {
           "texto": "5 años",
           "siguiente_nodo": "nin_5a",
-          "descripcion": "De 5 a 8 años"
+          "descripcion": "De 5 a menos de 9 años"
         }
       ],
       "referencias": [
@@ -459,15 +459,16 @@
     "nin_rn": {
       "tipo": "pregunta",
       "titulo": "Aplicar BCG y hepatitis B al recién nacido",
-      "texto": "- Aplicar la **BCG**, dosis única, contra la meningitis tuberculosa.\n- Aplicar la **hepatitis B** del recién nacido, idealmente en las primeras **12 horas**.\n- Preguntar por la **vacuna materna contra el VSR** y valorar **nirsevimab** antes del egreso.",
-      "pie_nodo": "¿Recibió la BCG y la hepatitis B al nacer?",
+      "texto": "- Aplicar la **hepatitis B** del recién nacido, idealmente en las primeras **12 horas**.\n- Aplicar la **BCG**, dosis única, si pesó **más de 2.000 g** y no hay motivo para diferirla.\n- Preguntar por la **vacuna materna contra el VSR** y valorar **nirsevimab** antes del egreso.",
+      "pie_nodo": "¿Tiene la BCG y la hepatitis B del nacimiento?",
       "opciones": [
         {
-          "texto": "Sí: próxima cita a las 6 semanas",
-          "siguiente_nodo": "nin_2m"
+          "texto": "Sí, o la BCG se difirió a propósito",
+          "siguiente_nodo": "nin_2m",
+          "descripcion": "Próxima cita a las 6 semanas"
         },
         {
-          "texto": "No las recibió",
+          "texto": "Le falta alguna sin motivo",
           "siguiente_nodo": "nodo_atrasados",
           "contexto": "- Se debe entrar por **Menor de 12 meses**, que dice cómo ponerlo al día."
         }
@@ -511,9 +512,18 @@
           "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/DDSPP/lin-tec-ac-monoclonales-vsr.pdf#page=28",
           "cita": "Ministerio de Salud y Protección Social. Lineamiento técnico y operativo nacional para la aplicación de anticuerpos monoclonales contra el virus sincitial respiratorio: estrategia híbrida con la vacunación materna. Versión 1. Bogotá; septiembre de 2026.",
           "imagen_evidencia": "evidencia_inmunizaciones_pai_pag28_nirsevimab_antes_egreso.png"
+        },
+        {
+          "titulo": "BCG al nacer con más de 2.000 g",
+          "paginas": "3",
+          "texto": "En el esquema del PAI se aplica al nacimiento con peso mayor a 2.000 g",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=3"
         }
       ],
-      "contexto": "El peso al nacer y las **pruebas de la madre** pueden cambiar lo que recibe hoy: hepatitis B, VIH o tratamiento con **anti-TNF**.",
+      "contexto": "El peso y la madre pueden cambiar lo que recibe hoy: **HBsAg positivo**, VIH o tratamiento con **anti-TNF**.",
       "enlaces": [
         {
           "texto": "Casos especiales al nacer",
@@ -530,11 +540,11 @@
     "nin_2m": {
       "tipo": "pregunta",
       "titulo": "Iniciar las vacunas de las 6 semanas",
-      "texto": "- Aplicar desde el **mes y medio** (antes, a los 2 meses) la primera dosis de:\n  - **pentavalente** (DPT, Hib y hepatitis B)\n  - **VIP** contra la poliomielitis\n  - **rotavirus**, por boca\n  - **neumococo**\n- Con peso al nacer de **2.000 gramos o menos**, la **hexavalente** reemplaza la pentavalente y la VIP.\n- Fuera del PAI, la SCP recomienda **meningococo** ACWY y B desde los **2 meses**.",
+      "texto": "- Aplicar desde el **mes y medio** (en el esquema anterior, a los 2 meses) la primera dosis de:\n  - **pentavalente** (DPT, Hib y hepatitis B)\n  - **VIP** contra la poliomielitis\n  - **rotavirus**, por boca\n  - **neumococo**\n- Si nació con **2.000 gramos o menos**, la **hexavalente** reemplaza la pentavalente y la VIP.\n- Fuera del PAI, la SCP recomienda **meningococo** ACWY y B desde los **2 meses**.",
       "alertas": [
         {
-          "titulo": "Rotavirus: edad máxima",
-          "texto": "La **primera dosis** se pone sólo hasta los **3 meses y 21 días**. Si no la recibió a tiempo, **no se pone**: sin primera no hay segunda."
+          "titulo": "Rotavirus: edad máxima y a quién no",
+          "texto": "**Primera dosis** sólo hasta los **3 meses y 21 días**. No darla con invaginación previa, **inmunodeficiencia** combinada grave o madre que recibió **rituximab** o similares."
         }
       ],
       "enlaces": [
@@ -645,13 +655,22 @@
           "anio": "2026",
           "url": "https://scp.com.co/calendarios-vacunales-scp/",
           "cita": "Sociedad Colombiana de Pediatría. Calendarios vacunales SCP: esquema sugerido para niños, niñas y adolescentes. Bogotá: SCP; septiembre de 2026."
+        },
+        {
+          "titulo": "Rotavirus: contraindicaciones",
+          "paginas": "5",
+          "texto": "Antecedente de invaginación intestinal, inmunodeficiencia combinada severa o anafilaxia. Recién nacidos hijos de madre que recibieron anticuerpos anti-CD20 (rituximab, ocrelizumab y ofatumumab) durante el embarazo",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=5"
         }
       ]
     },
     "nin_4m": {
       "tipo": "pregunta",
       "titulo": "Aplicar las segundas dosis de los 3 meses",
-      "texto": "- Aplicar a los **3 meses** (antes, a los 4 meses) la segunda dosis de:\n  - **pentavalente**, o la **hexavalente**, que ya lleva la VIP\n  - **VIP**, si recibe pentavalente\n  - **rotavirus**, sólo hasta los **11 meses y 29 días**\n  - **neumococo**\n- Fuera del PAI, la segunda dosis de **meningococo** ACWY y B va a los **4 meses**.",
+      "texto": "- Aplicar a los **3 meses** (en el esquema anterior, a los 4 meses) la segunda dosis de:\n  - **pentavalente**, o la **hexavalente**, que ya lleva la VIP\n  - **VIP**, si recibe pentavalente\n  - **rotavirus**, sólo hasta los **11 meses y 29 días**\n  - **neumococo**\n- Fuera del PAI, la segunda dosis de **meningococo** ACWY y B va a los **4 meses**.",
       "pie_nodo": "¿Tiene al día las dosis de las edades anteriores?",
       "opciones": [
         {
@@ -742,7 +761,7 @@
     "nin_18sem": {
       "tipo": "pregunta",
       "titulo": "Aplicar las terceras dosis de los 4 meses y medio",
-      "texto": "- Aplicar a los **4 meses y medio** (antes, a los 6 meses) la tercera dosis de:\n  - **pentavalente**, o la **hexavalente**, que ya lleva la VIP\n  - **VIP**, si recibe pentavalente\n- Fuera del PAI, la SCP recomienda una **tercera dosis de neumococo**, siempre en el **prematuro** o con riesgo.",
+      "texto": "- Aplicar a los **4 meses y medio** (en el esquema anterior, a los 6 meses) la tercera dosis de:\n  - **pentavalente**, o la **hexavalente**, que ya lleva la VIP\n  - **VIP**, si recibe pentavalente\n- Fuera del PAI, la SCP recomienda a todos una **tercera dosis de neumococo**; en el **prematuro** o con riesgo no debe faltar.",
       "enlaces": [
         {
           "texto": "Vacunas fuera del PAI",
@@ -813,7 +832,7 @@
     "nin_6m": {
       "tipo": "pregunta",
       "titulo": "Aplicar la primera dosis de influenza",
-      "texto": "- Aplicar la primera dosis de **influenza estacional**; la segunda va a las **4 semanas**.\n- En las **zonas priorizadas**, aplicar la **dosis cero** de SR o SRP entre los **6 y 11 meses**.\n- Comprobar que ya tiene la **tercera dosis** de pentavalente y VIP, o de hexavalente.\n- La SCP recomienda también la vacuna contra la **COVID-19** cada año, desde esta edad.",
+      "texto": "- Aplicar la primera dosis de **influenza estacional**; la segunda va a las **4 semanas**.\n- En las **zonas priorizadas**, aplicar la **dosis cero** de SR o SRP entre los **6 y 11 meses**.\n- Comprobar que ya tiene la **tercera dosis** de pentavalente y VIP, o de hexavalente.\n- La SCP recomienda también la **COVID-19** desde esta edad: **2 dosis** y después una cada año.",
       "farmacos": [
         {
           "nombre": "Influenza estacional (6 a 11 meses)",
@@ -922,6 +941,15 @@
           "anio": "2026",
           "url": "https://scp.com.co/calendarios-vacunales-scp/",
           "cita": "Sociedad Colombiana de Pediatría. Calendarios vacunales SCP: esquema sugerido para niños, niñas y adolescentes. Bogotá: SCP; septiembre de 2026."
+        },
+        {
+          "titulo": "COVID-19: primovacunación con 2 dosis",
+          "paginas": "25",
+          "texto": "Se recomiendan vacunas de RNAm en pediatría a partir de los 6 meses, primo vacunación 2 dosis con intervalo mínimo de 1 mes. En adelante vacunación anual con vacunas actualizadas según la vigilancia virológica.",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=25"
         }
       ]
     },
@@ -1343,14 +1371,14 @@
     },
     "atr_lactante": {
       "titulo": "Poner al día al menor de 12 meses",
-      "texto": "- Aplicar las dosis de **pentavalente**, VIP y **neumococo** que le falten para su edad.\n- Aplicar la segunda dosis de **rotavirus** sólo hasta los **11 meses y 29 días**.\n- Desde los **6 meses**, si no está primovacunado, aplicar **2 dosis** de influenza con **4 semanas** de intervalo.\n- Desde los **9 meses**, aplicar la **fiebre amarilla**; en zonas priorizadas, la **dosis cero** de SR o SRP.",
+      "texto": "- Aplicar la **BCG** hasta los **11 meses y 29 días**, si pesa más de **2.000 g** y no hay motivo para diferirla.\n- Poner al día **pentavalente**, VIP y **neumococo**, con **4 semanas** entre dosis.\n- Dar la segunda dosis de **rotavirus** hasta esa misma edad.\n- Desde los **6 meses**, 2 dosis de **influenza** si no está primovacunado.\n- Desde los **9 meses**, **fiebre amarilla**; en zonas priorizadas, **dosis cero** de SR o SRP.",
       "alertas": [
         {
           "titulo": "Rotavirus fuera de edad",
-          "texto": "Pasados los **3 meses y 21 días** sin la primera dosis, **no se aplica** la vacuna contra el rotavirus."
+          "texto": "Sin la primera dosis a los **3 meses y 21 días**, ya **no se aplica**."
         }
       ],
-      "nota_adicional": "La **BCG** que no se puso al nacer, desde los **12 meses** sólo se aplica a la población **indígena o rural dispersa**.",
+      "nota_adicional": "Si no recibió la **hepatitis B** al nacer, bastan las **3 dosis** de la pentavalente. Desde los **12 meses**, la BCG es sólo para la población **indígena, rural dispersa** o desplazada, hasta los 5 años.",
       "enlaces": [
         {
           "texto": "Ir al esquema por edad",
@@ -1428,6 +1456,24 @@
           "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/ET/afiche-esquema-vacunacion-col-2026.pdf#page=2",
           "cita": "Ministerio de Salud y Protección Social. Esquema de vacunación de Colombia. Memoficha del Programa Ampliado de Inmunizaciones (PAI). Actualización julio de 2026.",
           "imagen_evidencia": "evidencia_inmunizaciones_pai_pag2_1_dosis_de_bcg_si.png"
+        },
+        {
+          "titulo": "BCG: edad máxima y excepciones",
+          "paginas": "3",
+          "texto": "Edad máxima de aplicación: 11 meses y 29 días. En población indígena, rural dispersa y desplazada puede aplicarse hasta los 5 años de edad.",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=3"
+        },
+        {
+          "titulo": "Hepatitis B atrasada en el lactante",
+          "paginas": "3",
+          "texto": "Esquemas atrasados: en lactantes: se aplican tres dosis con intervalo mínimo de cuatro semanas entre ellas si se usan vacunas combinadas.",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=3"
         }
       ]
     },
@@ -2110,6 +2156,24 @@
           "anio": "2026",
           "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=21",
           "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026."
+        },
+        {
+          "titulo": "Dengue: contraindicada en inmunodeficiencia",
+          "paginas": "21",
+          "texto": "Contraindicada en personas con inmunodeficiencia congénita o adquirida, incluidas las terapias inmunosupresoras",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=21"
+        },
+        {
+          "titulo": "VPH nonavalente: 3 dosis, o 2 de los 9 a los 14 años",
+          "paginas": "22",
+          "texto": "Dosis: 3 dosis para todas las edades en esquema 0, 1 a 2, y 6 meses. Alternativamente, se puede emplear el esquema de dos dosis en niños y niñas de 9 a 14 años",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=22"
         }
       ],
       "discrepancias": [
@@ -2123,7 +2187,7 @@
             },
             {
               "fuente": "SCP 2026 (anexo)",
-              "dice": "Al menos **2 dosis** de la nonavalente, a los **0 y 6 meses**; **3 dosis** si está inmunosuprimido o empezó después de los **15 años**.",
+              "dice": "**3 dosis** de la nonavalente, o **2 dosis** de los **9 a los 14 años**; con **inmunosupresión**, siempre 3.",
               "paginas": "22"
             }
           ],
@@ -2144,6 +2208,12 @@
             }
           ],
           "nota": "Fuera de los municipios priorizados, la vacuna **no la cubre** el PAI."
+        }
+      ],
+      "alertas": [
+        {
+          "titulo": "La del dengue es una vacuna viva",
+          "texto": "No aplicarla en el **embarazo** ni con **inmunodeficiencia** o tratamiento inmunosupresor."
         }
       ]
     },
@@ -2891,9 +2961,9 @@
           "descripcion": "Abrysvo, nirsevimab y palivizumab"
         },
         {
-          "texto": "Peso al nacer de 2.000 g o menos",
+          "texto": "Hexavalente: nacido con 2.000 g o menos",
           "siguiente_nodo": "esp_hexa",
-          "descripcion": "Hexavalente, prematuro o a término"
+          "descripcion": "Prematuro o a término"
         },
         {
           "texto": "Inmunocompromiso",
@@ -2959,10 +3029,16 @@
           "color": "morado"
         },
         {
-          "texto": "Sólo pesa 2.000 g o menos",
+          "texto": "Sólo el peso: 2.000 g o menos",
           "siguiente_nodo": "esp_rn_peso",
           "color": "azul",
           "descripcion": "HBsAg y VIH de la madre negativos"
+        },
+        {
+          "texto": "Ninguno",
+          "siguiente_nodo": "nodo_ninos",
+          "color": "verde",
+          "descripcion": "Más de 2.000 g y pruebas de la madre negativas"
         }
       ],
       "media": [
@@ -3049,9 +3125,8 @@
       "tipo": "informativo",
       "estilo": "peligro",
       "titulo": "Aplicar vacuna e inmunoglobulina en 12 horas",
-      "contexto": "La vacuna con la inmunoglobulina evita el **94 %** de los **contagios**.",
-      "texto": "- Aplicar la **vacuna** y la **HBIG** en las primeras **12 horas**, en sitios distintos y con cualquier peso.\n- Si nació en casa, aplicar la **HBIG** cuanto antes, como máximo a los **7 días**.\n- Seguir con las dosis de **pentavalente** o hexavalente de su edad.\n- Mantener la **lactancia materna**: no está contraindicada.\n- Pedir **HBsAg y anti-HBs** 3 meses después de la última dosis y nunca antes de los **9 meses** (ver la tabla).",
-      "nota_adicional": "El **90 %** de los recién nacidos infectados queda con hepatitis B **crónica**; en los adultos, menos del **5 %**.",
+      "texto": "- Aplicar la **vacuna** y la **HBIG** en las primeras **12 horas**, en sitios distintos y con cualquier peso.\n- Si nació en casa, aplicar la **HBIG** cuanto antes, como máximo a los **7 días**.\n- Aplicar la **BCG** según el peso y seguir con la **pentavalente** o hexavalente de su edad.\n- Mantener la **lactancia materna**: no está contraindicada.\n- Pedir **HBsAg y anti-HBs** 3 meses después de la **tercera dosis** de pentavalente o hexavalente, nunca antes de los **9 meses** (ver la tabla).",
+      "nota_adicional": "La vacuna con la inmunoglobulina evita el **94 %** de los contagios. Sin ella, el **90 %** de los recién nacidos infectados queda con hepatitis B **crónica**.",
       "farmacos": [
         {
           "nombre": "Inmunoglobulina contra la hepatitis B (HBIG)",
@@ -3084,6 +3159,11 @@
         ]
       },
       "enlaces": [
+        {
+          "texto": "BCG según el peso",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "esp_rn_peso"
+        },
         {
           "texto": "Seguir el esquema por edad",
           "archivo_objetivo": "INTERNO",
@@ -3205,7 +3285,7 @@
       "tipo": "informativo",
       "estilo": "advertencia",
       "titulo": "Vacunar ya y pedir el HBsAg a la madre",
-      "texto": "- Aplicar la **vacuna** en las primeras **12 horas**, sin esperar el resultado.\n- Tomar de inmediato el **HBsAg** a la madre y anotarlo en la historia del bebé.\n- Decidir la **HBIG** con el peso, como en la tabla.\n- Si la madre resulta **positiva**, seguir el caso de HBsAg positivo.",
+      "texto": "- Aplicar la **vacuna** en las primeras **12 horas**, sin esperar el resultado.\n- Tomar de inmediato el **HBsAg** a la madre y anotarlo en la historia del bebé.\n- Decidir la **HBIG** con el peso, como en la tabla.\n- Aplicar la **BCG** al nacer sólo si pesa más de **2.000 g**.\n- Si la madre resulta **positiva**, seguir el caso de HBsAg positivo.",
       "tabla": {
         "titulo": "HBIG según el peso al nacer",
         "en_texto": "la tabla",
@@ -3220,7 +3300,7 @@
           ],
           [
             "**2.000 g o más**",
-            "- Si la madre es **positiva** o el resultado no llega: antes del **egreso** o de los **7 días**"
+            "- Si la madre es **positiva** o el resultado no llega: antes del **egreso** y, como máximo, a los **7 días**"
           ]
         ],
         "resaltar_primera_columna": true
@@ -3229,7 +3309,7 @@
         {
           "nombre": "Inmunoglobulina contra la hepatitis B (HBIG)",
           "dosis": "**0,5 mL** IM, dosis única",
-          "pauta": "En las primeras **12 horas**, en el muslo **contrario** al de la vacuna.",
+          "pauta": "En el momento que dice la **tabla**, en el muslo **contrario** al de la vacuna.",
           "nota": "El MinSalud remite a la dosis del **fabricante**: confirmarla en el inserto. Los 0,5 mL son del protocolo de Manitoba.",
           "paginas": "2"
         }
@@ -3239,6 +3319,11 @@
           "texto": "Si la madre es HBsAg positivo",
           "archivo_objetivo": "INTERNO",
           "nodo_objetivo": "esp_vhb_pos"
+        },
+        {
+          "texto": "BCG según el peso",
+          "archivo_objetivo": "INTERNO",
+          "nodo_objetivo": "esp_rn_peso"
         },
         {
           "texto": "Seguir el esquema por edad",
@@ -3402,16 +3487,12 @@
         ],
         "filas": [
           [
-            "**Más de 2.000 g**",
-            "- **Al nacer**, como indica el PAI"
-          ],
-          [
             "**1.000 a 2.000 g**",
             "- Al superar los **2.000 g**\n- Si egresa antes, se puede aplicar para no perder la **oportunidad**"
           ],
           [
             "**Menos de 1.000 g**",
-            "- **Esperar**: queda por debajo del peso que respalda la OMS"
+            "- **Esperar** a que supere los **2.000 g**: hoy queda por debajo del peso que respalda la OMS"
           ]
         ],
         "resaltar_primera_columna": true
@@ -3521,7 +3602,9 @@
           "Prematuro de menos de **35 semanas**",
           "Madre con **inmunosupresión**",
           "Enfermedad pulmonar crónica o **displasia broncopulmonar**",
+          "**Hipertensión pulmonar** grave",
           "**Cardiopatía congénita** con repercusión o cirugía cardíaca",
+          "**ECMO** o exanguinotransfusión antes de los 6 meses",
           "**Fibrosis quística** o malformación de la vía aérea",
           "Enfermedad **neuromuscular**",
           "**Inmunosupresión** del lactante",
@@ -3566,7 +3649,7 @@
           "nodo_objetivo": "ges_vsr"
         }
       ],
-      "pie_nodo": "¿Cómo está protegido el bebé?",
+      "pie_nodo": "¿Qué protección necesita el bebé?",
       "opciones": [
         {
           "texto": "Alto riesgo",
@@ -3584,11 +3667,6 @@
           "siguiente_nodo": "nodo_ninos",
           "color": "verde",
           "contexto": "- Queda protegido **desde que nace hasta los 6 meses**: no necesita nirsevimab y sigue el esquema por edad."
-        },
-        {
-          "texto": "No hay nirsevimab o ya empezó palivizumab",
-          "siguiente_nodo": "esp_palivizumab",
-          "color": "morado"
         }
       ],
       "referencias": [
@@ -3720,35 +3798,49 @@
           "anio": "2026",
           "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=22",
           "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026."
+        },
+        {
+          "titulo": "Grupo 2: bypass, ECMO o exanguinotransfusión",
+          "paginas": "29",
+          "texto": "Recién nacidos y lactantes <6 meses sometidos a bypass cardiopulmonar, ECMO o exanguinotransfusión, debido a la reducción significativa de anticuerpos circulantes.",
+          "fuente": "MinSalud 2026 (monoclonales VSR)",
+          "anio": "2026",
+          "cita": "Ministerio de Salud y Protección Social. Lineamiento técnico y operativo nacional para la aplicación de anticuerpos monoclonales contra el virus sincitial respiratorio: estrategia híbrida con la vacunación materna. Versión 1. Bogotá; septiembre de 2026.",
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/DDSPP/lin-tec-ac-monoclonales-vsr.pdf#page=29",
+          "imagen_evidencia": "evidencia_inmunizaciones_pai_pag29_grupo_2_bypass_ecmo_o.png"
         }
       ]
     },
     "esp_nirsevimab": {
-      "tipo": "informativo",
+      "tipo": "pregunta",
       "estilo": "exito",
       "titulo": "Aplicar una dosis única de nirsevimab",
       "nota_adicional": "No es una vacuna: son **anticuerpos** ya hechos, que protegen desde la **primera semana** y al menos **5 meses**.",
-      "texto": "- Aplicarlo cuanto antes, idealmente antes del **egreso** del recién nacido.\n- Si no lo recibió al nacer, aplicarlo antes de los **12 meses**, o hasta los **24** si sigue en alto riesgo.\n- Se puede aplicar el mismo día que la **BCG** y la **hepatitis B**, en otro sitio.\n- Posponerlo con **enfermedad febril grave**.",
+      "texto": "- Aplicar una **dosis única** cuanto antes, idealmente antes del **egreso** del recién nacido.\n- Si no, antes de los **12 meses**, o hasta los **24** si sigue en alto riesgo.\n- Se puede aplicar el mismo día que la **BCG** y la **hepatitis B**, en otro sitio.",
       "farmacos": [
         {
           "nombre": "Nirsevimab (Beyfortus)",
           "dosis": "Menos de **5 kg**: **50 mg**. Desde **5 kg**: **100 mg**",
           "pauta": "IM en la **cara anterolateral del muslo**, dosis **única**.",
-          "nota": "Con menos de **1 kg**, valorar **beneficio y riesgo**.",
-          "paginas": "36"
+          "nota": "Con menos de **1 kg**, valorar **beneficio y riesgo**. En una **segunda temporada** (Asociación Española de Pediatría): **100 mg** con menos de 10 kg y **200 mg** desde 10 kg.",
+          "paginas": "23 y 36"
         }
       ],
       "alertas": [
         {
           "titulo": "Comprobar que esté disponible",
-          "texto": "En septiembre de 2026, la SCP informaba que sólo había en **Bogotá**. No está en la UPC: se prescribe por **MIPRES**."
+          "texto": "En septiembre de 2026, la SCP informaba que sólo había en **Bogotá**. Se prescribe por **MIPRES**."
+        },
+        {
+          "titulo": "A quién no aplicarlo",
+          "texto": "Contraindicado con **anafilaxia** previa al fármaco o a los **polisorbatos**. Posponerlo con **enfermedad febril grave** y tener precaución con la trombocitopenia."
         }
       ],
       "burbujas": [
         {
           "en_texto": "dosis única",
           "titulo": "¿Y si le operan el corazón?",
-          "texto": "La circulación extracorpórea **reduce** los anticuerpos circulantes: se puede dar una **dosis adicional** cuando esté estable. Si van menos de **90 días** desde la primera, 50 o 100 mg según el peso; si van más, **50 mg**.",
+          "texto": "La circulación extracorpórea **reduce** los anticuerpos circulantes: se puede dar una **dosis adicional** cuando esté estable. Antes de **90 días** de la primera: **50 o 100 mg** según el peso, o **200 mg** en la segunda temporada. Después: **50 mg**, o **100 mg** en la segunda.",
           "referencias": [
             {
               "titulo": "Dosis adicional tras cirugía cardíaca",
@@ -3761,18 +3853,6 @@
               "imagen_evidencia": "evidencia_inmunizaciones_pai_pag36_dosis_adicional_tras_cirugia_cardiaca.png"
             }
           ]
-        }
-      ],
-      "enlaces": [
-        {
-          "texto": "Si no hay nirsevimab",
-          "archivo_objetivo": "INTERNO",
-          "nodo_objetivo": "esp_palivizumab"
-        },
-        {
-          "texto": "Seguir el esquema por edad",
-          "archivo_objetivo": "INTERNO",
-          "nodo_objetivo": "nodo_ninos"
         }
       ],
       "referencias": [
@@ -3884,13 +3964,56 @@
           "anio": "2026",
           "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=22",
           "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026."
+        },
+        {
+          "titulo": "Segunda temporada: 100 o 200 mg",
+          "paginas": "23",
+          "texto": "Si corresponde a una segunda temporada: 100 mg si pesan <10 kg y 200 mg (2 × 100 mg) si pesan ≥10 kg.",
+          "fuente": "MinSalud 2026 (monoclonales VSR)",
+          "anio": "2026",
+          "cita": "Ministerio de Salud y Protección Social. Lineamiento técnico y operativo nacional para la aplicación de anticuerpos monoclonales contra el virus sincitial respiratorio: estrategia híbrida con la vacunación materna. Versión 1. Bogotá; septiembre de 2026.",
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/DDSPP/lin-tec-ac-monoclonales-vsr.pdf#page=23",
+          "imagen_evidencia": "evidencia_inmunizaciones_pai_pag23_segunda_temporada_100_o_200.png"
+        },
+        {
+          "titulo": "Contraindicación: hipersensibilidad",
+          "paginas": "37",
+          "texto": "Nirsevimab está contraindicado en personas con antecedentes de reacciones graves de hipersensibilidad, incluida la anafilaxia al principio activo o a alguno de los excipientes",
+          "fuente": "MinSalud 2026 (monoclonales VSR)",
+          "anio": "2026",
+          "cita": "Ministerio de Salud y Protección Social. Lineamiento técnico y operativo nacional para la aplicación de anticuerpos monoclonales contra el virus sincitial respiratorio: estrategia híbrida con la vacunación materna. Versión 1. Bogotá; septiembre de 2026.",
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/DDSPP/lin-tec-ac-monoclonales-vsr.pdf#page=37",
+          "imagen_evidencia": "evidencia_inmunizaciones_pai_pag37_contraindicacion_hipersensibilidad.png"
+        },
+        {
+          "titulo": "Trombocitopenia: con precaución",
+          "paginas": "37",
+          "texto": "debe administrarse con precaución a las personas con trombocitopenia, cualquier trastorno de la coagulación o a las personas que reciben terapia anticoagulante.",
+          "fuente": "MinSalud 2026 (monoclonales VSR)",
+          "anio": "2026",
+          "cita": "Ministerio de Salud y Protección Social. Lineamiento técnico y operativo nacional para la aplicación de anticuerpos monoclonales contra el virus sincitial respiratorio: estrategia híbrida con la vacunación materna. Versión 1. Bogotá; septiembre de 2026.",
+          "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/DDSPP/lin-tec-ac-monoclonales-vsr.pdf#page=37",
+          "imagen_evidencia": "evidencia_inmunizaciones_pai_pag37_trombocitopenia_precaucion.png"
+        }
+      ],
+      "pie_nodo": "¿Hay nirsevimab disponible?",
+      "opciones": [
+        {
+          "texto": "Sí: ya se aplicó",
+          "siguiente_nodo": "nodo_ninos",
+          "color": "verde"
+        },
+        {
+          "texto": "No hay, o ya empezó palivizumab",
+          "siguiente_nodo": "esp_palivizumab",
+          "color": "morado"
         }
       ]
     },
     "esp_palivizumab": {
       "tipo": "informativo",
       "titulo": "Usar palivizumab sólo si no hay nirsevimab",
-      "texto": "- No empezar palivizumab si hay **nirsevimab** disponible.\n- Sin nirsevimab, darlo a quien cumpla una **indicación** de la tabla.\n- Si ya empezó palivizumab y llega el nirsevimab:\n  - con **3 dosis o más**, completar con palivizumab\n  - con **menos de 3**, una dosis de nirsevimab **un mes** después de la última",
+      "texto": "- No empezar palivizumab si hay **nirsevimab** disponible.\n- Sin nirsevimab, darlo a quien cumpla una **indicación** de la tabla; si no la cumple, insistir en el **nirsevimab** por MIPRES.\n- Si ya empezó palivizumab y llega el nirsevimab:\n  - con **3 dosis o más**, completar con palivizumab\n  - con **menos de 3**, una dosis de nirsevimab **un mes** después de la última",
       "farmacos": [
         {
           "nombre": "Palivizumab",
@@ -3958,11 +4081,6 @@
         }
       ],
       "enlaces": [
-        {
-          "texto": "Nirsevimab",
-          "archivo_objetivo": "INTERNO",
-          "nodo_objetivo": "esp_nirsevimab"
-        },
         {
           "texto": "Seguir el esquema por edad",
           "archivo_objetivo": "INTERNO",
@@ -4080,12 +4198,22 @@
           "anio": "2024",
           "url": "https://www.revistainfectio.org/P_OJS/index.php/infectio/article/download/1189/1343#page=10",
           "cita": "Galvis CE, et al. Consenso de expertos sobre las recomendaciones de profilaxis con palivizumab para el virus sincitial respiratorio en niños en Colombia. Infectio. 2024;28(3):180-191. doi:10.22354/24223794.1189."
+        },
+        {
+          "titulo": "Dosis después de cirugía o ECMO",
+          "paginas": "188",
+          "texto": "Si un niño se somete a oxigenación por membrana extracorpórea y continúa requiriendo palivizumab, se debe administrar una dosis al finalizar el procedimiento.",
+          "fuente": "Consenso palivizumab 2024",
+          "anio": "2024",
+          "cita": "Galvis CE, et al. Consenso de expertos sobre las recomendaciones de profilaxis con palivizumab para el virus sincitial respiratorio en niños en Colombia. Infectio. 2024;28(3):180-191. doi:10.22354/24223794.1189.",
+          "url": "https://www.revistainfectio.org/P_OJS/index.php/infectio/article/download/1189/1343#page=9"
         }
-      ]
+      ],
+      "nota_adicional": "El consenso no trae una tabla para la **cardiopatía congénita**: decidir con cardiología pediátrica. Tras una cirugía cardíaca o **ECMO** se da una dosis apenas termine."
     },
     "esp_hexa": {
       "titulo": "Usar la hexavalente en el nacido con 2.000 g o menos",
-      "texto": "- Aplicar la **hexavalente acelular** (DPT, Hib, hepatitis B y VIP) en vez de la pentavalente y la VIP.\n- Usarla si nació desde el **1 de agosto de 2026** con **2.000 gramos o menos**, sin importar la edad gestacional.\n- Aplicarla a **todos los gemelos** si al menos uno pesó 2.000 gramos o menos.\n- Contar la **edad cronológica**, no la corregida, y no retrasarla por la prematurez.",
+      "texto": "- Aplicar la **hexavalente acelular** en vez de la pentavalente y la VIP.\n- Usarla si nació desde el **1 de agosto de 2026** con **2.000 gramos o menos**, a cualquier edad gestacional.\n- Aplicarla a **todos los gemelos** si uno pesó 2.000 gramos o menos.\n- Contar la **edad cronológica**, no la corregida.",
       "enlaces": [
         {
           "texto": "Ir a las 6 semanas",
@@ -4186,9 +4314,28 @@
           "anio": "2026",
           "url": "https://scp.com.co/calendarios-vacunales-scp/",
           "cita": "Sociedad Colombiana de Pediatría. Calendarios vacunales SCP: esquema sugerido para niños, niñas y adolescentes. Bogotá: SCP; septiembre de 2026."
+        },
+        {
+          "titulo": "Hexavalente: contraindicaciones",
+          "paginas": "18",
+          "texto": "Antecedente de reacción anafiláctica después de la administración previa de vacuna hexavalente.",
+          "fuente": "MinSalud 2026 (hexavalente)",
+          "anio": "2026",
+          "cita": "Ministerio de Salud y Protección Social. Lineamientos técnicos y operativos para la aplicación de la vacuna hexavalente acelular en población infantil con peso al nacer menor o igual a 2.000 gramos. Versión 2. Bogotá; noviembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/11/lineamiento-vacuna-hexavalente-poblacion-infantil-01092026.pdf#page=18",
+          "imagen_evidencia": "evidencia_inmunizaciones_pai_pag18_hexavalente_contraindicaciones.png"
+        },
+        {
+          "titulo": "Hexavalente: precauciones",
+          "paginas": "19",
+          "texto": "deberá realizarse valoración clínica individual antes de administrar dosis subsecuentes",
+          "fuente": "MinSalud 2026 (hexavalente)",
+          "anio": "2026",
+          "cita": "Ministerio de Salud y Protección Social. Lineamientos técnicos y operativos para la aplicación de la vacuna hexavalente acelular en población infantil con peso al nacer menor o igual a 2.000 gramos. Versión 2. Bogotá; noviembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/11/lineamiento-vacuna-hexavalente-poblacion-infantil-01092026.pdf#page=19",
+          "imagen_evidencia": "evidencia_inmunizaciones_pai_pag19_hexavalente_precauciones.png"
         }
       ],
-      "contexto": "Es una sola inyección con menos **efectos adversos**, porque su componente de tosferina es **acelular**.",
       "tabla": {
         "titulo": "Esquema con hexavalente",
         "en_texto": "**hexavalente acelular**",
@@ -4242,6 +4389,13 @@
           ],
           "nota": "El lineamiento de **noviembre de 2026** es el más reciente. A quien nació **antes de agosto** le aplica el límite de **1.500 gramos**."
         }
+      ],
+      "nota_adicional": "Es una sola inyección con menos **efectos adversos**, porque su componente de tosferina es **acelular**.",
+      "alertas": [
+        {
+          "titulo": "Antes de cada dosis",
+          "texto": "No darla con **anafilaxia** a una dosis previa. Si la anterior causó **fiebre de 40 °C** o más, **hipotonía** o llanto de 3 horas, valorarlo antes."
+        }
       ]
     },
     "esp_inmuno": {
@@ -4286,6 +4440,33 @@
           "anio": "2026",
           "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=22",
           "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026."
+        },
+        {
+          "titulo": "Vacunas vivas: cuáles son",
+          "paginas": "3",
+          "texto": "Las vacunas vivas atenuadas mencionadas en estos anexos son: BCG, rotavirus, fiebre amarilla, SRP, SRPV, varicela, dengue tetravalente",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=3"
+        },
+        {
+          "titulo": "Vacunas vivas: contraindicadas",
+          "paginas": "3",
+          "texto": "Están contraindicadas en inmunosupresión grave y en el embarazo, con las salvedades específicas de cada ficha.",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=3"
+        },
+        {
+          "titulo": "Corticoides y vacunas vivas",
+          "paginas": "3",
+          "texto": "dosis de 2 mg/kg/día o más, o 20 mg/día o más de prednisona, durante 14 días o más, contraindican la vacunación con virus vivos. Debe esperarse al menos un mes tras suspender la terapia.",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=3"
         }
       ],
       "discrepancias": [
@@ -4304,6 +4485,12 @@
             }
           ],
           "nota": "El PAI cubre **2 dosis**; la SCP pide siempre una **tercera** en la inmunosupresión."
+        }
+      ],
+      "alertas": [
+        {
+          "titulo": "Vacunas vivas: no con inmunosupresión grave",
+          "texto": "BCG, **rotavirus**, fiebre amarilla, **triple viral**, varicela y dengue. También con **prednisona** de 2 mg/kg/día (o 20 mg/día) por **14 días** o más: esperar **un mes** tras suspenderla."
         }
       ]
     },
@@ -4500,11 +4687,11 @@
         "filas": [
           [
             "**Hexavalente**",
-            "- **1,5, 3, 4,5 y 18 meses**, en vez de la pentavalente y la VIP"
+            "- **Mes y medio**\n- **3 meses**\n- **4 meses y medio**\n- **18 meses**\n- Reemplaza la **pentavalente** y la VIP"
           ],
           [
             "**Neumococo**, tercera dosis",
-            "- **4,5 meses**"
+            "- **4 meses y medio**"
           ],
           [
             "**Meningococo ACWY**",
@@ -4516,7 +4703,7 @@
           ],
           [
             "**COVID-19**",
-            "- Cada año desde los **6 meses**"
+            "- Desde los **6 meses**: **2 dosis** separadas un mes\n- Después, una **cada año**\n- La SCP la señala como del **PAI**; el MinSalud la da según su lineamiento vigente"
           ],
           [
             "**Dengue**",
@@ -4528,7 +4715,7 @@
           ],
           [
             "**VPH** nonavalente",
-            "- Desde los **9 años**: **2 dosis**, a los 0 y 6 meses"
+            "- De los **9 a los 14 años**: **2 dosis**, a los 0 y 6 meses\n- Desde los **15 años** o con inmunosupresión: **3 dosis**"
           ],
           [
             "**Tdap**",
@@ -4657,6 +4844,39 @@
           "anio": "2026",
           "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=9",
           "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026."
+        },
+        {
+          "titulo": "COVID-19: primovacunación con 2 dosis",
+          "paginas": "25",
+          "texto": "Se recomiendan vacunas de RNAm en pediatría a partir de los 6 meses, primo vacunación 2 dosis con intervalo mínimo de 1 mes. En adelante vacunación anual con vacunas actualizadas según la vigilancia virológica.",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=25"
+        },
+        {
+          "titulo": "Dengue: contraindicada en inmunodeficiencia",
+          "paginas": "21",
+          "texto": "Contraindicada en personas con inmunodeficiencia congénita o adquirida, incluidas las terapias inmunosupresoras",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=21"
+        },
+        {
+          "titulo": "VPH nonavalente: 3 dosis, o 2 de los 9 a los 14 años",
+          "paginas": "22",
+          "texto": "Dosis: 3 dosis para todas las edades en esquema 0, 1 a 2, y 6 meses. Alternativamente, se puede emplear el esquema de dos dosis en niños y niñas de 9 a 14 años",
+          "fuente": "SCP 2026 (anexo)",
+          "anio": "2026",
+          "cita": "Sociedad Colombiana de Pediatría. Vacunación en el curso de vida: anexo unificado. Generalidades, calendarios y fichas técnicas. Bogotá: SCP; septiembre de 2026.",
+          "url": "https://scp.com.co/wp-content/uploads/2026/09/Anexo-SCP-29-septiembre-de-2026-v2.pdf#page=22"
+        }
+      ],
+      "alertas": [
+        {
+          "titulo": "La del dengue es una vacuna viva",
+          "texto": "Contraindicada en el **embarazo**, la **inmunodeficiencia** y con tratamientos inmunosupresores."
         }
       ]
     }
