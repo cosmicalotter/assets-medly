@@ -6,7 +6,8 @@
   "referencias": [
     {
       "titulo": "Blatchford O, Murray WR, Blatchford M. A risk score to predict need for treatment for upper-gastrointestinal haemorrhage. Lancet 2000;356(9238):1318-21.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/11073021/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11073021/",
+      "texto": "The score discriminated well with a ROC curve area of 0.92 (95% CI 0.88-0.95)"
     },
     {
       "titulo": "Orpen-Palmer J, Stanley AJ. A review of risk scores within upper gastrointestinal bleeding. J Clin Med 2023;12(11):3678.",
@@ -31,6 +32,11 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/36174643/",
       "paginas": "1095",
       "texto": "in patients with suspected variceal hemorrhage, endoscopic evaluation should take place within 12 hours from the time of patient presentation provided the patient has been hemodynamically resuscitated."
+    },
+    {
+      "titulo": "Stanley AJ, Laine L, Dalton HR, et al. Comparison of risk scoring systems for patients presenting with upper gastrointestinal bleeding: international multicentre prospective study. BMJ 2017;356:i6432.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28053181/",
+      "texto": "The Glasgow Blatchford score was best (area under the receiver operating characteristic curve (AUROC) 0.86) at predicting intervention or death compared with the full Rockall score (0.70), PNED score (0.69), admission Rockall score (0.66, and AIMS65 score (0.68) (all P<0.001)"
     }
   ],
   "tipoCalculo": "formula",
@@ -237,7 +243,10 @@
       "categoria": "Riesgo muy bajo (≤ 1)",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Bajo riesgo de resangrado, muerte a 30 días o intervención: manejo ambulatorio con endoscopia ambulatoria."
+      "approach": "Riesgo muy bajo de resangrado, de muerte a 30 días o de necesitar una intervención. La ESGE recomienda el manejo ambulatorio con endoscopia programada, si el paciente está estable y puede volver. Se sugiere revisar anticoagulantes, antiagregantes y AINE, dar por escrito los signos de alarma (vómito con sangre, melena, mareo, síncope) y asegurar la fecha de la endoscopia.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 2,
@@ -245,7 +254,28 @@
       "categoria": "Necesita valoración hospitalaria",
       "color": "rojo",
       "match_opcion_index": 1,
-      "approach": "Ingreso; tras la reanimación, endoscopia temprana (≤ 24 h). En 12 h o menos si sigue inestable pese a la reanimación o se sospechan várices."
+      "approach": "Necesita valoración en el hospital. Tras la reanimación, la ESGE recomienda la endoscopia temprana (en 24 horas o menos). En la sospecha de várices, en 12 horas o menos y con un vasoactivo y antibiótico antes. Se sugiere asegurar accesos venosos, pruebas cruzadas, un inhibidor de bomba de protones y una transfusión restrictiva según la hemoglobina. Si sigue inestable, conviene la valoración inmediata por endoscopia y UCI.",
+      "fuentes": [
+        3,
+        4
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Glasgow-Blatchford",
+      "latex": "\\begin{aligned} \\text{GBS} = {} & \\text{urea} + \\text{Hb} + \\text{PAS} + \\text{FC} \\\\ & {}+ \\text{melena} + \\text{síncope} + \\text{hepatopatía} + \\text{IC} \\end{aligned}",
+      "nota": "Total de 0 a 23."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la publicación original, el área bajo la curva fue de 0,92.",
+      "ref": 0
+    },
+    {
+      "texto": "En un estudio internacional fue la mejor escala para predecir intervención o muerte: 0,86, frente a 0,70 del Rockall completo y 0,68 del AIMS65.",
+      "ref": 5
     }
   ]
 }

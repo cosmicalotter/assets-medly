@@ -28,6 +28,11 @@
       "paginas": "144",
       "texto": "The key components are optimization of volume status and perfusion pressure, discontinuation, and avoidance of nephrotoxic agents when possible, monitoring of SCr and urine output",
       "anio": "2026"
+    },
+    {
+      "titulo": "Susantitaphong P, Cruz DN, Cerda J, et al. World incidence of AKI: a meta-analysis. Clin J Am Soc Nephrol 2013;8(9):1482-93.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23744003/",
+      "texto": "Among the 154 studies (n=3,585,911) that adopted a KDIGO-equivalent AKI definition, the pooled incidence rates of AKI were 21.6% in adults (95% confidence interval [95% CI], 19.3 to 24.1) and 33.7% in children (95% CI, 26.9 to 41.3)"
     }
   ],
   "secciones": [
@@ -119,7 +124,7 @@
       "categoria": "Estadio 3 (C3 o U3)",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Medidas de los estadios 1-2 y valorar TRR si persiste o hay indicaciones. B1 añade peor pronóstico.",
+      "approach": "Estadio 3, el más grave. Se recomienda aplicar el paquete de protección renal: suspender nefrotóxicos, optimizar la volemia y la presión de perfusión, ajustar las dosis y vigilar creatinina y diuresis. Además, conviene revisar cada día si aparece una indicación de terapia de reemplazo renal (hiperpotasemia, acidosis o sobrecarga que no responden) y valorarlo pronto con nefrología. Un biomarcador positivo añade peor pronóstico. Se sugiere programar el seguimiento de la función renal tras el alta.",
       "si": {
         "alguno": [
           {
@@ -131,7 +136,11 @@
             "igual": 3
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 4,
@@ -139,7 +148,7 @@
       "categoria": "Estadio 2 (C2 o U2)",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Suspender nefrotóxicos, optimizar volemia y PAM, vigilar creatinina y diuresis, ajustar dosis y estudiar la causa.",
+      "approach": "Estadio 2. Se recomienda aplicar el paquete de protección renal: suspender nefrotóxicos, optimizar la volemia y la presión de perfusión, ajustar las dosis y vigilar creatinina y diuresis. Se sugiere estudiar la causa, si no es clara, con sedimento y ecografía, y repetir el estadio a diario, porque puede avanzar. Conviene evitar medios de contraste y combinaciones nefrotóxicas mientras no se recupere.",
       "si": {
         "alguno": [
           {
@@ -151,7 +160,11 @@
             "igual": 2
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 2,
@@ -159,7 +172,7 @@
       "categoria": "Estadio 1 (C1 o U1)",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Suspender nefrotóxicos, optimizar volemia y PAM, vigilar creatinina y diuresis, ajustar dosis y estudiar la causa.",
+      "approach": "Estadio 1. Se recomienda aplicar el paquete de protección renal: suspender nefrotóxicos, optimizar la volemia y la presión de perfusión, ajustar las dosis y vigilar creatinina y diuresis. Aunque sea leve, se asocia a peor pronóstico, por lo que conviene buscar la causa y corregirla pronto. Se sugiere repetir creatinina y diuresis en 24 horas para confirmar que mejora.",
       "si": {
         "alguno": [
           {
@@ -171,7 +184,11 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 1,
@@ -179,11 +196,16 @@
       "categoria": "Sólo biomarcador (C0 U0 B1)",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "LRA por criterio estructural: suspender nefrotóxicos, optimizar volemia y PAM y vigilar creatinina y diuresis.",
+      "approach": "Hay daño estructural sin cambio de creatinina ni de diuresis. KDIGO 2026 lo incluye como lesión renal aguda. Se recomienda aplicar el paquete de protección renal: suspender nefrotóxicos, optimizar la volemia y la presión de perfusión, ajustar las dosis y vigilar creatinina y diuresis. Conviene interpretarlo con la clínica, porque puede adelantarse al aumento de la creatinina.",
       "si": {
         "id": "b",
         "igual": 1
-      }
+      },
+      "fuentes": [
+        0,
+        1,
+        2
+      ]
     },
     {
       "min": 0,
@@ -191,7 +213,51 @@
       "categoria": "Sin criterio de estadio",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "No alcanza ningún componente: revisar la creatinina basal y repetir creatinina y diuresis."
+      "approach": "No alcanza ningún componente del estadio. Se sugiere confirmar la creatinina basal, repetir creatinina y diuresis si persiste el riesgo y mantener la prevención: buena hidratación y evitar nefrotóxicos innecesarios.",
+      "fuentes": [
+        0
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Estadio de KDIGO 2026",
+      "latex": "\\text{Estadio} = \\max(C,\\ U)",
+      "nota": "C: creatinina; U: diuresis. El biomarcador (B) se informa aparte y añade pronóstico."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La mortalidad sube con el estadio. En un metaanálisis de 154 cohortes con criterios equivalentes a KDIGO, la incidencia fue de 21,6 % en adultos hospitalizados.",
+      "ref": 3
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Estadios por componente",
+      "cabecera": [
+        "Estadio",
+        "Creatinina",
+        "Diuresis"
+      ],
+      "filas": [
+        [
+          "1",
+          "1,5-1,9 × la basal, o ≥ 0,3 mg/dL",
+          "< 0,5 mL/kg/h por 6-12 h"
+        ],
+        [
+          "2",
+          "2,0-2,9 × la basal",
+          "< 0,5 mL/kg/h por más de 12 h"
+        ],
+        [
+          "3",
+          "≥ 3 × la basal, o ≥ 4 mg/dL",
+          "< 0,3 mL/kg/h por más de 24 h, o anuria por más de 12 h"
+        ]
+      ],
+      "ref": 0
     }
   ]
 }

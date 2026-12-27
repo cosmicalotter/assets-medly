@@ -42,6 +42,11 @@
       "paginas": "34",
       "texto": "Puntaje Z de P/T menor de -2 DE. y Edema grado 1 (+) o 2 (++) y Perímetro del brazo menor de 11.5 cm",
       "anio": "2020"
+    },
+    {
+      "titulo": "Tadesse AW, Tadesse E, Berhane Y, et al. Comparison of Mid-Upper Arm Circumference and Weight-for-Height to Diagnose Severe Acute Malnutrition: A Study in Southern Ethiopia. Nutrients 2017;9(3).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28287482/",
+      "texto": "There was fair agreement between the MUAC and WHZ definitions of severe wasting in boys (κ = 0.37) and children younger than 24 months (κ = 0.32) but poor agreement in girls (κ = 0.15) and children aged 24 months and above (κ = 0.13)"
     }
   ],
   "secciones": [
@@ -116,7 +121,11 @@
       "categoria": "Desnutrición aguda severa",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Con puntaje Z menor de -3 o con edema nutricional (el kwashiorkor siempre lo lleva, Tabla 6). Buscar complicaciones (urgencia vital) y decidir el escenario: hospital o casa según la edad, los criterios y la prueba de apetito. Con edema severo (+++), siempre hospital."
+      "approach": "Desnutrición aguda severa, con alto riesgo de muerte. Se sugiere buscar primero complicaciones que son urgencia vital (letargia, hipoglucemia, hipotermia, choque, infección) y decidir el sitio de atención según la edad, los criterios y la prueba de apetito. El menor de 6 meses y quien tiene edema severo (+++) requieren hospital. Sin complicaciones y con buen apetito, puede tratarse en casa con FTLC y controles frecuentes.",
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 1.9,
@@ -128,7 +137,10 @@
       "categoria": "Desnutrición aguda moderada",
       "color": "naranja",
       "match_opcion_index": 0,
-      "approach": "Buscar complicaciones y decidir el escenario: el menor de 6 meses se hospitaliza; de 6 a 59 meses, según los criterios y la prueba de apetito."
+      "approach": "Desnutrición aguda moderada. Se sugiere buscar complicaciones y decidir el escenario: el menor de 6 meses se hospitaliza; entre 6 y 59 meses, depende de los criterios y de la prueba de apetito. Si se trata en casa, conviene iniciar la FTLC, revisar vacunas y desarrollo, enseñar los signos de alarma y programar controles cortos hasta recuperar el peso para la talla.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 1.5,
@@ -140,7 +152,10 @@
       "categoria": "Desnutrición aguda (perímetro del brazo <11,5 cm)",
       "color": "naranja",
       "match_opcion_index": 0,
-      "approach": "El perímetro del brazo menor de 11,5 cm predice muerte y se trata como desnutrición aguda aunque el puntaje Z no llegue a -2: buscar complicaciones y decidir el escenario. No es un grado; el esquema de FTLC lo define el puntaje Z y el edema."
+      "approach": "El perímetro del brazo menor de 11,5 cm predice el riesgo de muerte aunque el puntaje Z no llegue a −2. Se sugiere tratarlo como desnutrición aguda: buscar complicaciones, hacer la prueba de apetito y elegir el escenario. No es un grado de la clasificación; el esquema de FTLC se define con el puntaje Z y el edema.",
+      "fuentes": [
+        3
+      ]
     },
     {
       "min": 0.5,
@@ -152,7 +167,10 @@
       "categoria": "Riesgo de desnutrición aguda",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Buscar los factores de riesgo de la Resolución 115 de 2026: con alguno, de 6 a 59 meses, FTLC a 240-270 kcal/día y control cada 15 días."
+      "approach": "Hay riesgo de desnutrición aguda. Se sugiere buscar una enfermedad reciente y los factores de riesgo de la Resolución 115 de 2026; con alguno, entre 6 y 59 meses, se propone la FTLC a 240 a 270 kcal al día con control cada 15 días. En los demás, conviene asesorar la alimentación y la lactancia y repetir el peso y la talla pronto.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": -0.5,
@@ -164,7 +182,27 @@
       "categoria": "Sin desnutrición aguda",
       "color": "verde",
       "match_opcion_index": 2,
-      "approach": "Peso adecuado para la talla: seguir con la ruta de promoción y mantenimiento de la salud (Resolución 3280 de 2018)."
+      "approach": "Peso adecuado para la talla. Se sugiere seguir con la ruta de promoción y mantenimiento de la salud (Resolución 3280 de 2018): control de crecimiento, vacunas y consejería en alimentación. Conviene mirar también la talla para la edad, porque esta clasificación no detecta el retraso en talla.",
+      "fuentes": [
+        0
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Puntaje Z de peso para la talla",
+      "latex": "\\text{Clasificación} = \\begin{cases} \\text{severa} & Z < -3 \\lor \\text{edema} \\\\ \\text{moderada} & -3 \\le Z < -2 \\\\ \\text{riesgo} & -2 \\le Z < -1 \\\\ \\text{adecuado} & Z \\ge -1 \\end{cases}"
+    },
+    {
+      "titulo": "Puntaje Z (método LMS de la OMS)",
+      "latex": "Z = \\dfrac{(\\text{peso}/M)^L - 1}{L \\times S}",
+      "nota": "L, M y S salen de la tabla de la OMS para el sexo y la talla."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "El peso para la talla y el perímetro del brazo no detectan a los mismos niños: la concordancia fue regular en los varones (kappa de 0,37) y pobre en las niñas (0,15). Por eso se miden los dos.",
+      "ref": 5
     }
   ]
 }

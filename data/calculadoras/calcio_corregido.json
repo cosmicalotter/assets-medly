@@ -72,6 +72,11 @@
       "texto": "In cases where there is a need for a rapid reduction in serum calcium, especially in patients with renal or cardiac dysfunction, hemodialysis is the preferred treatment.",
       "paginas": "13",
       "anio": "2024"
+    },
+    {
+      "titulo": "&#xd6;zdemir E, Y&#x131;lmaz T, D&#xfc;zenci D. Limited diagnostic utility of albumin-corrected calcium in the intensive care unit: A prospective comparison with ionised calcium. PLoS One 2026;21(7):e0354233.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42479742/",
+      "texto": "Payne-corrected calcium correctly identified only 15.2% of truly hypocalcaemic patients (Cohen κ = 0.08), versus 62.8% for total calcium (κ = 0.40)"
     }
   ],
   "secciones": [
@@ -116,7 +121,11 @@
       "categoria": "Bajo: hipocalcemia en el niño",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "En el niño, menos de 8,7 mg/dL es hipocalcemia; en el recién nacido, el corte es 7,5. Confirmarla con el calcio iónico (Kim 2015)."
+      "approach": "En el niño, menos de 8,7 mg/dL sugiere hipocalcemia; en el recién nacido el corte es 7,5. La corrección por albúmina es poco fiable, así que se recomienda confirmar con el calcio iónico. Se sugiere buscar tetania, convulsiones, laringoespasmo o QT largo: con síntomas, el tratamiento IV no debería esperar. Conviene medir también magnesio, fósforo y PTH.",
+      "fuentes": [
+        3,
+        5
+      ]
     },
     {
       "min": 8.7,
@@ -124,7 +133,11 @@
       "categoria": "Normal en el niño",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Dentro del rango del niño. El límite bajo cambia con la edad: 8,0 hasta los 90 días, 9,2 de 181 a 364 días y 8,4 de 12 a 18 años (Zieg 2024, tabla 8). Si hay síntomas, medir el calcio iónico."
+      "approach": "Está en el rango normal del niño, aunque el límite inferior cambia con la edad: 8,0 hasta los 90 días, 9,2 de 181 a 364 días y 8,4 de 12 a 18 años. Si hay síntomas de hipocalcemia, está grave o la albúmina está muy baja, se sugiere medir el calcio iónico, que es el que decide, antes de darlo por normal.",
+      "fuentes": [
+        2,
+        5
+      ]
     },
     {
       "min": 10.8001,
@@ -132,7 +145,10 @@
       "categoria": "Normal hasta los 3 años",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Normal hasta los 3 años (hasta 11,2 mg/dL); por encima de los 4 años el límite es 10,8 (Zieg 2024, tabla 8)."
+      "approach": "Es normal hasta los 3 años (hasta 11,2 mg/dL), pero desde los 4 años el límite es 10,8. Si el niño es mayor, se sugiere repetir la muestra sin torniquete prolongado y confirmar con el calcio iónico. Si persiste alto, conviene medir la PTH y revisar suplementos de vitamina D o calcio.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 11.2001,
@@ -140,7 +156,10 @@
       "categoria": "Hipercalcemia leve",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Leve: menos de 12 mg/dL. Buscar la causa por la PTH (Zieg 2024)."
+      "approach": "Hipercalcemia leve (menos de 12 mg/dL). Suele dar pocos síntomas. Se sugiere confirmarla con el calcio iónico, suspender calcio, vitamina D o tiazidas si los toma, asegurar una buena hidratación y buscar la causa empezando por la PTH. Conviene repetir el calcio pronto para ver si sube.",
+      "fuentes": [
+        4
+      ]
     },
     {
       "min": 12,
@@ -148,7 +167,12 @@
       "categoria": "Hipercalcemia moderada",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Moderada: 12-14 mg/dL. Si hay síntomas, tratar de inmediato: con el riñón y el corazón sanos, solución salina 0,9 % para reponer el volumen y que el riñón elimine el calcio; con falla renal o cardíaca, hemodiálisis (Zieg 2024)."
+      "approach": "Hipercalcemia moderada (12 a 14 mg/dL). Si hay síntomas, se recomienda tratar sin demora: con función renal y cardíaca adecuada, solución salina al 0,9 % para reponer el volumen y favorecer la eliminación de calcio; con falla renal o cardíaca, se considera la hemodiálisis. Se sugiere vigilar el ECG y los electrolitos y buscar la causa con la PTH.",
+      "fuentes": [
+        4,
+        6,
+        7
+      ]
     },
     {
       "min": 14.0001,
@@ -156,7 +180,12 @@
       "categoria": "Hipercalcemia grave",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Grave: más de 14 mg/dL; con más de 15, tratamiento inmediato aunque no haya síntomas. Hemodiálisis si hay falla renal o cardíaca (Zieg 2024)."
+      "approach": "Hipercalcemia grave (más de 14 mg/dL). Por encima de 15 se recomienda el tratamiento inmediato aunque no haya síntomas: solución salina al 0,9 % si el riñón y el corazón lo permiten, o hemodiálisis si hay falla de alguno. Se sugiere el manejo en una unidad con monitor, por el riesgo de arritmia, y consultar pronto a nefrología o endocrinología.",
+      "fuentes": [
+        4,
+        6,
+        8
+      ]
     }
   ],
   "calculo": [
@@ -183,6 +212,43 @@
       "formula": "(ca + 0.8 * (4 - alb)) / 4.008",
       "sufijo": "mmol/L",
       "decimales": 2
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Calcio corregido",
+      "latex": "\\text{Ca}_{\\text{corr}} = \\text{Ca}_{\\text{total}} + 0{,}8 \\times (4 - \\text{albúmina})",
+      "nota": "Calcio en mg/dL y albúmina en g/dL."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La corrección tiene un rendimiento pobre en el paciente crítico: identificó sólo al 15,2 % de los que tenían hipocalcemia real (kappa de 0,08), frente al 62,8 % del calcio total sin corregir. Por eso conviene confirmar con el calcio iónico.",
+      "ref": 9
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Gravedad de la hipercalcemia (calcio total)",
+      "cabecera": [
+        "Grado",
+        "Calcio"
+      ],
+      "filas": [
+        [
+          "Leve",
+          "< 12 mg/dL"
+        ],
+        [
+          "Moderada",
+          "12-14 mg/dL"
+        ],
+        [
+          "Grave",
+          "> 14 mg/dL"
+        ]
+      ],
+      "ref": 4
     }
   ]
 }

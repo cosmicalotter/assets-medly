@@ -23,6 +23,11 @@
       "texto": "In hypokalaemic states – <2% suggests appropriate kidney handling – >4% suggests kidney losses",
       "paginas": "653",
       "anio": "2023"
+    },
+    {
+      "titulo": "Joo KW, Chang SH, Lee JG, et al. Transtubular potassium concentration gradient (TTKG) and urine ammonium in differential diagnosis of hypokalemia. J Nephrol 2000;13(2):120-5.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10858974/",
+      "texto": "TTKG was higher in hypokalemic patients with mineralocorticoid excess (13.3 +/- 4.4) and diuretic usage (8.6 +/- 1.3) and lower in those with diarrhea (1.6 +/- 0.3) than in the normal controls (5.0 +/- 0.7) (p<0.5)"
     }
   ],
   "secciones": [
@@ -76,7 +81,10 @@
       "categoria": "TTKG no válido",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "La orina no está más concentrada que el plasma: el TTKG no es válido. Decidir con la historia y el cociente potasio/creatinina urinario (Zieg 2024)."
+      "approach": "La orina no está más concentrada que el plasma, así que el gradiente no es válido y no debería usarse. Se sugiere decidir con la historia clínica, los fármacos, la diuresis y el cociente potasio/creatinina en orina. Puede repetirse más adelante, cuando la osmolalidad urinaria supere la plasmática.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 0,
@@ -84,7 +92,10 @@
       "categoria": "TTKG menor de 2: ahorra potasio",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "El riñón maneja bien el potasio: buscar una pérdida extrarrenal (diarrea, vómito, sonda, sudor) o una redistribución (Kermond 2023)."
+      "approach": "El riñón ahorra potasio como se espera. Se sugiere buscar una pérdida fuera del riñón (diarrea, vómito, sonda, sudor) o algo que lo mueva hacia las células (insulina, salbutamol, alcalosis). Conviene tratar la causa y reponer según la gravedad, el ECG y los síntomas.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 2,
@@ -92,7 +103,10 @@
       "categoria": "TTKG de 2 a 4: dudoso",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Queda entre los dos cortes de Kermond 2023: decidir con la historia y el cociente potasio/creatinina urinario."
+      "approach": "Queda entre los dos cortes, por lo que no permite decidir por sí solo. Se sugiere apoyarse en la historia (diuréticos, vómito reciente), la presión arterial, los gases y el cociente potasio/creatinina en orina, y repetirlo si la osmolalidad urinaria estaba en el límite.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 4.0001,
@@ -100,7 +114,10 @@
       "categoria": "TTKG mayor de 4: pierde potasio",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Pérdida renal: mirar los gases y la presión arterial para buscar la tubulopatía o el exceso de mineralocorticoides (Kermond 2023)."
+      "approach": "El riñón está perdiendo potasio aunque falte en la sangre. Se sugiere medir los gases y la presión arterial: con alcalosis y presión normal, pensar en diuréticos, vómito, Bartter o Gitelman; con acidosis, en una acidosis tubular renal; con hipertensión, en un exceso de mineralocorticoides. Conviene medir y corregir el magnesio.",
+      "fuentes": [
+        1
+      ]
     }
   ],
   "extras": [
@@ -135,6 +152,43 @@
       "formula": "(ku * osms) / (ks * osmu)",
       "sufijo": "",
       "decimales": 1
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Gradiente transtubular de potasio",
+      "latex": "\\text{TTKG} = \\dfrac{K_{\\text{orina}} / K_{\\text{suero}}}{\\text{Osm}_{\\text{orina}} / \\text{Osm}_{\\text{plasma}}}",
+      "nota": "Sólo es válido si la osmolalidad urinaria es mayor que la plasmática."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En un estudio clásico, el gradiente fue de 13,3 en la hipopotasemia por exceso de mineralocorticoides, de 1,6 en la causada por diarrea y de 5,0 en personas sanas.",
+      "ref": 2
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Lectura en la hipopotasemia",
+      "cabecera": [
+        "TTKG",
+        "Orienta a"
+      ],
+      "filas": [
+        [
+          "< 2",
+          "Manejo renal adecuado"
+        ],
+        [
+          "2-4",
+          "Dudoso"
+        ],
+        [
+          "> 4",
+          "Pérdida renal"
+        ]
+      ],
+      "ref": 1
     }
   ]
 }

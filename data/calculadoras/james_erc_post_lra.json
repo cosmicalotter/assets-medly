@@ -36,6 +36,11 @@
       "paginas": "333",
       "texto": "Many of the recommendations for follow-up of AKI survivors can be effectively provided by non-nephrology healthcare teams, including primary care",
       "anio": "2026"
+    },
+    {
+      "titulo": "James MT, Pannu N, Hemmelgarn BR, et al. Derivation and External Validation of Prediction Models for Advanced Chronic Kidney Disease Following Acute Kidney Injury. JAMA 2017;318(18):1787-1797.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29136443/",
+      "texto": "In the external validation cohort, a multivariable model including these 6 variables had a C statistic of 0.81 (95% CI, 0.75-0.86) and improved discrimination and reclassification compared with reduced models that included age, sex, and discharge serum creatinine value alone"
     }
   ],
   "columnas": [
@@ -294,7 +299,11 @@
       "categoria": "Riesgo <1 %",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Riesgo bajo de ERC avanzada al año: el seguimiento puede hacerlo atención primaria, con función renal y albuminuria a los 3 meses."
+      "approach": "Riesgo menor del 1 % de enfermedad renal crónica avanzada en el año siguiente. El seguimiento puede hacerse en atención primaria. KDIGO sugiere reevaluar la función renal y la albuminuria a los 3 meses. Se sugiere revisar los fármacos antes de reiniciarlos, controlar la presión y explicar qué hacer en los días de enfermedad (vómito, diarrea) para no repetir la lesión.",
+      "fuentes": [
+        2,
+        4
+      ]
     },
     {
       "min": 9,
@@ -302,7 +311,11 @@
       "categoria": "Riesgo 1 a <5 %",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Riesgo bajo de ERC avanzada al año: el seguimiento puede hacerlo atención primaria, con función renal y albuminuria a los 3 meses."
+      "approach": "Riesgo del 1 al 5 %. El seguimiento puede hacerse en atención primaria. KDIGO sugiere reevaluar la función renal y la albuminuria a los 3 meses. Se sugiere evitar los AINE, controlar la presión y la glucemia y remitir si la función no se recupera, si aparece albuminuria o si la creatinina vuelve a subir.",
+      "fuentes": [
+        2,
+        4
+      ]
     },
     {
       "min": 15,
@@ -310,7 +323,11 @@
       "categoria": "Riesgo 5 a <10 %",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Riesgo creciente de ERC avanzada al año: a más riesgo, más se beneficia del seguimiento por nefrología. Función y albuminuria a los 3 meses."
+      "approach": "Riesgo del 5 al 10 %. KDIGO sugiere reevaluar la función renal y la albuminuria a los 3 meses. A medida que aumenta el riesgo, más se beneficia del seguimiento por nefrología, por lo que conviene considerarlo. Se sugiere un control antes de los 3 meses, ajustar los fármacos y tratar la albuminuria.",
+      "fuentes": [
+        2,
+        4
+      ]
     },
     {
       "min": 18,
@@ -318,7 +335,11 @@
       "categoria": "Riesgo 10 a <20 %",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Riesgo creciente de ERC avanzada al año: a más riesgo, más se beneficia del seguimiento por nefrología. Función y albuminuria a los 3 meses."
+      "approach": "Riesgo del 10 al 20 %. Se sugiere el seguimiento por nefrología, con un primer control temprano tras el alta. KDIGO sugiere reevaluar la función renal y la albuminuria a los 3 meses. Conviene revisar con cuidado los fármacos, tratar la presión y la albuminuria y dar al paciente un resumen escrito de lo que pasó.",
+      "fuentes": [
+        2,
+        4
+      ]
     },
     {
       "min": 20,
@@ -326,7 +347,23 @@
       "categoria": "Riesgo ≥20 %",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Riesgo creciente de ERC avanzada al año: a más riesgo, más se beneficia del seguimiento por nefrología. Función y albuminuria a los 3 meses."
+      "approach": "Riesgo de 20 % o más. Se recomienda el seguimiento por nefrología desde el alta, con controles frecuentes de creatinina, potasio y volemia. KDIGO sugiere reevaluar la función renal y la albuminuria a los 3 meses. Conviene hablar con el paciente sobre el riesgo de necesitar diálisis en el futuro y sobre cómo proteger la función que le queda.",
+      "fuentes": [
+        2,
+        4
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\text{Puntaje} = \\text{edad} + \\text{sexo} + \\text{Cr}_{\\text{basal}} + \\text{albuminuria} + \\text{estadio} + \\text{Cr}_{\\text{alta}}",
+      "nota": "Total de 0 a 28."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Un modelo con estas 6 variables tuvo un estadístico C de 0,81 (IC 95 % de 0,75 a 0,86) en la validación externa.",
+      "ref": 5
     }
   ]
 }

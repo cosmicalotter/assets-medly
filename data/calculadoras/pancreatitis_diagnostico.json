@@ -112,7 +112,7 @@
       "categoria": "Pancreatitis aguda confirmada",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Buscar la causa (ecografía hepatobiliar, triglicéridos y calcio) y estratificar la gravedad con el SIRS, el BISAP y la escala de Marshall.",
+      "approach": "Cumple 2 de los 3 criterios: el diagnóstico queda establecido y no hace falta una tomografía para confirmarlo. Se sugiere buscar la causa (ecografía hepatobiliar, triglicéridos, calcio y fármacos), estimar la gravedad con SIRS, BISAP y Marshall, e iniciar líquidos con metas, analgesia y vía oral temprana según la tolerancia.",
       "si": {
         "suma": [
           "a",
@@ -120,7 +120,11 @@
           "c"
         ],
         "minimo": 2
-      }
+      },
+      "fuentes": [
+        0,
+        4
+      ]
     },
     {
       "min": 1,
@@ -128,7 +132,7 @@
       "categoria": "Dudosa: un solo criterio",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Si el criterio que tiene es el dolor o la enzima, confirmar con TC con contraste; en el embarazo, ecografía y, si no es concluyente, RM.",
+      "approach": "Un solo criterio no basta. Si tiene el dolor típico sin elevación suficiente de la enzima, o la enzima alta con un dolor atípico, se sugiere confirmar con tomografía con contraste; en el embarazo, ecografía y, si no aclara, resonancia. Una consulta tardía puede mostrar la enzima ya normal. Conviene buscar a la vez otras causas urgentes de dolor abdominal.",
       "si": {
         "suma": [
           "a",
@@ -137,7 +141,11 @@
         ],
         "minimo": 1,
         "maximo": 1
-      }
+      },
+      "fuentes": [
+        1,
+        3
+      ]
     },
     {
       "min": 0,
@@ -145,7 +153,23 @@
       "categoria": "No cumple criterios",
       "color": "verde",
       "match_opcion_index": 2,
-      "approach": "Buscar otra causa del dolor abdominal; la enzima alta sin dolor típico no predice pancreatitis."
+      "approach": "No cumple criterios. Se sugiere buscar otra causa del dolor: úlcera perforada, colecistitis, isquemia intestinal, infarto inferior o aneurisma. Una lipasa alta sin dolor compatible no predice pancreatitis y puede verse en falla renal, colecistitis u obstrucción. Conviene no hacer seguimiento de la enzima, porque no aporta.",
+      "fuentes": [
+        5
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Regla de 2 de 3",
+      "latex": "\\text{Pancreatitis aguda} \\iff \\text{dolor} + \\text{enzima} \\ge 3 \\times \\text{LSN} + \\text{imagen} \\ge 2\\ \\text{criterios}",
+      "nota": "LSN: límite superior de lo normal."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: es la definición internacional de Atlanta revisada (2012), que adoptan las guías posteriores.",
+      "ref": 4
     }
   ]
 }

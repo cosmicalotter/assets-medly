@@ -64,7 +64,10 @@
       "categoria": "G1: normal o alto",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Filtrado normal o alto: por sí solo no indica enfermedad renal; valorar la albuminuria."
+      "approach": "Filtrado normal o alto. Por sí solo no indica enfermedad renal: haría falta albuminuria u otro signo de daño por más de 3 meses. En personas con diabetes, hipertensión o antecedente familiar, se sugiere medir la relación albúmina/creatinina en orina y repetir la función renal de forma periódica.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 60,
@@ -72,7 +75,10 @@
       "categoria": "G2: descenso leve",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Descenso leve: valorar junto con la albuminuria (categorías A de KDIGO)."
+      "approach": "Descenso leve. Sin albuminuria ni otro daño no se considera enfermedad renal crónica, y puede ser esperable con la edad. Se sugiere medir la relación albúmina/creatinina en orina, controlar la presión y la glucemia y repetir la creatinina en los controles.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 45,
@@ -80,7 +86,10 @@
       "categoria": "G3a: descenso leve-moderado",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Descenso leve-moderado: valorar junto con la albuminuria (categorías A de KDIGO)."
+      "approach": "Descenso leve a moderado. Si se mantiene más de 3 meses, es enfermedad renal crónica. La categoría se completa con la albuminuria. Se sugiere confirmar con otra medición, buscar la causa, revisar los fármacos y valorar los tratamientos que frenan la progresión. En duda, la cistatina C ayuda a precisar.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 30,
@@ -88,7 +97,10 @@
       "categoria": "G3b: descenso moderado-grave",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Descenso moderado-grave: valorar junto con la albuminuria (categorías A de KDIGO)."
+      "approach": "Descenso moderado a grave. Se sugiere confirmar la cronicidad, buscar la causa y las complicaciones (anemia, hueso, potasio, acidosis), ajustar las dosis y evitar los AINE. La categoría se completa con la albuminuria. Conviene estimar el riesgo de falla renal y revisar los criterios de remisión.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 15,
@@ -96,7 +108,10 @@
       "categoria": "G4: descenso grave",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Descenso grave: valorar junto con la albuminuria (categorías A de KDIGO)."
+      "approach": "Descenso grave: es criterio de remisión a nefrología. Se sugiere ajustar todos los fármacos de eliminación renal, buscar complicaciones y empezar a hablar de las opciones de reemplazo renal o del manejo conservador. Conviene proteger las venas del brazo no dominante para un acceso futuro.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 0,
@@ -104,7 +119,10 @@
       "categoria": "G5: fallo renal",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Fallo renal."
+      "approach": "Falla renal. Se recomienda el seguimiento por nefrología y decidir con el paciente entre trasplante, diálisis o manejo conservador, según los síntomas y sus preferencias, no sólo por la cifra. Si es un hallazgo nuevo, conviene descartar pronto una lesión renal aguda, con potasio, gases y ecografía.",
+      "fuentes": [
+        1
+      ]
     }
   ],
   "referencias": [
@@ -117,9 +135,67 @@
       "titulo": "Uriarte-Ayestarán MI, Gutiérrez-Misis A, Castell-Alcalá MV, et al. Implementation of KDIGO CKD screening and its prognostic implications in community-dwelling adults aged 75 years or older. J Clin Med 2026;15(16):6151.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42652556/",
       "texto": "eGFR was categorized as G1 (≥90 mL/min/1.73 m2), G2 (60–89 mL/min/1.73 m2), G3a (45–59 mL/min/1.73 m2), G3b (30–44 mL/min/1.73 m2), G4 (15–29 mL/min/1.73 m2), and G5 (<15"
+    },
+    {
+      "titulo": "Delanaye P, Masson I, Maillard N, et al. The New 2021 CKD-EPI Equation Without Race in a European Cohort of Renal Transplanted Patients. Transplantation 2022;106(12):2443-2447.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35915546/",
+      "texto": "Although the 4 equations exhibited a similar level of imprecision, the bias of the new CKD-EPI equation was +5.5 (4.0; 6.6) mL/min/1.73 m², much higher than the bias of the classical CKD-EPI, EKFC, and Modified Diet in Renal Diseases (MDRD)"
     }
   ],
   "instrucciones": "Creatinina estable (no en lesión renal aguda), medida con método estandarizado. Cambia la unidad si la tienes en µmol/L.",
   "limitaciones": "Es una estimación: el 85 % o más de los valores cae dentro de ±30 % del filtrado medido. Las categorías G se interpretan junto con la albuminuria (A1-A3).",
-  "decimales": 0
+  "decimales": 0,
+  "formulas": [
+    {
+      "titulo": "CKD-EPI 2021 (creatinina)",
+      "latex": "\\text{TFG} = 142 \\times \\min\\left(\\dfrac{\\text{Cr}}{\\kappa}, 1\\right)^{\\alpha} \\times \\max\\left(\\dfrac{\\text{Cr}}{\\kappa}, 1\\right)^{-1{,}200} \\times 0{,}9938^{\\text{edad}} \\times s",
+      "nota": "Mujer: κ = 0,7, α = −0,241 y s = 1,012. Hombre: κ = 0,9, α = −0,302 y s = 1."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la validación, el 85 % o más de las estimaciones quedó dentro del 30 % de la TFG medida. No usa la raza.",
+      "ref": 0
+    },
+    {
+      "texto": "En una cohorte europea de trasplantados renales, sobrestimó la TFG 5,5 mL/min/1,73 m², más que la ecuación anterior: conviene cautela en ese grupo.",
+      "ref": 2
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Categorías de la TFG (KDIGO)",
+      "cabecera": [
+        "Categoría",
+        "TFG (mL/min/1,73 m²)"
+      ],
+      "filas": [
+        [
+          "G1",
+          "≥ 90"
+        ],
+        [
+          "G2",
+          "60-89"
+        ],
+        [
+          "G3a",
+          "45-59"
+        ],
+        [
+          "G3b",
+          "30-44"
+        ],
+        [
+          "G4",
+          "15-29"
+        ],
+        [
+          "G5",
+          "< 15"
+        ]
+      ],
+      "ref": 1
+    }
+  ]
 }

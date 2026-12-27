@@ -156,6 +156,11 @@
       "texto": "31-45 kg 1-1.5 (1.4-2.2) 1.5-3 (2.2-4.3) 3-4 (4.3-5.8) >45 kg 0.5-1 (0.7-1.4) 1-2(1.4-2.9) 2-3 (2.9-4.3)",
       "paginas": "2338",
       "anio": "2018"
+    },
+    {
+      "titulo": "Wang J, Xu E, Xiao Y. Isotonic versus hypotonic maintenance IV fluids in hospitalized children: a meta-analysis. Pediatrics 2014;133(1):105-13.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24379232/",
+      "texto": "The meta-analysis showed significantly higher risk of hypotonic IV fluids for developing hyponatremia (RR 2.24, 95% CI 1.52 to 3.31) and severe hyponatremia (RR 5.29, 95% CI 1.74 to 16.06)"
     }
   ],
   "secciones": [
@@ -292,7 +297,13 @@
       "categoria": "Hasta 10 kg",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Calcular 100 mL/kg/día (≈4 mL/kg/h) por cada kilo (ESPGHAN, tabla 4). Usar una solución isotónica con cloruro de potasio y dextrosa (AAP) y ajustar a la fiebre, las pérdidas y la clínica."
+      "approach": "Volumen de 100 mL/kg al día (unos 4 mL/kg por hora) por cada kilo. Se sugiere una solución isotónica con dextrosa y cloruro de potasio, como recomienda la AAP desde los 28 días, porque reduce la hiponatremia. El cálculo es un punto de partida: conviene aumentarlo con fiebre o pérdidas, reducirlo si hay riesgo de retener agua (posoperatorio, enfermedad pulmonar o neurológica, ventilación mecánica) y vigilar peso, diuresis y sodio.",
+      "fuentes": [
+        1,
+        4,
+        16,
+        17
+      ]
     },
     {
       "min": 1000.0001,
@@ -300,7 +311,14 @@
       "categoria": "Entre 10 y 20 kg",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Calcular 1000 mL por los primeros 10 kg más 50 mL/kg (≈2 mL/kg/h) por cada kilo sobre 10 (ESPGHAN, tabla 4). Usar una solución isotónica con cloruro de potasio y dextrosa (AAP)."
+      "approach": "Volumen de 1000 mL por los primeros 10 kg más 50 mL/kg al día (unos 2 mL/kg por hora) por cada kilo adicional. Se sugiere una solución isotónica con dextrosa y cloruro de potasio, como recomienda la AAP desde los 28 días, porque reduce la hiponatremia. El cálculo es un punto de partida: conviene aumentarlo con fiebre o pérdidas, reducirlo si hay riesgo de retener agua (posoperatorio, enfermedad pulmonar o neurológica, ventilación mecánica) y vigilar peso, diuresis y sodio.",
+      "fuentes": [
+        1,
+        2,
+        4,
+        16,
+        17
+      ]
     },
     {
       "min": 1500.0001,
@@ -308,7 +326,13 @@
       "categoria": "Más de 20 kg",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Calcular 1500 mL por los primeros 20 kg más 25 mL/kg (≈1 mL/kg/h) por cada kilo sobre 20 (ESPGHAN, tabla 4). Usar una solución isotónica con cloruro de potasio y dextrosa (AAP)."
+      "approach": "Volumen de 1500 mL por los primeros 20 kg más 25 mL/kg al día (alrededor de 1 mL/kg por hora) por cada kilo adicional. Se sugiere una solución isotónica con dextrosa y cloruro de potasio, como recomienda la AAP desde los 28 días, porque reduce la hiponatremia. El cálculo es un punto de partida: conviene aumentarlo con fiebre o pérdidas, reducirlo si hay riesgo de retener agua (posoperatorio, enfermedad pulmonar o neurológica, ventilación mecánica) y vigilar peso, diuresis y sodio.",
+      "fuentes": [
+        2,
+        4,
+        16,
+        17
+      ]
     }
   ],
   "extras": [
@@ -524,5 +548,22 @@
         "color": "gris"
       }
     ]
-  }
+  },
+  "formulas": [
+    {
+      "titulo": "Holliday-Segar",
+      "latex": "\\text{mL/día} = \\begin{cases} 100 \\times P & P \\le 10 \\\\ 1000 + 50 \\times (P - 10) & 10 < P \\le 20 \\\\ 1500 + 25 \\times (P - 20) & P > 20 \\end{cases}",
+      "nota": "P es el peso en kg. Para la bomba, dividir entre 24."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La AAP informa que hay que tratar a 7,5 niños con soluciones isotónicas para evitar una hiponatremia.",
+      "ref": 6
+    },
+    {
+      "texto": "Un metaanálisis encontró más riesgo de hiponatremia (RR de 2,24) y de hiponatremia grave (RR de 5,29) con las soluciones hipotónicas.",
+      "ref": 21
+    }
+  ]
 }

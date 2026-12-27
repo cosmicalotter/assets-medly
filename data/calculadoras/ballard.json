@@ -16,6 +16,11 @@
       "titulo": "Organización Mundial de la Salud. Preterm birth (nota descriptiva).",
       "url": "https://www.who.int/news-room/fact-sheets/detail/preterm-birth",
       "texto": "extremely preterm (less than 28 weeks) very preterm (28 to less than 32 weeks) moderate to late preterm (32 to 37 weeks)."
+    },
+    {
+      "titulo": "Lee AC, Panchal P, Folger L, et al. Diagnostic Accuracy of Neonatal Assessment for Gestational Age Determination: A Systematic Review. Pediatrics 2017;140(6).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29150458/",
+      "texto": "Compared with ultrasound, the Dubowitz score dated 95% of pregnancies within ±2.6 weeks (n = 7 studies), while the Ballard score overestimated GA (0.4 weeks) and dated pregnancies within ±3.8 weeks (n = 9)"
     }
   ],
   "columnas": [
@@ -243,7 +248,11 @@
       "categoria": "Prematuro extremo (< 28 sem)",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Menos de 28 semanas según la escala (OMS: prematuro extremo)."
+      "approach": "Corresponde a un prematuro extremo. Se sugiere el manejo en una unidad neonatal de alta complejidad, con cuidado de la temperatura, la respiración, los líquidos, la glucemia y la infección. En este grupo conviene aplicar la escala antes de las 12 horas de vida, cuando es más exacta. La escala estima, no reemplaza una fecha confiable por ecografía temprana o última menstruación.",
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 10,
@@ -251,7 +260,10 @@
       "categoria": "Muy prematuro (28-31 sem)",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "De 28 a menos de 32 semanas según la escala (OMS: muy prematuro)."
+      "approach": "Corresponde a un muy prematuro. Se sugiere el manejo en una unidad neonatal, con vigilancia de la respiración, las apneas, la glucemia, la nutrición y la infección, y tamizaje de hemorragia intraventricular y de retinopatía según el protocolo local. La escala estima, no reemplaza una fecha confiable por ecografía temprana o última menstruación.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 20,
@@ -259,7 +271,11 @@
       "categoria": "Prematuro moderado o tardío (32-36 sem)",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "De 32 a 36 semanas según la escala (OMS: prematuro moderado a tardío). Puede sobrestimar la edad en prematuros."
+      "approach": "Corresponde a un prematuro moderado o tardío. Se sugiere vigilar la temperatura, la succión, la glucemia, la bilirrubina y la respiración, aunque se vea bien. La escala puede sobrestimar la edad en prematuros, por lo que conviene ser prudente antes de tratarlo como a término. La escala estima, no reemplaza una fecha confiable por ecografía temprana o última menstruación.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 33,
@@ -267,7 +283,10 @@
       "categoria": "A término (37-41 sem)",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "De 37 a 41 semanas según la escala."
+      "approach": "Corresponde a un recién nacido a término. Se sugiere el cuidado habitual y comparar el peso, la talla y el perímetro cefálico con las curvas para esa edad, para reconocer si es pequeño o grande. Si el puntaje no concuerda con la fecha obstétrica, conviene repetirlo con otro examinador. La escala estima, no reemplaza una fecha confiable por ecografía temprana o última menstruación.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 45,
@@ -275,7 +294,10 @@
       "categoria": "Postérmino (≥ 42 sem)",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "42 semanas o más según la escala."
+      "approach": "Corresponde a un postérmino. Se sugiere vigilar la glucemia, la temperatura y la respiración, por el riesgo de aspiración de meconio y de insuficiencia placentaria, y revisar si hay pérdida de peso o piel descamada. La escala estima, no reemplaza una fecha confiable por ecografía temprana o última menstruación.",
+      "fuentes": [
+        0
+      ]
     }
   ],
   "instrucciones": "Examina antes de las 12 h de vida si parece menor de 26 semanas (es cuando es más exacta) y en las primeras 96 h en el resto. Puntúa sólo los genitales de su sexo.",
@@ -286,6 +308,63 @@
       "formula": "(2 * total + 120) / 5",
       "sufijo": "semanas",
       "decimales": 1
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Edad gestacional",
+      "latex": "\\text{EG (semanas)} = \\dfrac{2 \\times \\text{puntaje} + 120}{5}",
+      "nota": "El puntaje suma 6 signos neuromusculares y 6 físicos; va de −10 a 50."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la publicación original, la correlación con la fecha obstétrica fue de 0,97 en los prematuros extremos; la diferencia media fue de 0,32 semanas en ellos y de 0,15 en toda la población.",
+      "ref": 0
+    },
+    {
+      "texto": "Una revisión sistemática encontró que, frente a la ecografía, sobrestima la edad 0,4 semanas y ubica el 95 % de los casos en un margen de ±3,8 semanas.",
+      "ref": 3
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Puntaje y edad gestacional",
+      "cabecera": [
+        "Puntaje",
+        "Semanas"
+      ],
+      "filas": [
+        [
+          "−10",
+          "20"
+        ],
+        [
+          "0",
+          "24"
+        ],
+        [
+          "10",
+          "28"
+        ],
+        [
+          "20",
+          "32"
+        ],
+        [
+          "30",
+          "36"
+        ],
+        [
+          "40",
+          "40"
+        ],
+        [
+          "50",
+          "44"
+        ]
+      ],
+      "ref": 0
     }
   ]
 }

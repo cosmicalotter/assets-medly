@@ -68,7 +68,10 @@
       "categoria": "Menos de 15 mL",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Cerebelosa: el volumen no indica cirugía, pero sí el deterioro neurológico, la compresión del tronco o la hidrocefalia obstructiva."
+      "approach": "Menos de 15 mL. En una hemorragia cerebelosa, el volumen por sí solo no indica cirugía, pero sí el deterioro neurológico, la compresión del tronco o la hidrocefalia obstructiva. En la supratentorial se sugiere el manejo médico: control de la presión, reversión de la anticoagulación y vigilancia. Conviene repetir la imagen si empeora, porque el hematoma crece sobre todo en las primeras horas.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 15,
@@ -76,7 +79,11 @@
       "categoria": "15 a 29 mL",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Cerebelosa ≥ 15 mL: evacuación quirúrgica inmediata. Supratentorial > 20-30 mL con GCS 5-12: evacuación mínimamente invasiva razonable."
+      "approach": "De 15 a 29 mL. En la hemorragia cerebelosa, desde 15 mL la AHA/ASA 2022 recomienda la evacuación quirúrgica inmediata. En la supratentorial de más de 20 a 30 mL con Glasgow de 5 a 12, considera razonable la evacuación mínimamente invasiva. Se sugiere consultar pronto a neurocirugía y repetir la medición si cambia la clínica.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 30,
@@ -84,7 +91,11 @@
       "categoria": "30 a 80 mL",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Suma 1 punto en la escala ICH. Lobar con GCS 5-14 y < 24 h desde el inicio: candidata a evacuación mínimamente invasiva."
+      "approach": "De 30 a 80 mL: suma 1 punto en la escala ICH. Si es lobar, con Glasgow de 5 a 14 y menos de 24 horas desde el inicio, la ESO/EANS 2025 sugiere la evacuación mínimamente invasiva en un centro con experiencia. En la cerebelosa se recomienda la evacuación inmediata. Se sugiere el manejo en UCI y la valoración temprana por neurocirugía.",
+      "fuentes": [
+        1,
+        3
+      ]
     },
     {
       "min": 80.01,
@@ -92,14 +103,17 @@
       "categoria": "Más de 80 mL",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Suma 1 punto en la escala ICH. Hematoma muy grande: consultar pronto a neurocirugía."
+      "approach": "Más de 80 mL: hematoma muy grande, que suma 1 punto en la escala ICH y queda fuera del perfil en que se demostró el beneficio de la vía mínimamente invasiva. Se sugiere consultar de inmediato a neurocirugía por si se necesita una craneotomía o craniectomía para salvar la vida, vigilar en UCI y hablar con la familia del pronóstico y de las metas.",
+      "fuentes": [
+        3
+      ]
     }
   ],
   "referencias": [
     {
       "titulo": "Kothari RU, Brott T, Broderick JP, et al. The ABCs of measuring intracerebral hemorrhage volumes. Stroke 1996;27(8):1304-5.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/8711791/",
-      "texto": "A is the greatest hemorrhage diameter by CT, B is the diameter 90 degrees to A, and C is the approximate number of CT slices with hemorrhage multiplied by the slice thickness."
+      "texto": "The ICH volumes for 118 patients were evaluated in a mean of 38 seconds and correlated with planimetric measurements (R2 = 9.6)"
     },
     {
       "titulo": "Greenberg SM, Ziai WC, Cordonnier C, et al. 2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage (AHA/ASA). Stroke 2022;53(7):e282-e361. Recomendación 6.1.4.1.",
@@ -118,9 +132,35 @@
       "url": "https://doi.org/10.1177/23969873251340815",
       "paginas": "1037",
       "texto": "with respect to the haematoma volume (30–80 mL as calculated by the ABC/2 method), level of consciousness (GCS 5–14), and a time from onset of symptoms to surgery (<24 h)"
+    },
+    {
+      "titulo": "Webb AJ, Ullman NL, Morgan TC, et al. Accuracy of the ABC/2 Score for Intracerebral Hemorrhage: Systematic Review and Analysis of MISTIE, CLEAR-IVH, and CLEAR III. Stroke 2015;46(9):2470-6.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26243227/",
+      "texto": "Although RC-ABC overestimated CTP-based volume on average (RC-ABC, 15.2 cm(3); CTP, 12.7 cm3), agreement was reasonable when categorized into mild, moderate, and severe ICH (κ=0.75; P<0.001)"
     }
   ],
   "instrucciones": "A: diámetro mayor en el corte donde el hematoma es más grande. B: diámetro perpendicular a A en ese corte. C: cortes con sangre × grosor del corte. Mide A y B en cm.",
   "limitaciones": "Sobrestima los hematomas irregulares o lobulados y los de densidad heterogénea (anticoagulados). No incluye la sangre intraventricular.",
-  "decimales": 1
+  "decimales": 1,
+  "formulas": [
+    {
+      "titulo": "Método ABC/2",
+      "latex": "V = \\dfrac{A \\times B \\times C}{2}",
+      "nota": "V en mL; A y B en cm."
+    },
+    {
+      "titulo": "Altura C, en cm",
+      "latex": "C = \\dfrac{\\text{cortes con sangre} \\times \\text{grosor (mm)}}{10}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En el estudio original se calculó en 38 segundos en promedio, con una concordancia excelente entre observadores (coeficiente de 0,99).",
+      "ref": 0
+    },
+    {
+      "texto": "Tiende a sobrestimar un poco: en un estudio midió 15,2 mL frente a 12,7 por planimetría, con buena concordancia al agrupar por tamaño (kappa de 0,75).",
+      "ref": 4
+    }
+  ]
 }

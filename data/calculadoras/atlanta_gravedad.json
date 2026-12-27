@@ -56,6 +56,11 @@
       "paginas": "4",
       "texto": "All patients with severe acute pancreatitis need to be assessed with contrast-enhanced computed tomography (CE-CT) or magnetic resonance imaging (MRI).",
       "anio": "2019"
+    },
+    {
+      "titulo": "Ignatavicius P, Gulla A, Cernauskis K, et al. How severe is moderately severe acute pancreatitis? Clinical validation of revised 2012 Atlanta Classification. World J Gastroenterol 2017;23(43):7785-7790.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29209119/",
+      "texto": "Under Atlanta 1992 classification 56 (54.4%) cases were classified as \"mild\" and 47 (45.6%) as \"severe\". Using the revised classification (Atlanta 2012), the patient stratification was different: 49 (47.6%) mild, 27 (26.2%) moderately severe and 27 (26.2%) severe AP cases"
     }
   ],
   "secciones": [
@@ -122,11 +127,16 @@
       "categoria": "Grave",
       "color": "rojo",
       "match_opcion_index": 2,
-      "approach": "UCI y soporte de órganos; TC con contraste a las 72-96 h del inicio para buscar la necrosis. Su mortalidad llega al 36-50 %.",
+      "approach": "Falla orgánica que dura más de 48 horas: es la forma grave, con una mortalidad del 36 al 50 % si aparece en los primeros días. Se sugiere el manejo en UCI con soporte de órganos y nutrición enteral temprana. La WSES recomienda una tomografía con contraste, idealmente a las 72 a 96 horas del inicio, para buscar necrosis. Conviene remitir a un centro con experiencia en pancreatitis grave.",
       "si": {
         "id": "falla",
         "igual": 2
-      }
+      },
+      "fuentes": [
+        2,
+        4,
+        6
+      ]
     },
     {
       "min": 1,
@@ -134,7 +144,7 @@
       "categoria": "Moderadamente grave",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "Seguir el tratamiento y buscar las complicaciones locales; TC con contraste sólo si no mejora a las 72-96 h o empeora.",
+      "approach": "Hay falla orgánica que cedió antes de 48 horas o una complicación local o sistémica. Se sugiere continuar el tratamiento con vigilancia estrecha y buscar las complicaciones: dolor que vuelve, fiebre, leucocitosis o intolerancia a la vía oral. La tomografía con contraste se propone si no mejora a las 72 a 96 horas o si empeora. Suele necesitar una estancia más larga.",
       "si": {
         "alguno": [
           {
@@ -150,7 +160,11 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 0,
@@ -158,7 +172,23 @@
       "categoria": "Leve",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Tratamiento de soporte y vía oral temprana; suele irse de alta en la fase temprana y no necesita imagen del páncreas."
+      "approach": "Sin falla orgánica ni complicaciones. Se sugiere analgesia, líquidos con metas y vía oral temprana según la tolerancia. No suele necesitar imagen del páncreas y con frecuencia puede irse de alta en la primera semana. Conviene tratar la causa: en la biliar, la colecistectomía en el mismo ingreso; en la alcohólica, una intervención breve.",
+      "fuentes": [
+        0,
+        5
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Clasificación de Atlanta revisada (2012)",
+      "latex": "\\text{Gravedad} = \\begin{cases} \\text{grave} & \\text{falla orgánica} > 48\\ \\text{h} \\\\ \\text{moderadamente grave} & \\text{falla} < 48\\ \\text{h o complicación} \\\\ \\text{leve} & \\text{ninguna} \\end{cases}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Al aplicar la clasificación revisada a una cohorte de 103 pacientes, el 47,6 % quedó como leve, el 26,2 % como moderadamente grave y el 26,2 % como grave.",
+      "ref": 7
     }
   ]
 }

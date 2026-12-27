@@ -87,6 +87,11 @@
       "paginas": "2",
       "texto": "5. Pleural effusion (on CT scan or chest X ray or USG) Each point on BISAP score is worth 1 point.",
       "anio": "2019"
+    },
+    {
+      "titulo": "Gao W, Yang HX, Ma CE. The Value of BISAP Score for Predicting Mortality and Severity in Acute Pancreatitis: A Systematic Review and Meta-Analysis. PLoS One 2015;10(6):e0130412.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26091293/",
+      "texto": "The overall sensitivity of a BISAP score of ≥3 for mortality was 56% (95% CI, 53%-60%), with a specificity of 91% (95% CI, 90%-91%)"
     }
   ],
   "columnas": [
@@ -185,7 +190,11 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Mortalidad < 1 % en el grupo de menor riesgo. Sin falla orgánica, tratar en hospitalización general y reevaluar a las 48 h."
+      "approach": "Menos de 3 puntos: en el grupo de menor riesgo la mortalidad fue menor del 1 %. Si no hay falla orgánica, se sugiere tratar en hospitalización general con analgesia, líquidos guiados por metas y vía oral temprana. Conviene repetir la valoración a las 24 y 48 horas, porque un puntaje bajo al ingreso no descarta que evolucione a una forma grave.",
+      "fuentes": [
+        2,
+        8
+      ]
     },
     {
       "min": 3,
@@ -193,7 +202,29 @@
       "categoria": "Predicción de gravedad",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Más falla orgánica (OR 7,4), falla persistente (OR 12,7) y necrosis (OR 3,8); mortalidad > 20 % en el grupo de mayor riesgo. Cuidados intermedios; donde no los hay, el estándar colombiano indica UCI."
+      "approach": "Con 3 o más puntos aumenta el riesgo de falla orgánica (OR de 7,4), de falla persistente (OR de 12,7) y de necrosis (OR de 3,8). La guía española recomienda los cuidados intermedios si se predice gravedad; donde no los hay, el estándar colombiano propone la UCI. Se sugiere vigilar de cerca respiración, riñón y presión, reponer líquidos con metas y remitir pronto si el centro no tiene UCI.",
+      "fuentes": [
+        3,
+        4,
+        6,
+        7
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{BISAP} = {} & \\text{BUN > 25 mg/dL}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Conciencia alterada}\\;(0\\text{ o }1) \\\\ & {}+ \\text{SIRS}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Edad > 60 años}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Derrame pleural}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "Total de 0 a 5, con los datos de las primeras 24 horas."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la cohorte de validación, el área bajo la curva para la mortalidad fue de 0,82, similar al APACHE II (0,83).",
+      "ref": 0
+    },
+    {
+      "texto": "Un metaanálisis encontró que un puntaje de 3 o más tiene una especificidad de 91 % para la mortalidad, pero una sensibilidad de sólo 56 %: un valor bajo no la descarta.",
+      "ref": 12
     }
   ]
 }

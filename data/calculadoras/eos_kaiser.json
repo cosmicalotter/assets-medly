@@ -106,6 +106,16 @@
       "texto": "It should only be used if it is part of a prospective audit, which should record:",
       "paginas": "22",
       "anio": "2026"
+    },
+    {
+      "titulo": "Deshmukh M, Mehta S, Patole S. Sepsis calculator for neonatal early onset sepsis - a systematic review and meta-analysis. J Matern Fetal Neonatal Med 2021;34(11):1832-1840.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31352846/",
+      "texto": "Meta-analysis (random effects model) showed that implementation of sepsis calculator was associated with reduced antibiotic usage [N = 172,385; OR = 0.22 (0.14-0.36); p < .00001; heterogeneity (I2) = 97%, Number needed to treat (NNT): 22], laboratory tests [N ="
+    },
+    {
+      "titulo": "Achten NB, Pl&#xf6;tz FB, Klingenberg C, et al. Stratification of Culture-Proven Early-Onset Sepsis Cases by the Neonatal Early-Onset Sepsis Calculator: An Individual Patient Data Meta-Analysis. J Pediatr 2021;234:77-84.e8.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33545190/",
+      "texto": "By 12 hours of age, these proportions changed to 143 (61.1%; 95% CI, 54.5%-67.4%), 26 (11.1%; 95% CI, 7.4%-15.9%), and 65 (27.8%; 95% CI, 22.1%-34.0%) of 234 EOS cases, respectively"
     }
   ],
   "secciones": [
@@ -333,7 +343,11 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Menos de **1 por 1000**: el riesgo no indica **hemocultivo** ni antibiótico. Si está **clínicamente enfermo**, tomar el hemocultivo y dar el **antibiótico** sea cual sea el riesgo."
+      "approach": "El riesgo es menor de 1 por 1000: por sí solo no indica hemocultivo ni antibiótico, y puede seguirse el cuidado habitual. Pero si el recién nacido se ve clínicamente enfermo, la AAP recomienda tomar el hemocultivo e iniciar el antibiótico sea cual sea la cifra. Conviene reevaluar el estado clínico con frecuencia en las primeras 24 horas y volver a calcular si cambia.",
+      "fuentes": [
+        1,
+        8
+      ]
     },
     {
       "min": 1,
@@ -341,7 +355,11 @@
       "categoria": "Riesgo intermedio",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "De **1 a menos de 3 por 1000**: tomar el **hemocultivo** y vigilar de cerca; el riesgo aún no indica antibiótico. Si está **clínicamente enfermo**, dar el **antibiótico** sea cual sea el riesgo."
+      "approach": "El riesgo está entre 1 y 3 por 1000: la AAP recomienda tomar un hemocultivo y vigilar de cerca, con signos vitales frecuentes durante las primeras 24 horas. El riesgo aún no indica antibiótico, salvo que el recién nacido se vea enfermo o aparezcan signos. Conviene repetir la exploración con un mismo examinador cuando se pueda.",
+      "fuentes": [
+        1,
+        6
+      ]
     },
     {
       "min": 3,
@@ -349,7 +367,60 @@
       "categoria": "Riesgo alto",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "**3 por 1000** o más: tomar **hemocultivo** e iniciar **antibiótico empírico**."
+      "approach": "El riesgo es de 3 por 1000 o más: la AAP recomienda tomar el hemocultivo e iniciar el antibiótico empírico. Se sugiere hacerlo pronto y vigilar los signos vitales. Conviene revisar el antibiótico a las 36 a 48 horas: si el cultivo es negativo y el recién nacido está bien, suele poder suspenderse.",
+      "fuentes": [
+        1,
+        7
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Riesgo por cada 1000 nacidos vivos",
+      "latex": "P = 1000 \\times LR \\times e^{x}"
+    },
+    {
+      "titulo": "Exponente del modelo",
+      "latex": "\\begin{aligned} x = {} & \\beta_0 - 6{,}9325 \\times EG + 0{,}0877 \\times EG^2 \\\\ & {}+ 0{,}868 \\times T + 1{,}2256 \\times (RPM + 0{,}05)^{0{,}2} \\\\ & {}+ c_{\\text{EGB}} + c_{\\text{antibiótico}} \\end{aligned}",
+      "nota": "EG en semanas, T en °F y RPM en horas. β₀ depende de la incidencia local y LR del aspecto del bebé: 0,41 si es bueno, 5,0 si es dudoso y 21,2 si está enfermo."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "El modelo con datos maternos tuvo un estadístico C de 0,800 y buena calibración (Hosmer-Lemeshow, P de 0,142).",
+      "ref": 2
+    },
+    {
+      "texto": "Un metaanálisis encontró que su uso redujo los antibióticos (OR de 0,22; hay que aplicarla a 22 recién nacidos para evitar uno).",
+      "ref": 14
+    },
+    {
+      "texto": "No detecta todos los casos: entre 234 sepsis confirmadas, al nacer asignó antibiótico al 40,6 % y a las 12 horas al 61,1 %. Por eso la vigilancia clínica es indispensable.",
+      "ref": 15
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Umbrales de la AAP",
+      "cabecera": [
+        "Riesgo",
+        "Se recomienda"
+      ],
+      "filas": [
+        [
+          "< 1 por 1000",
+          "Cuidado habitual"
+        ],
+        [
+          "1 a < 3 por 1000",
+          "Hemocultivo y vigilancia"
+        ],
+        [
+          "≥ 3 por 1000",
+          "Hemocultivo y antibiótico"
+        ]
+      ],
+      "ref": 1
     }
   ]
 }

@@ -23,6 +23,11 @@
       "url": "https://www.nice.org.uk/guidance/ng222/chapter/Recommendations",
       "paginas": "1.2.8-1.2.9",
       "texto": "If a person with depression presents considerable immediate risk to themselves or others, refer them urgently to specialist mental health services."
+    },
+    {
+      "titulo": "Levis B, Negeri Z, Sun Y, et al. Accuracy of the Edinburgh Postnatal Depression Scale (EPDS) for screening to detect major depression among pregnant and postpartum women: systematic review and meta-analysis of individual participant data. BMJ 2020;371:m4022.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33177069/",
+      "texto": "and specificity were 0.85 (95% confidence interval 0.79 to 0.90) and 0.84 (0.79 to 0.88) for a cut-off value of 10 or higher, 0.81 (0.75 to 0.87) and 0.88 (0.85 to 0.91) for a cut-off value of 11 or higher,"
     }
   ],
   "columnas": [
@@ -156,7 +161,10 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Seguir preguntando por el estado de ánimo en los controles; repetir la escala si hay preocupación."
+      "approach": "El puntaje no sugiere depresión en este momento. Se sugiere seguir preguntando por el ánimo, el sueño y el apoyo en los controles, y repetir la escala si hay preocupación de la mujer, la familia o el equipo. Si la pregunta 10 (ideas de hacerse daño) tuvo cualquier respuesta distinta de «nunca», conviene valorarla de inmediato, sea cual sea el total.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 10,
@@ -164,7 +172,11 @@
       "categoria": "Zona intermedia",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Por debajo de los puntos de corte habituales (≥ 12-13): valorar la clínica y repetir la escala."
+      "approach": "Está por debajo del corte habitual (12 o más), pero cerca. Se sugiere conversar sobre los síntomas, su duración y cómo afectan el día a día, reforzar el apoyo y repetir la escala en unas 2 semanas. Con un corte de 10 se detectan más casos, a costa de más falsos positivos. Cualquier respuesta positiva a la pregunta 10 pide una valoración inmediata.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 12,
@@ -172,10 +184,56 @@
       "categoria": "Riesgo elevado de depresión",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Valoración completa o derivación a medicina de familia; a salud mental si se sospecha un trastorno grave o hay riesgo inmediato."
+      "approach": "Es un resultado positivo del cribado, no un diagnóstico. NICE sugiere una valoración completa por medicina o la remisión a salud mental, sobre todo si se sospecha un trastorno grave. Conviene preguntar de forma directa por ideas de hacerse daño o de dañar al bebé: si hay un riesgo inmediato, se recomienda la atención urgente y no dejarla sola. También conviene valorar el vínculo y el apoyo en casa.",
+      "fuentes": [
+        1,
+        2,
+        3
+      ]
     }
   ],
   "instrucciones": "Que la responda la mujer, pensando en los últimos 7 días. Cualquier respuesta distinta de «nunca» en la pregunta 10 obliga a preguntar directamente por la ideación y la intención de hacerse daño.",
   "limitaciones": "Cribado, no diagnóstico. Los puntos de corte varían entre estudios (≥ 11 a ≥ 13); un resultado alto pide una valoración completa.",
-  "prefijoResultado": "EPDS"
+  "prefijoResultado": "EPDS",
+  "formulas": [
+    {
+      "titulo": "Escala de Edimburgo",
+      "latex": "\\text{EPDS} = \\sum_{i=1}^{10} p_i",
+      "nota": "Cada pregunta suma de 0 a 3; total de 0 a 30."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En un metaanálisis con entrevistas semiestructuradas, un corte de 10 o más tuvo una sensibilidad de 0,85 y una especificidad de 0,84; con 11 o más, 0,81 y 0,88.",
+      "ref": 4
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Rendimiento según el corte",
+      "cabecera": [
+        "Corte",
+        "Sensibilidad",
+        "Especificidad"
+      ],
+      "filas": [
+        [
+          "≥ 10",
+          "0,85",
+          "0,84"
+        ],
+        [
+          "≥ 11",
+          "0,81",
+          "0,88"
+        ],
+        [
+          "≥ 13",
+          "0,66",
+          "0,95"
+        ]
+      ],
+      "ref": 4
+    }
+  ]
 }

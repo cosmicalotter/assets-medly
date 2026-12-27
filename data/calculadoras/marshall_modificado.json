@@ -166,7 +166,7 @@
       "categoria": "Falla de varios órganos",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Falla orgánica múltiple: UCI y soporte de órganos. Si dura más de 48 h, la pancreatitis es grave.",
+      "approach": "Falla de 2 o más órganos (2 puntos o más en cada uno). Se sugiere el ingreso a UCI con soporte respiratorio, renal y cardiovascular según lo que falle. Si la falla dura más de 48 horas, la pancreatitis se clasifica como grave. Conviene repetir la escala a diario, buscar infección y nutrir por vía enteral lo antes posible.",
       "si": {
         "alguno": [
           {
@@ -206,7 +206,12 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        1,
+        3,
+        4
+      ]
     },
     {
       "min": 0.5,
@@ -214,7 +219,7 @@
       "categoria": "Falla de un órgano",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "UCI si no responde a la reanimación inicial. Si cede en menos de 48 h es moderadamente grave; si dura más, grave.",
+      "approach": "Falla de un órgano (2 puntos o más). Las guías la consideran indicación de vigilancia en cuidados intermedios o UCI, sobre todo si no responde a la reanimación inicial. Se sugiere repetir la escala: si cede antes de 48 horas, es moderadamente grave; si persiste, grave. Conviene reponer líquidos con metas y evitar la sobrecarga.",
       "si": {
         "alguno": [
           {
@@ -230,7 +235,12 @@
             "mayorIgual": 2
           }
         ]
-      }
+      },
+      "fuentes": [
+        1,
+        3,
+        4
+      ]
     },
     {
       "min": 0,
@@ -238,7 +248,24 @@
       "categoria": "Sin falla orgánica",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Repetir la escala a las 24 h, 48 h y 7 días; sin falla ni complicaciones, la pancreatitis es leve."
+      "approach": "No hay falla orgánica en este momento. Atlanta sugiere repetir la valoración a las 24 horas, a las 48 horas y a los 7 días, porque puede aparecer después. Sin falla ni complicaciones, la pancreatitis es leve. Se sugiere vigilar la saturación, la diuresis, la creatinina y la presión.",
+      "fuentes": [
+        3,
+        5
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Definición de Atlanta revisada",
+      "latex": "\\text{Falla orgánica} \\iff \\text{puntaje} \\ge 2\\ \\text{en respiratorio, renal o cardiovascular}",
+      "nota": "Cada sistema va de 0 a 4 y no se suman entre sí."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: en la pancreatitis se usa como definición: Atlanta la eligió por ser sencilla, aplicable en cualquier centro y permitir graduar la gravedad.",
+      "ref": 0
     }
   ]
 }

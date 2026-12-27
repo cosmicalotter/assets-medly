@@ -232,7 +232,7 @@
       "categoria": "No exposición",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Lavar la herida y valorar el antibiótico y la vacuna antitetánica. Si fue perro o gato, notificar con la ficha 300 y observarlo 10 días sin vacunar; si enferma, muere o se pierde, reclasificar.",
+      "approach": "No se considera exposición a la rabia. Se sugiere lavar la herida con abundante agua y jabón, valorar antibiótico y vacuna antitetánica y no vacunar contra la rabia por ahora. Si fue un perro o gato, el INS indica notificar con la ficha 300 y observarlo 10 días: si enferma, muere o se pierde, conviene reclasificar de inmediato.",
       "si": {
         "alguno": [
           {
@@ -268,7 +268,11 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        6
+      ]
     },
     {
       "min": 3,
@@ -276,11 +280,14 @@
       "categoria": "Grave: inmunocomprometido",
       "color": "rojo",
       "match_opcion_index": 3,
-      "approach": "Inmunoglobulina antirrábica y 5 dosis de vacuna IM (días 0, 3, 7, 14 y 21-28). Remitir a infectología, que define si se miden los anticuerpos a las 2-4 semanas.",
+      "approach": "Por la inmunosupresión, la mordedura, el arañazo o la abrasión se tratan como exposición grave. El lineamiento colombiano recomienda inmunoglobulina antirrábica y 5 dosis de vacuna IM (días 0, 3, 7, 14 y entre 21 y 28), además del lavado cuidadoso de la herida. Se sugiere remitir a infectología, que define si se miden los anticuerpos 2 a 4 semanas después, porque la respuesta a la vacuna puede ser menor.",
       "si": {
         "id": "inmuno",
         "igual": 1
-      }
+      },
+      "fuentes": [
+        3
+      ]
     },
     {
       "min": 2,
@@ -288,7 +295,7 @@
       "categoria": "Exposición grave",
       "color": "rojo",
       "match_opcion_index": 2,
-      "approach": "Notificar de inmediato, infiltrar inmunoglobulina y vacunar los días 0, 3, 7 y 14. Con 2 dosis previas o más, sin inmunoglobulina: 2 dosis (días 0 y 3), o sólo lavado si terminó la posexposición hace menos de 3 meses.",
+      "approach": "Exposición grave. Se recomienda notificar de inmediato, lavar la herida, infiltrar la inmunoglobulina dentro y alrededor de ella y vacunar los días 0, 3, 7 y 14. Si ya recibió 2 dosis o más, el lineamiento propone 2 dosis (días 0 y 3) sin inmunoglobulina, o sólo el lavado si terminó la posexposición hace menos de 3 meses. Conviene no suturar de entrada y revisar la vacuna antitetánica.",
       "si": {
         "alguno": [
           {
@@ -332,7 +339,12 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        2,
+        10,
+        11
+      ]
     },
     {
       "min": 1,
@@ -340,7 +352,57 @@
       "categoria": "Exposición leve",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "Notificar con la ficha 300 y vacunar los días 0, 3, 7 y 14, sin inmunoglobulina. Con 2 dosis previas o más: 2 dosis (días 0 y 3), o sólo lavado si terminó la posexposición hace menos de 3 meses."
+      "approach": "Exposición leve. Se recomienda notificar con la ficha 300, lavar bien la herida y vacunar los días 0, 3, 7 y 14, sin inmunoglobulina. Con 2 dosis previas o más, se proponen 2 dosis (días 0 y 3), o sólo el lavado si terminó la posexposición hace menos de 3 meses. Conviene explicar que completar el esquema es indispensable, porque la rabia no tiene cura cuando aparecen los síntomas.",
+      "fuentes": [
+        1,
+        11
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Datos que se cruzan",
+      "latex": "\\text{Exposición} = f(\\text{animal},\\ \\text{estado del animal},\\ \\text{lesión},\\ \\text{inmunidad})",
+      "nota": "No suma puntos: la clasificación sale de las reglas del lineamiento."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: es la clasificación del lineamiento colombiano de 2022, que sigue la de la OMS.",
+      "ref": 7
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Esquema según la clasificación",
+      "cabecera": [
+        "Clasificación",
+        "Vacuna",
+        "Inmunoglobulina"
+      ],
+      "filas": [
+        [
+          "No exposición",
+          "No",
+          "No"
+        ],
+        [
+          "Leve",
+          "Días 0, 3, 7 y 14",
+          "No"
+        ],
+        [
+          "Grave",
+          "Días 0, 3, 7 y 14",
+          "Sí"
+        ],
+        [
+          "Inmunocomprometido",
+          "Días 0, 3, 7, 14 y 21-28",
+          "Sí"
+        ]
+      ],
+      "ref": 2
     }
   ]
 }

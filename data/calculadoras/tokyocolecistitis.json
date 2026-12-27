@@ -131,7 +131,10 @@
       "categoria": "Grado I (leve)",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "CCI ≤5 y ASA ≤2 → colecistectomía temprana (≤7 días, mejor ≤72 h)."
+      "approach": "Colecistitis leve. Las guías de Tokio 2018 recomiendan la colecistectomía laparoscópica temprana, idealmente en los primeros 3 días y hasta los 7, si el paciente la tolera (Charlson de 5 o menos y ASA de 2 o menos). Si el riesgo es mayor, se sugiere el tratamiento médico y reconsiderar la cirugía. Conviene iniciar analgesia, líquidos y antibiótico desde el diagnóstico.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 2,
@@ -139,7 +142,11 @@
       "categoria": "Grado II (moderada)",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "CCI ≤5, ASA ≤2 y cirujano experto → colecistectomía temprana; si no, antibiótico y drenaje si falla."
+      "approach": "Colecistitis moderada. Se sugiere la colecistectomía temprana si el riesgo quirúrgico es bajo (Charlson de 5 o menos, ASA de 2 o menos) y hay un cirujano con experiencia, con la opción de una técnica de rescate. Si no, se propone el tratamiento médico y el drenaje de la vesícula si no responde. Conviene repetir la valoración en 24 a 48 horas.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 10,
@@ -147,9 +154,26 @@
       "categoria": "Grado III (grave)",
       "color": "rojo",
       "match_opcion_index": 2,
-      "approach": "Soporte de órganos y antibiótico ya. Drenaje vesicular, salvo candidato estricto a cirugía (CCI ≤3, ASA ≤2)."
+      "approach": "Colecistitis grave, con disfunción de al menos un órgano. Se recomienda el soporte de órganos y el antibiótico de inmediato. La mayoría se beneficia del drenaje de la vesícula; la cirugía temprana se reserva para pacientes seleccionados (falla que revierte pronto, Charlson de 3 o menos, ASA de 2 o menos) en un centro avanzado. Se sugiere el manejo en UCI.",
+      "fuentes": [
+        0,
+        2
+      ]
     }
   ],
   "instrucciones": "Primero la disfunción de órganos (grado III); si no hay, los criterios locales (grado II). Los puntos sólo ordenan: 10 por órgano y 2 por criterio local.",
-  "limitaciones": "Gradúa la colecistitis ya diagnosticada (criterios A + B + C). La decisión quirúrgica depende además del riesgo: índice de Charlson y ASA."
+  "limitaciones": "Gradúa la colecistitis ya diagnosticada (criterios A + B + C). La decisión quirúrgica depende además del riesgo: índice de Charlson y ASA.",
+  "formulas": [
+    {
+      "titulo": "Gravedad (Tokio 2018)",
+      "latex": "\\text{Grado} = \\begin{cases} \\text{III} & \\text{disfunción de} \\ge 1\\ \\text{órgano} \\\\ \\text{II} & \\ge 1\\ \\text{criterio local} \\\\ \\text{I} & \\text{ninguno} \\end{cases}",
+      "nota": "Los puntos de la app sólo ordenan los grados; no son un puntaje de las guías."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La gravedad se asoció de forma significativa a la mortalidad a 30 días, la estancia, la conversión a cirugía abierta y los costos.",
+      "ref": 0
+    }
+  ]
 }

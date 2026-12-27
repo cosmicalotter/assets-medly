@@ -164,7 +164,17 @@
       "categoria": "1 mEq/kg, máximo 20 mEq",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Sin dextrosa en la mezcla, con el ECG monitorizado y el potasio cada 1-2 h. Bajar la reposición cuando pase de 3,5 mEq/L y corregir el magnesio si está bajo (Zieg 2024)."
+      "approach": "Es la dosis de 1 mEq/kg (máximo 20 mEq) para 1 a 2 horas. La vía IV se sugiere en la hipopotasemia grave (menos de 2,5 mEq/L) o con arritmia; si se puede, la oral es más segura. Se recomienda monitor de ECG, mezcla sin dextrosa y, por vena periférica, no pasar de 40 mEq/L. Conviene medir el potasio cada 1 a 2 horas, reducir la reposición al pasar de 3,5 mEq/L y corregir el magnesio si está bajo.",
+      "fuentes": [
+        0,
+        1,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12
+      ]
     }
   ],
   "extras": [
@@ -261,5 +271,25 @@
         "color": "naranja"
       }
     ]
-  }
+  },
+  "formulas": [
+    {
+      "titulo": "Dosis de cloruro de potasio",
+      "latex": "\\text{Dosis (mEq)} = \\min(1 \\times \\text{peso (kg)},\\ 20)"
+    },
+    {
+      "titulo": "Volumen de la mezcla",
+      "latex": "\\text{Volumen (mL)} = \\dfrac{\\text{dosis (mEq)}}{\\text{concentración (mEq/L)}} \\times 1000"
+    },
+    {
+      "titulo": "Velocidad de la bomba",
+      "latex": "\\text{Velocidad (mL/h)} = \\dfrac{\\text{volumen}}{\\text{horas}}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: la dosis viene de series de niños pequeños en cuidados intensivos, donde 1 mEq/kg en 1 a 2 horas resultó probablemente segura. Los protocolos varían entre unidades.",
+      "ref": 1
+    }
+  ]
 }

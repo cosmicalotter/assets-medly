@@ -97,7 +97,10 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Riesgo a 5 años <3 %: por sí solo no obliga a remitir. Seguir los controles de la TFGe y la RACU y revisar los demás criterios de remisión."
+      "approach": "Riesgo a 5 años menor del 3 %. Por sí solo no apunta a remitir a nefrología. Se sugiere mantener los controles de TFG y albuminuria según el estadio, tratar la presión y la albuminuria y revisar los demás criterios de remisión. Conviene explicar al paciente que su riesgo es bajo y que el tratamiento lo mantiene así.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 3,
@@ -105,7 +108,10 @@
       "categoria": "Umbral de remisión",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "KDIGO usa un riesgo a 5 años de 3-5 % para remitir a nefrología, según los recursos locales y junto con la TFGe, la RACU y la clínica."
+      "approach": "Riesgo a 5 años del 3 al 5 %: KDIGO 2024 sugiere usar este rango para decidir la remisión a nefrología, según los recursos locales y junto con la TFG, la albuminuria y la clínica. Se sugiere optimizar los tratamientos que frenan la progresión y repetir el cálculo cuando cambien la TFG o la albuminuria.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 5,
@@ -113,7 +119,11 @@
       "categoria": "Riesgo alto",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Remitir a nefrología. Con riesgo a 2 años >10 %, atención multidisciplinaria; con >40 %, educar en las modalidades y preparar la diálisis o el trasplante."
+      "approach": "Riesgo a 5 años de 5 % o más: se sugiere remitir a nefrología. Si el riesgo a 2 años pasa del 10 %, KDIGO propone la atención multidisciplinaria; por encima del 40 %, educar sobre las modalidades y preparar el acceso para diálisis o el estudio de trasplante. Conviene conversar pronto las metas y preferencias del paciente, incluido el manejo conservador.",
+      "fuentes": [
+        2,
+        3
+      ]
     }
   ],
   "extras": [
@@ -122,6 +132,23 @@
       "formula": "100 * (1 - 0.9832 ^ exp(-0.2201 * (anios / 10 - 7.036) + 0.2467 * (hombre - 0.5642) - 0.5567 * (tfg / 5 - 7.222) + 0.4510 * (ln(acr) - 5.137)))",
       "sufijo": "%",
       "decimales": 1
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Riesgo de falla renal",
+      "latex": "R_{5\\text{ años}} = 1 - 0{,}9365^{\\,e^{x}} \\qquad R_{2\\text{ años}} = 1 - 0{,}9832^{\\,e^{x}}"
+    },
+    {
+      "titulo": "Exponente (4 variables)",
+      "latex": "\\begin{aligned} x = {} & -0{,}2201 \\times (\\text{edad}/10 - 7{,}036) \\\\ & {}+ 0{,}2467 \\times (\\text{hombre} - 0{,}5642) \\\\ & {}- 0{,}5567 \\times (\\text{TFG}/5 - 7{,}222) \\\\ & {}+ 0{,}4510 \\times (\\ln \\text{RACU} - 5{,}137) \\end{aligned}",
+      "nota": "Hombre vale 1 y mujer 0; RACU en mg/g. Calibración para fuera de Norteamérica."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En el estudio multinacional, la discriminación fue excelente: estadístico C de 0,90 a 2 años y de 0,88 a 5 años. Fuera de Norteamérica hizo falta bajar el riesgo basal un 32,9 % a 2 años y un 16,5 % a 5 años, que es la versión que se usa aquí.",
+      "ref": 0
     }
   ]
 }

@@ -24,6 +24,11 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/29090868/",
       "paginas": "98",
       "texto": "When acute cholecystitis is suspected, perform a diagnostic assessment every 6 to 12 h using TG18 diagnostic criteria until a diagnosis is reached."
+    },
+    {
+      "titulo": "Yokoe M, Takada T, Strasberg SM, et al. New diagnostic criteria and severity assessment of acute cholecystitis in revised Tokyo Guidelines. J Hepatobiliary Pancreat Sci 2012;19(5):578-85.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22872303/",
+      "texto": "Using the new criteria, the sensitivity of definite diagnosis was 91.2 %, and the specificity was 96.9 %"
     }
   ],
   "secciones": [
@@ -86,7 +91,7 @@
       "categoria": "Definitiva (A + B + C)",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Tratamiento inicial y graduar la gravedad.",
+      "approach": "Diagnóstico definitivo de colecistitis aguda. Se sugiere empezar el tratamiento inicial (ayuno, líquidos, analgesia y antibiótico) y graduar la gravedad para decidir entre cirugía temprana, drenaje o tratamiento médico. Conviene valorar el riesgo quirúrgico con el índice de Charlson y la ASA, y consultar a cirugía sin demora.",
       "si": {
         "todos": [
           {
@@ -102,7 +107,10 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 1,
@@ -110,7 +118,7 @@
       "categoria": "Sospecha (A + B)",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Falta la imagen: ecografía; si no es concluyente, TC o RM.",
+      "approach": "Hay signos locales y sistémicos, pero falta la imagen. Se sugiere la ecografía como primer estudio; si no es concluyente, tomografía o resonancia. Las guías de Tokio recomiendan repetir la evaluación cada 6 a 12 horas. Conviene iniciar la analgesia y, según la gravedad, el antibiótico mientras se confirma.",
       "si": {
         "todos": [
           {
@@ -122,7 +130,11 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 0,
@@ -130,9 +142,28 @@
       "categoria": "No cumple A + B",
       "color": "verde",
       "match_opcion_index": 2,
-      "approach": "Buscar otro diagnóstico (hepatitis aguda, otro abdomen agudo, colecistitis crónica)."
+      "approach": "No reúne los criterios. Se sugiere buscar otro diagnóstico: cólico biliar, hepatitis aguda, úlcera péptica, colecistitis crónica, neumonía basal o pielonefritis. Si el dolor persiste o aparece fiebre, conviene repetir la evaluación y la ecografía. En el adulto mayor o con diabetes, los signos pueden ser poco claros.",
+      "fuentes": [
+        0
+      ]
     }
   ],
   "instrucciones": "Basta un criterio de cada grupo. Repite la valoración cada 6-12 h hasta llegar al diagnóstico. El resultado sale en cuanto queda decidido (sin A o sin B, no cumple).",
-  "limitaciones": "En el embarazo la leucocitosis puede confundir y el Murphy cuesta valorarlo al final del tercer trimestre. Descartar hepatitis aguda, otro abdomen agudo y colecistitis crónica."
+  "limitaciones": "En el embarazo la leucocitosis puede confundir y el Murphy cuesta valorarlo al final del tercer trimestre. Descartar hepatitis aguda, otro abdomen agudo y colecistitis crónica.",
+  "formulas": [
+    {
+      "titulo": "Criterios de Tokio 2018",
+      "latex": "\\text{Definitiva} \\iff A \\land B \\land C",
+      "nota": "A: signos locales; B: inflamación sistémica; C: imagen."
+    },
+    {
+      "latex": "\\text{Sospecha} \\iff A \\land B"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "El diagnóstico definitivo tuvo una sensibilidad de 91,2 % y una especificidad de 96,9 %, con una exactitud de 94,0 %.",
+      "ref": 3
+    }
+  ]
 }

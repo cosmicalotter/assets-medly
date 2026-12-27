@@ -24,6 +24,16 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/29090868/",
       "paginas": "97",
       "texto": "When acute cholangitis is suspected, perform a diagnostic assessment every 6 to 12 h using TG18 diagnostic criteria until a diagnosis is reached."
+    },
+    {
+      "titulo": "Kiriyama S, Takada T, Strasberg SM, et al. New diagnostic criteria and severity assessment of acute cholangitis in revised Tokyo Guidelines. J Hepatobiliary Pancreat Sci 2012;19(5):548-56.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22825491/",
+      "texto": "The sensitivity of Charcot's triad was only 26.4 % but the specificity was 95.6 %"
+    },
+    {
+      "titulo": "Hudgi A, Cartelle AL, Ahmed A, et al. Tokyo Guidelines (TG18) for Acute Cholangitis Provide Improved Specificity and Accuracy Compared to Fellow Assessment. Cureus 2022;14(7):e27527.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36060358/",
+      "texto": "TG18 criteria assessment had a sensitivity of 86% and specificity of 63% for patients with AC post ERCP (p <0.05)"
     }
   ],
   "secciones": [
@@ -84,7 +94,7 @@
       "categoria": "Definitiva (A + B + C)",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Tratamiento inicial y graduar la gravedad.",
+      "approach": "Diagnóstico definitivo de colangitis aguda. Se sugiere empezar de inmediato el tratamiento inicial (líquidos, analgesia y antibiótico tras hemocultivos) y graduar la gravedad para decidir cuándo drenar. Conviene repetir la evaluación cada 6 a 12 horas, porque un paciente estable puede entrar en choque en poco tiempo.",
       "si": {
         "todos": [
           {
@@ -100,7 +110,11 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 1,
@@ -108,7 +122,7 @@
       "categoria": "Sospecha (A + B)",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Confirmar la obstrucción y su causa con imagen (TC, colangio-RM o USE).",
+      "approach": "Hay inflamación y colestasis: es una sospecha. Se sugiere confirmar la obstrucción y su causa con imagen (tomografía, colangiorresonancia o ultrasonido endoscópico). Las guías de Tokio recomiendan repetir la evaluación cada 6 a 12 horas. Si el paciente está grave, el antibiótico y el soporte no deberían esperar a la imagen.",
       "si": {
         "todos": [
           {
@@ -120,7 +134,12 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        1,
+        2
+      ]
     },
     {
       "min": 2,
@@ -128,7 +147,7 @@
       "categoria": "Sospecha (A + C)",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Falta la colestasis en el laboratorio: completar el estudio.",
+      "approach": "Hay inflamación y una imagen compatible, pero falta la colestasis en el laboratorio. Se sugiere medir o repetir bilirrubina, fosfatasa alcalina, GGT y transaminasas, y reevaluar cada 6 a 12 horas. Si la clínica es clara, conviene iniciar el antibiótico y preparar el estudio de la vía biliar.",
       "si": {
         "todos": [
           {
@@ -140,7 +159,11 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 0,
@@ -148,9 +171,32 @@
       "categoria": "No cumple A + (B o C)",
       "color": "verde",
       "match_opcion_index": 2,
-      "approach": "Buscar otro diagnóstico."
+      "approach": "No reúne los criterios. Se sugiere buscar otro diagnóstico (colecistitis, hepatitis, neumonía basal, pielonefritis) y repetir la evaluación si la sospecha persiste. En el adulto mayor los signos pueden faltar, por lo que conviene no descartarla si hay sepsis sin foco claro.",
+      "fuentes": [
+        0
+      ]
     }
   ],
   "instrucciones": "Basta un criterio de cada grupo. Repite la valoración cada 6-12 h hasta llegar al diagnóstico. El resultado sale en cuanto queda decidido (sin A, no cumple).",
-  "limitaciones": "Descartar hepatitis aguda y otras causas de colestasis con fiebre. La ecografía es la primera imagen; si no muestra la causa, TC o colangio-RM."
+  "limitaciones": "Descartar hepatitis aguda y otras causas de colestasis con fiebre. La ecografía es la primera imagen; si no muestra la causa, TC o colangio-RM.",
+  "formulas": [
+    {
+      "titulo": "Criterios de Tokio 2018",
+      "latex": "\\text{Definitiva} \\iff A \\land B \\land C",
+      "nota": "A: inflamación; B: colestasis; C: imagen."
+    },
+    {
+      "latex": "\\text{Sospecha} \\iff A \\land (B \\lor C)"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La sensibilidad de estos criterios fue de 91,8 % en el estudio que los propuso (2013), muy por encima de la tríada de Charcot (26,4 %, con especificidad de 95,6 %).",
+      "ref": 3
+    },
+    {
+      "texto": "En una cohorte más reciente de pacientes llevados a CPRE, la sensibilidad fue de 86 % y la especificidad de 63 %.",
+      "ref": 4
+    }
+  ]
 }

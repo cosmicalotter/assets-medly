@@ -71,7 +71,10 @@
       "categoria": "Por debajo del consumo del recién nacido",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "El recién nacido consume 4-6 mg/kg/min: si la glucosa sigue baja, subir el aporte 2 mg/kg/min y medir a los 30 min (BAPM)."
+      "approach": "Aporta menos de lo que consume un recién nacido (4 a 6 mg/kg/min). Si la glucosa está estable y se alimenta bien, puede ser suficiente. Si sigue baja o hay signos, la BAPM sugiere subir el aporte 2 mg/kg/min, con más volumen o más concentración, y medir la glucosa a los 30 minutos de cada cambio.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 4,
@@ -79,7 +82,10 @@
       "categoria": "Consumo normal del recién nacido (4-6 mg/kg/min)",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Es el consumo normal del recién nacido. Si la glucosa sigue baja o hay signos a los 30 min, subir 2 mg/kg/min con más volumen o más concentración (BAPM)."
+      "approach": "Es el consumo normal del recién nacido. Se sugiere medir la glucosa a los 30 minutos: si alcanza la meta, mantener y después reducir poco a poco mientras avanza la alimentación. Si sigue baja o hay signos, la BAPM propone subir 2 mg/kg/min. Las concentraciones altas de dextrosa suelen requerir una vía central.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 6.0001,
@@ -87,7 +93,10 @@
       "categoria": "Sobre lo normal, hasta 8 mg/kg/min",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Más que el consumo normal. Si sigue baja, subir 2 mg/kg/min; al pasar de 8, sospechar hiperinsulinismo (BAPM)."
+      "approach": "Supera el consumo normal. Si con este aporte la glucosa sigue baja, se sugiere subir 2 mg/kg/min y medir a los 30 minutos. Al pasar de 8 mg/kg/min conviene sospechar hiperinsulinismo y avisar al equipo especializado. Se recomienda revisar también la vía, la bomba y el volumen total de líquidos.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 8.0001,
@@ -95,7 +104,11 @@
       "categoria": "Más de 8 mg/kg/min: sospechar hiperinsulinismo",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "En el neonato, más de 8 mg/kg/min para mantener la glucosa sugiere hiperinsulinismo: avisar a endocrinología, subir la meta y tomar la muestra crítica (BAPM; hiperinsulinismo 2023)."
+      "approach": "Necesitar más de 8 mg/kg/min en el recién nacido sugiere hiperinsulinismo. La BAPM recomienda contactar al equipo especializado y elevar la meta de glucosa, porque también faltan combustibles alternos para el cerebro. Se sugiere tomar la muestra crítica durante la hipoglucemia (insulina, cetonas, cortisol) sin retrasar el tratamiento, y valorar un acceso central.",
+      "fuentes": [
+        1,
+        2
+      ]
     }
   ],
   "extras": [
@@ -110,6 +123,22 @@
       "formula": "vol * conc / 100",
       "sufijo": "g/kg/día",
       "decimales": 1
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Aporte de glucosa",
+      "latex": "\\text{mg/kg/min} = \\dfrac{\\text{mL/kg/día} \\times \\text{dextrosa (\\%)}}{144}"
+    },
+    {
+      "titulo": "Velocidad de la bomba",
+      "latex": "\\text{Velocidad (mL/h)} = \\dfrac{\\text{mL/kg/día} \\times \\text{peso (kg)}}{24}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: es una conversión exacta de unidades. El umbral de 8 mg/kg/min viene de la BAPM y de la guía internacional de hiperinsulinismo de 2023.",
+      "ref": 1
     }
   ]
 }

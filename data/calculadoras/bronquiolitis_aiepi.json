@@ -49,6 +49,11 @@
       "url": "https://www.afro.who.int/sites/default/files/2017-06/pocket_booklet_hospital_care.pdf",
       "paginas": "93",
       "texto": "fast breathing: age <2 months: ≥60/minute age 2–11 months: ≥50/minute age 1–5 years: ≥40/minute"
+    },
+    {
+      "titulo": "Granda E, Urbano M, Andr&#xe9;s P, et al. Comparison of severity scales for acute bronchiolitis in real clinical practice. Eur J Pediatr 2023;182(4):1619-1626.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36702906/",
+      "texto": "AUC for prediction of a relevant outcome ranged from 0.705 (Respiratory Score) to 0.786 (BRAS), although no scale performed significantly better than others"
     }
   ],
   "secciones": [
@@ -259,7 +264,7 @@
       "categoria": "Grave o de alto riesgo",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Hospitalizar o remitir; con signos de peligro, remitir con oxígeno. Sin antibiótico, broncodilatador ni esteroide.",
+      "approach": "Hay al menos un dato de gravedad o de alto riesgo. La guía colombiana sugiere hospitalizar o remitir; si hay un signo de peligro, remitir con oxígeno. El tratamiento es de soporte: oxígeno si la saturación está baja para la altitud, limpieza nasal e hidratación. No se recomiendan de rutina antibióticos, broncodilatadores ni esteroides. Conviene vigilar la respiración, las apneas y la alimentación.",
       "si": {
         "alguno": [
           {
@@ -315,7 +320,12 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        2,
+        3,
+        4
+      ]
     },
     {
       "min": 0.5,
@@ -323,7 +333,27 @@
       "categoria": "Bronquiolitis sin signos de gravedad",
       "color": "verde",
       "match_opcion_index": 1,
-      "approach": "Manejo en casa: líquidos, nariz limpia con suero, sin tabaco; volver con signos de alarma."
+      "approach": "No hay datos de gravedad: puede manejarse en casa. Se sugiere limpiar la nariz con suero antes de comer, ofrecer el pecho o los líquidos en tomas más pequeñas y frecuentes y evitar el humo de tabaco. Conviene explicar a la familia cuándo volver: respira rápido o con esfuerzo, no come, está somnoliento, se pone morado o hace pausas al respirar. Los primeros días puede empeorar antes de mejorar.",
+      "fuentes": [
+        3,
+        4
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Regla de la guía",
+      "latex": "\\text{Grave o alto riesgo} \\iff \\text{edad} < 3\\ \\text{meses} \\lor \\text{al menos 1 criterio}"
+    },
+    {
+      "titulo": "Frecuencia respiratoria rápida (OMS)",
+      "latex": "\\text{Taquipnea} = \\begin{cases} \\ge 50/\\text{min} & 2\\text{ a }11\\ \\text{meses} \\\\ \\ge 40/\\text{min} & 1\\text{ a }5\\ \\text{años} \\end{cases}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: es la clasificación AIEPI de la guía. Las escalas de bronquiolitis con puntos tienen un rendimiento moderado, con áreas bajo la curva de 0,705 a 0,786, y ninguna fue claramente mejor.",
+      "ref": 7
     }
   ]
 }

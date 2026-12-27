@@ -13,6 +13,11 @@
       "titulo": "Yamazaki K, Kato T, Yamada T, et al. PROSPER: a phase III trial of lecithinized superoxide dismutase to prevent oxaliplatin-induced peripheral neuropathy. ESMO Gastrointest Oncol 2026;13(Pt B):100353.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42583153/",
       "texto": "Male patients: CCr = {(140 – age) × body weight (kg)} / {72 × serum creatinine (mg/dl)}. Female patients: 0.85 × {(140 – age) × body weight (kg)} / {72 × serum creatinine (mg/dl)}"
+    },
+    {
+      "titulo": "Nyman U, Grubb A, Lindstr&#xf6;m V, et al. Accuracy of GFR estimating equations in a large Swedish cohort: implications for radiologists in daily routine and research. Acta Radiol 2017;58(3):367-375.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27166345/",
+      "texto": "Results The overall P30 results of CG/LM-ABS/LM-REV/MDRD/CKD-EPI were 62.8%/84.9%/83.7%/75.3%/75.6%, respectively"
     }
   ],
   "tipoCalculo": "formula",
@@ -88,7 +93,11 @@
       "categoria": "≥ 60 mL/min",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Usar el valor para ajustar los fármacos según su ficha técnica."
+      "approach": "La mayoría de los fármacos no necesita ajuste en este rango, aunque hay excepciones. Se sugiere consultar la ficha técnica de cada fármaco, porque muchos se estudiaron con esta fórmula (por ejemplo, los anticoagulantes directos). En el adulto mayor con poca masa muscular puede sobrestimar la función. Conviene repetirlo si cambian el peso o la creatinina.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 30,
@@ -96,7 +105,11 @@
       "categoria": "30-59 mL/min",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Usar el valor para ajustar los fármacos según su ficha técnica."
+      "approach": "Varios fármacos necesitan ajuste desde aquí. Se sugiere consultar la ficha técnica de cada fármaco, porque muchos se estudiaron con esta fórmula (por ejemplo, los anticoagulantes directos). Conviene revisar metformina, anticoagulantes, antibióticos y digoxina, y evitar los AINE. Si la creatinina está cambiando, la fórmula no es fiable.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 15,
@@ -104,7 +117,11 @@
       "categoria": "15-29 mL/min",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Usar el valor para ajustar los fármacos según su ficha técnica."
+      "approach": "Muchos fármacos requieren reducir la dosis, alargar el intervalo o cambiarse. Se sugiere consultar la ficha técnica de cada fármaco, porque muchos se estudiaron con esta fórmula (por ejemplo, los anticoagulantes directos). Se recomienda revisar toda la medicación con farmacia, vigilar los niveles cuando se pueda y valorar la remisión a nefrología.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 0,
@@ -112,7 +129,28 @@
       "categoria": "< 15 mL/min",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Usar el valor para ajustar los fármacos según su ficha técnica."
+      "approach": "Buena parte de los fármacos de eliminación renal está contraindicada o necesita un ajuste importante. Se sugiere consultar la ficha técnica de cada fármaco, porque muchos se estudiaron con esta fórmula (por ejemplo, los anticoagulantes directos). Conviene decidir las dosis con farmacia y nefrología, y tener en cuenta si recibe diálisis, porque algunos se eliminan en la sesión.",
+      "fuentes": [
+        0,
+        1
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Cockcroft-Gault",
+      "latex": "\\text{CrCl} = \\dfrac{(140 - \\text{edad}) \\times \\text{peso (kg)}}{72 \\times \\text{Cr (mg/dL)}} \\times s",
+      "nota": "s = 0,85 en la mujer y 1 en el hombre."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En el estudio original, la correlación con el aclaramiento medido fue de 0,83.",
+      "ref": 0
+    },
+    {
+      "texto": "En una cohorte sueca, el 62,8 % de las estimaciones quedó dentro del 30 % de la TFG medida, frente al 75,6 % con CKD-EPI: sirve para dosificar, no para clasificar la enfermedad renal.",
+      "ref": 2
     }
   ]
 }

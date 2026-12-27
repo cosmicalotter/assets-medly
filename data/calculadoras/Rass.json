@@ -19,6 +19,11 @@
       "titulo": "Saudi Critical Care Society. Saudi guideline for mechanical ventilation in adults — executive summary. Saudi J Med Med Sci 2026.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41836607/",
       "texto": "In adults receiving invasive mechanical ventilation, we suggest using light sedation"
+    },
+    {
+      "titulo": "Ely EW, Truman B, Shintani A, et al. Monitoring sedation status over time in ICU patients: reliability and validity of the Richmond Agitation-Sedation Scale (RASS). JAMA 2003;289(22):2983-91.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12799407/",
+      "texto": "In 290-paired observations by nurses, results of both the RASS and RS demonstrated excellent interrater reliability (weighted kappa, 0.91 and 0.94, respectively), which were both superior to the GCS (weighted kappa, 0.64; P<.001 for both comparisons)"
     }
   ],
   "mostrarPuntaje": true,
@@ -110,7 +115,10 @@
       "categoria": "Agitación",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Evaluar delírium con CAM-ICU (aplicable de −3 a +4) y buscar su causa."
+      "approach": "Agitación, con riesgo de que se retire el tubo o los accesos. Se sugiere buscar primero la causa: dolor, hipoxia, retención urinaria, asincronía con el ventilador, abstinencia o delírium (el CAM-ICU se aplica desde −3). Conviene tratar el dolor antes de sedar, probar medidas sin fármacos y, si persiste el riesgo, usar la dosis mínima que lo controle.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 1,
@@ -118,7 +126,10 @@
       "categoria": "Inquieto",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Evaluar delírium con CAM-ICU."
+      "approach": "Inquieto o ansioso, sin movimientos agresivos. Se sugiere evaluar el dolor y el delírium con el CAM-ICU, explicar lo que ocurre, reorientar y acompañar. Conviene revisar la ventilación, la sed y el sueño antes de aumentar la sedación.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 0,
@@ -126,7 +137,10 @@
       "categoria": "Alerta y tranquilo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Evaluar delírium con CAM-ICU (con RASS 0, el rasgo 3 es negativo)."
+      "approach": "Alerta y tranquilo: el nivel ideal en la mayoría. Se sugiere mantener la sedación mínima o suspenderla, evaluar el delírium en cada turno y valorar si está listo para retirar el ventilador y para la movilización temprana.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": -2,
@@ -134,7 +148,11 @@
       "categoria": "Sedación ligera",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Nivel de sedación ligera, la sugerida en ventilación mecánica. Evaluar delírium con CAM-ICU."
+      "approach": "Sedación ligera, la que sugiere la guía saudí de 2024 en la mayoría de los adultos con ventilación mecánica. Se propone mantenerla, con analgesia primero, y evaluar el delírium con el CAM-ICU en cada turno. Conviene valorar a diario la prueba de ventilación espontánea.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": -3,
@@ -142,7 +160,11 @@
       "categoria": "Sedación moderada",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Aún se puede evaluar el delírium con CAM-ICU. Valorar aligerar la sedación si no hay indicación de sedación profunda."
+      "approach": "Sedación moderada. Aún permite evaluar el delírium con el CAM-ICU. Se sugiere aligerarla si no hay una indicación de sedación profunda (SDRA grave, hipertensión intracraneal, estado epiléptico, relajación muscular), porque la sedación excesiva alarga la ventilación.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": -5,
@@ -150,8 +172,29 @@
       "categoria": "Sedación profunda o coma",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Inconsciente: no se evalúa el CAM-ICU; reevaluar más tarde. Si no hay indicación de sedación profunda, aligerarla."
+      "approach": "Sedación profunda o coma. El CAM-ICU no se puede evaluar. Se sugiere confirmar si hay una indicación de sedación profunda; si no la hay, aligerarla o suspenderla y repetir la valoración. Si no despierta al suspenderla, conviene buscar otra causa: metabólica, convulsiva, estructural o acumulación de fármacos.",
+      "fuentes": [
+        1,
+        2
+      ]
     }
   ],
-  "prefijoResultado": "RASS"
+  "prefijoResultado": "RASS",
+  "formulas": [
+    {
+      "titulo": "Escala de un solo nivel",
+      "latex": "\\text{RASS} \\in \\{-5, \\dots, +4\\}",
+      "nota": "No suma puntos: primero se observa, luego se llama por el nombre y, si no responde, se estimula físicamente."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La concordancia entre observadores fue excelente (r de 0,956; kappa de 0,73).",
+      "ref": 0
+    },
+    {
+      "texto": "En otro estudio con 290 observaciones pareadas, el kappa ponderado fue de 0,91, superior al de la escala de Glasgow (0,64).",
+      "ref": 3
+    }
+  ]
 }

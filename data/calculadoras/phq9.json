@@ -32,6 +32,11 @@
       "url": "https://www.nice.org.uk/guidance/ng222/chapter/Recommendations",
       "paginas": "1.2.8-1.2.9",
       "texto": "Always ask people with depression directly about suicidal ideation and intent."
+    },
+    {
+      "titulo": "Negeri ZF, Levis B, Sun Y, et al. Accuracy of the Patient Health Questionnaire-9 for screening to detect major depression: updated systematic review and individual participant data meta-analysis. BMJ 2021;375:n2183.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34610915/",
+      "texto": "Among studies with a semistructured interview reference standard, pooled PHQ-9 sensitivity and specificity (95% confidence interval) at the standard cut-off value of ≥10, which maximised combined sensitivity and specificity, were 0.85 (0.79 to 0.89) and 0.85 (0.82 to 0.87), respectively"
     }
   ],
   "columnas": [
@@ -155,7 +160,10 @@
       "categoria": "Mínima",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Sin depresión clínicamente significativa por la escala."
+      "approach": "Síntomas mínimos: por la escala, no sugiere una depresión clínicamente importante. Se sugiere preguntar si algo lo preocupa y repetirla si la sospecha sigue. Si marcó cualquier respuesta distinta de «ningún día» en la pregunta 9 (pensamientos de muerte), conviene explorarla de inmediato, sea cual sea el total.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 5,
@@ -163,7 +171,11 @@
       "categoria": "Leve",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Depresión menos grave: autoayuda guiada u otra intervención psicológica; no antidepresivo de rutina como primera línea."
+      "approach": "Síntomas leves. NICE sugiere ofrecer primero una intervención psicológica, como la autoayuda guiada, y no dar antidepresivos de rutina, salvo que la persona los prefiera. Conviene repetir la escala en 2 a 4 semanas, revisar el sueño, el alcohol y el apoyo, y preguntar de forma directa por ideas de suicidio.",
+      "fuentes": [
+        3,
+        4
+      ]
     },
     {
       "min": 10,
@@ -171,7 +183,12 @@
       "categoria": "Moderada",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "≥ 10: sensibilidad y especificidad de 88 % para depresión mayor. Menos grave (< 16): intervención psicológica; antidepresivo sólo si la persona lo prefiere."
+      "approach": "Síntomas moderados: desde 10 puntos, la depresión mayor es probable y conviene confirmarla con una entrevista. Hasta 15, NICE la considera menos grave y sugiere empezar por la terapia psicológica, con el antidepresivo como opción según la preferencia. Se sugiere descartar trastorno bipolar, hipotiroidismo y consumo de sustancias, y preguntar por ideas de suicidio.",
+      "fuentes": [
+        0,
+        2,
+        3
+      ]
     },
     {
       "min": 15,
@@ -179,7 +196,11 @@
       "categoria": "Moderadamente grave",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Desde 16, depresión más grave: CBT individual más antidepresivo como primera opción, según la preferencia de la persona."
+      "approach": "Síntomas moderadamente graves. Desde 16 puntos, NICE la considera más grave y sugiere como primera opción la terapia cognitivo-conductual individual junto con un antidepresivo, según la preferencia de la persona. Conviene confirmar el diagnóstico, descartar un trastorno bipolar, preguntar de forma directa por ideas de suicidio y citar a control en 1 a 2 semanas.",
+      "fuentes": [
+        2,
+        4
+      ]
     },
     {
       "min": 20,
@@ -187,9 +208,30 @@
       "categoria": "Grave",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Depresión más grave: CBT individual más antidepresivo. Preguntar por ideación suicida; si hay riesgo inmediato, derivación urgente a salud mental."
+      "approach": "Síntomas graves. NICE sugiere la terapia cognitivo-conductual individual junto con un antidepresivo, y valorar la remisión a psiquiatría. Se recomienda preguntar de forma directa por ideas, plan y medios de suicidio: si hay un riesgo inmediato, conviene no dejar sola a la persona y derivarla de urgencia. También se sugiere buscar síntomas psicóticos.",
+      "fuentes": [
+        2,
+        4
+      ]
     }
   ],
   "instrucciones": "Pregunta por las últimas 2 semanas. Cualquier respuesta distinta de «ningún día» en la pregunta 9 obliga a preguntar directamente por la ideación y la intención suicida.",
-  "limitaciones": "Cribado, no diagnóstico: confirmar con la entrevista clínica. No valora el riesgo suicida por sí solo."
+  "limitaciones": "Cribado, no diagnóstico: confirmar con la entrevista clínica. No valora el riesgo suicida por sí solo.",
+  "formulas": [
+    {
+      "titulo": "PHQ-9",
+      "latex": "\\text{PHQ-9} = \\sum_{i=1}^{9} p_i",
+      "nota": "Cada pregunta suma de 0 a 3; total de 0 a 27."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la validación original, 10 puntos o más tuvieron una sensibilidad y una especificidad de 88 % para la depresión mayor.",
+      "ref": 0
+    },
+    {
+      "texto": "Un metaanálisis con entrevistas semiestructuradas encontró 0,85 y 0,85 con el mismo corte.",
+      "ref": 5
+    }
+  ]
 }

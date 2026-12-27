@@ -48,6 +48,11 @@
       "url": "https://doi.org/10.3390/jcm11206159",
       "anio": "2022",
       "texto": "For maxΔSCr, we used a value of 132.6 µmol/L (equal to 1.5 mg/dL as suggested by Chen [20] for adult patients)."
+    },
+    {
+      "titulo": "Dasgupta MN, Montez-Rath ME, Hollander SA, et al. Using kinetic eGFR to identify acute kidney injury risk in children undergoing cardiac transplantation. Pediatr Res 2021;90(3):632-636.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33446916/",
+      "texto": "The adjusted area under the curve (AUC) for kGFR1 was 0.72 (discovery) and 0.65 (validation)"
     }
   ],
   "secciones": [
@@ -131,7 +136,12 @@
       "categoria": "KeGFR <15",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Dosificar los fármacos de eliminación renal con esta estimación y la tendencia de creatinina y diuresis, no con la TFG de estado estable."
+      "approach": "Filtrado muy bajo en este momento. Se sugiere dosificar los fármacos que elimina el riñón con esta estimación y con la tendencia de creatinina y diuresis, no con una fórmula de estado estable, que se equivoca mientras la creatinina cambia. Conviene repetirla con cada creatinina nueva. KDIGO 2026 aconseja monitorizar los niveles cuando sea posible, evitar nefrotóxicos y revisar a diario si hay indicación de reemplazo renal.",
+      "fuentes": [
+        0,
+        2,
+        3
+      ]
     },
     {
       "min": 15,
@@ -139,7 +149,11 @@
       "categoria": "KeGFR 15-29",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Dosificar los fármacos de eliminación renal con esta estimación y la tendencia de creatinina y diuresis, no con la TFG de estado estable."
+      "approach": "Filtrado gravemente reducido. Se sugiere dosificar los fármacos que elimina el riñón con esta estimación y con la tendencia de creatinina y diuresis, no con una fórmula de estado estable, que se equivoca mientras la creatinina cambia. Conviene repetirla con cada creatinina nueva. Conviene revisar con farmacia los antibióticos, anticoagulantes y opioides, y suspender los nefrotóxicos que no sean imprescindibles.",
+      "fuentes": [
+        0,
+        3
+      ]
     },
     {
       "min": 30,
@@ -147,7 +161,11 @@
       "categoria": "KeGFR 30-59",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Dosificar los fármacos de eliminación renal con esta estimación y la tendencia de creatinina y diuresis, no con la TFG de estado estable."
+      "approach": "Filtrado con reducción moderada. Se sugiere dosificar los fármacos que elimina el riñón con esta estimación y con la tendencia de creatinina y diuresis, no con una fórmula de estado estable, que se equivoca mientras la creatinina cambia. Conviene repetirla con cada creatinina nueva. Si va subiendo, el riñón se está recuperando y las dosis pueden quedar cortas; si va bajando, pueden resultar altas.",
+      "fuentes": [
+        0,
+        3
+      ]
     },
     {
       "min": 60,
@@ -155,7 +173,25 @@
       "categoria": "KeGFR ≥60",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Dosificar los fármacos de eliminación renal con esta estimación y la tendencia de creatinina y diuresis, no con la TFG de estado estable."
+      "approach": "Filtrado conservado o en recuperación. Se sugiere dosificar los fármacos que elimina el riñón con esta estimación y con la tendencia de creatinina y diuresis, no con una fórmula de estado estable, que se equivoca mientras la creatinina cambia. Conviene repetirla con cada creatinina nueva. Suele permitir las dosis habituales, pero conviene confirmarlo, porque la estimación es menos fiable si cambia la masa muscular o hay sobrecarga de líquidos.",
+      "fuentes": [
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Fórmula de Chen",
+      "latex": "\\text{KeGFR} = \\dfrac{\\text{Cr}_{\\text{basal}} \\times \\text{TFG}_{\\text{basal}}}{\\overline{\\text{Cr}}} \\times \\left( 1 - \\dfrac{24 \\times \\Delta\\text{Cr}}{\\Delta t \\times \\Delta\\text{Cr}_{\\max}} \\right)",
+      "nota": "La creatinina media es el promedio de las dos medidas; Δt en horas; el aumento máximo es de 1,5 mg/dL al día."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En niños tras cirugía cardíaca, se asoció de forma moderada con la lesión renal posoperatoria: área bajo la curva de 0,72 en el grupo de descubrimiento y de 0,65 en el de validación.",
+      "ref": 6
     }
   ]
 }

@@ -62,6 +62,11 @@
       "paginas": "1270",
       "texto": "In euglycemic DKA, 5–10% dextrose should be added to intravenous ﬂuid or started at the same time as the 0.9% sodium chloride. SGLT2 inhibitors should be stopped on admission.",
       "anio": "2024"
+    },
+    {
+      "titulo": "Pasquel FJ, Tsegka K, Wang H, et al. Clinical Outcomes in Patients With Isolated or Combined Diabetic Ketoacidosis and Hyperosmolar Hyperglycemic State: A Retrospective, Hospital-Based Cohort Study. Diabetes Care 2020;43(2):349-357.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31704689/",
+      "texto": "After adjustment for age, sex, BMI, race, and Charlson Comorbidity Index score, subjects with combined DKA-HHS had higher in-hospital mortality compared with subjects with isolated hyperglycemic crises (adjusted odds ratio [aOR] 2.7; 95% CI 1.4, 4.9; P = 0.0019)"
     }
   ],
   "secciones": [
@@ -172,7 +177,11 @@
       "categoria": "CAD-EHH mixta",
       "color": "rojo",
       "match_opcion_index": 3,
-      "approach": "Hiperosmolar con cetonemia, pH <7,3 o bicarbonato <18. UCI. Insulina IV a 0,1 U/kg/h desde el inicio, como en la CAD; balance positivo de 3-6 L en 12 h."
+      "approach": "Cumple los criterios de estado hiperosmolar y además tiene cetosis o acidosis: es la forma con más mortalidad. El consenso ADA 2024 sugiere tratarla en UCI, con insulina IV a 0,1 U/kg/h desde el inicio, como en la cetoacidosis, junto con los líquidos y tras confirmar el potasio. Conviene bajar la osmolalidad de forma gradual y buscar la causa, con frecuencia una infección.",
+      "fuentes": [
+        4,
+        5
+      ]
     },
     {
       "si": {
@@ -202,7 +211,11 @@
       "categoria": "Estado hiperosmolar hiperglucémico",
       "color": "rojo",
       "match_opcion_index": 2,
-      "approach": "UCI. Líquidos primero; insulina IV a 0,05 U/kg/h. Bajar la osmolalidad 3-8 mOsm/kg/h y el sodio ≤10 mEq/L en 24 h."
+      "approach": "Predomina la deshidratación, sin cetosis ni acidosis importantes. Se sugiere el manejo en UCI, con los líquidos IV primero e insulina IV a 0,05 U/kg/h después. Se recomienda bajar la osmolalidad entre 3 y 8 mOsm/kg por hora y el sodio no más de 10 mEq/L en 24 horas, para evitar complicaciones neurológicas. Conviene buscar la causa, sobre todo infección.",
+      "fuentes": [
+        2,
+        3
+      ]
     },
     {
       "si": {
@@ -236,7 +249,11 @@
       "categoria": "CAD euglucémica",
       "color": "rojo",
       "match_opcion_index": 1,
-      "approach": "Cetonemia y acidosis con glucosa <200 mg/dL. Tratar como una CAD, con insulina IV a 0,1 U/kg/h y dextrosa 5-10 % desde que empieza la insulina; suspender el iSGLT2."
+      "approach": "Hay cetonemia y acidosis con glucosa menor de 200 mg/dL. Se sugiere tratarla como una cetoacidosis: insulina IV a 0,1 U/kg/h con dextrosa al 5 o 10 % desde el inicio de la insulina, para poder mantenerla hasta corregir la acidosis. Se recomienda suspender el inhibidor de SGLT2 si lo toma y buscar otras causas, como el ayuno o el embarazo.",
+      "fuentes": [
+        6,
+        7
+      ]
     },
     {
       "si": {
@@ -274,7 +291,11 @@
       "categoria": "Cetoacidosis diabética",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Cumple D, K y A. Valorar la gravedad (calculadora de gravedad de la CAD) para decidir el sitio de tratamiento."
+      "approach": "Cumple los tres criterios: diabetes o hiperglucemia, cetosis y acidosis. Se sugiere valorar la gravedad (pH, bicarbonato, cetonas y estado mental) para decidir dónde tratarla: leve en hospitalización, moderada en intermedios y grave en UCI. Mientras tanto, se recomienda empezar los líquidos IV, medir el potasio antes de la insulina y buscar el desencadenante.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "si": {
@@ -304,13 +325,37 @@
       "categoria": "Hiperosmolar (EHH según JBDS)",
       "color": "naranja",
       "match_opcion_index": 2,
-      "approach": "Glucosa 540-599 mg/dL con hiperosmolalidad, sin cetonemia ni acidosis (bicarbonato ≥15): no llega al umbral ADA (600) pero sí al JBDS (≥540 mg/dL). Tratar como EHH."
+      "approach": "La glucosa no llega a los 600 mg/dL del consenso ADA, pero sí al umbral de las sociedades británicas (540 mg/dL) con hiperosmolalidad. Se sugiere tratarla como un estado hiperosmolar: líquidos IV primero, insulina a dosis baja después y descenso gradual de la osmolalidad, con vigilancia estrecha y búsqueda de la causa.",
+      "fuentes": [
+        2,
+        3
+      ]
     },
     {
       "categoria": "Ni CAD ni EHH",
       "color": "amarillo",
       "match_opcion_index": 4,
-      "approach": "No cumple criterios. Buscar otra causa: cetosis de ayuno, cetoacidosis alcohólica, cetosis del embarazo u otra acidosis con anion gap elevado; repetir los laboratorios si la sospecha persiste."
+      "approach": "No se cumplen los criterios de cetoacidosis ni de estado hiperosmolar. Se sugiere buscar otra explicación: cetosis de ayuno, cetoacidosis alcohólica, cetosis del embarazo u otra acidosis con brecha aniónica alta. Si la sospecha persiste, conviene repetir glucosa, cetonas en sangre, gases y electrolitos, porque la crisis puede estar empezando.",
+      "fuentes": [
+        0,
+        3
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Cetoacidosis (glucosa en mg/dL)",
+      "latex": "\\text{CAD} \\iff (\\text{glucosa} \\ge 200 \\lor \\text{diabetes}) \\land \\text{cetosis} \\land (\\text{pH} < 7{,}3 \\lor \\text{HCO}_3^- < 18)"
+    },
+    {
+      "titulo": "Estado hiperosmolar",
+      "latex": "\\text{EHH} \\iff \\text{glucosa} \\ge 600 \\land \\text{Osm}_{\\text{ef}} > 300 \\land \\text{sin cetosis ni acidosis}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: son criterios diagnósticos de consenso. La forma mixta merece reconocerse: tuvo más mortalidad hospitalaria que la cetoacidosis o el estado hiperosmolar aislados (OR ajustada de 2,7).",
+      "ref": 8
     }
   ]
 }

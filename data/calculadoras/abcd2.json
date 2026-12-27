@@ -20,6 +20,11 @@
       "url": "https://doi.org/10.1161/STR.0000000000000513",
       "paginas": "e62",
       "texto": "or high-risk TIA (ABCD2 score ≥6 or symptomatic intracranial or extracranial ≥50% stenosis of an artery that could account for TIA) who did not receive IVT, DAPT with ticagrelor"
+    },
+    {
+      "titulo": "Sanders LM, Srikanth VK, Blacker DJ, et al. Performance of the ABCD2 score for stroke risk post TIA: meta-analysis and probability modeling. Neurology 2012;79(10):971-80.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22700810/",
+      "texto": "Using scores 0-3 (\"low risk\") and 4-7 (\"high risk\") for stroke at 7 days, pooled measures were sensitivity 0.89 (0.87-0.91), specificity 0.34 (0.33-0.35), positive predictive value 0.08 (0.07-0.09), negative predictive value 0.98 (0.98-0.98), positive likelihood ratio (PLR) 1.43 (1.33-1.54), negative"
     }
   ],
   "columnas": [
@@ -124,7 +129,10 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "ACV a 2 días 1,0 %. No es AIT de alto riesgo para doble antiagregación; completar el estudio urgente del AIT."
+      "approach": "Riesgo de ACV del 1,0 % a 2 días. No es un AIT de alto riesgo por la escala, pero el estudio sigue siendo urgente: imagen cerebral, de los vasos del cuello y de la cabeza, ECG y búsqueda de fibrilación auricular. Se sugiere iniciar un antiagregante si la causa no es cardioembólica, una estatina y el control de la presión. Una estenosis carotídea o una fibrilación auricular cambian el riesgo aunque el puntaje sea bajo.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 4,
@@ -132,7 +140,11 @@
       "categoria": "Riesgo moderado",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "ACV a 2 días 4,1 %. AIT de alto riesgo (≥ 4): si no es cardioembólico, aspirina + clopidogrel (con carga) en < 24 h, 21 días; después, un antiagregante."
+      "approach": "Riesgo de ACV del 4,1 % a 2 días. Desde 4 puntos, la AHA/ASA 2026 lo considera de alto riesgo: si no es cardioembólico, recomienda aspirina más clopidogrel con dosis de carga, en las primeras 24 horas y por 21 días, y luego un solo antiagregante. Se sugiere completar el estudio vascular y cardíaco en las primeras horas y valorar la hospitalización u observación.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 6,
@@ -140,7 +152,52 @@
       "categoria": "Riesgo alto",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "ACV a 2 días 8,1 %: evaluación inmediata. Doble antiagregación en < 24 h: clopidogrel + aspirina 21 días, o ticagrelor + aspirina 30 días."
+      "approach": "Riesgo de ACV del 8,1 % a 2 días. Se sugiere la evaluación inmediata y el ingreso. Si no es cardioembólico, la AHA/ASA 2026 recomienda la doble antiagregación en las primeras 24 horas: clopidogrel más aspirina por 21 días, o ticagrelor más aspirina por 30 días. Conviene buscar una estenosis carotídea, que puede necesitar revascularización temprana.",
+      "fuentes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{ABCD²} = {} & \\text{Edad ≥ 60 años}\\;(0\\text{ o }1) \\\\ & {}+ \\text{PA ≥ 140/90 mmHg}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Clínica}\\;(0\\text{ a }2) \\\\ & {}+ \\text{Duración}\\;(0\\text{ a }2) \\\\ & {}+ \\text{Diabetes}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "Total de 0 a 7."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la publicación original, el estadístico C estuvo entre 0,60 y 0,81 según la cohorte.",
+      "ref": 0
+    },
+    {
+      "texto": "En un metaanálisis, un puntaje de 4 o más tuvo una sensibilidad de 0,89 y una especificidad de 0,34 para el ACV a 7 días; el valor predictivo negativo fue de 0,98.",
+      "ref": 3
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Riesgo de ACV a 2 días",
+      "cabecera": [
+        "Puntos",
+        "Riesgo"
+      ],
+      "filas": [
+        [
+          "0-3",
+          "1,0 %"
+        ],
+        [
+          "4-5",
+          "4,1 %"
+        ],
+        [
+          "6-7",
+          "8,1 %"
+        ]
+      ],
+      "ref": 0
     }
   ]
 }

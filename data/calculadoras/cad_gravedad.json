@@ -110,7 +110,11 @@
       "categoria": "Grave",
       "color": "rojo",
       "match_opcion_index": 1,
-      "approach": "UCI. Insulina IV en perfusión a 0,1 U/kg/h (no análogos subcutáneos). Bicarbonato sólo si pH <7,0."
+      "approach": "Cetoacidosis grave: el consenso ADA 2024 sugiere tratarla en la UCI. Se recomienda insulina IV en infusión (0,1 U/kg/h), no análogos subcutáneos, después de empezar los líquidos y con el potasio en 3,5 mEq/L o más. El bicarbonato se reserva para un pH menor de 7,0. Conviene vigilar glucosa cada hora, electrolitos y gases cada 2 a 4 horas, y buscar la causa que la desencadenó.",
+      "fuentes": [
+        2,
+        1
+      ]
     },
     {
       "si": {
@@ -132,13 +136,72 @@
       "categoria": "Moderada",
       "color": "naranja",
       "match_opcion_index": 0,
-      "approach": "Unidad de intermedios o urgencias con vigilancia estrecha. Insulina IV a 0,1 U/kg/h o, sin complicaciones, análogo rápido SC."
+      "approach": "Cetoacidosis moderada: se sugiere una unidad de cuidados intermedios o urgencias con vigilancia estrecha. Se recomienda insulina IV a 0,1 U/kg/h; si no hay complicaciones y el equipo tiene experiencia, puede usarse un análogo rápido subcutáneo. Conviene confirmar el potasio antes de la insulina, medir electrolitos y gases cada 2 a 4 horas y reclasificar si el estado mental o el pH empeoran.",
+      "fuentes": [
+        2,
+        1
+      ]
     },
     {
       "categoria": "Leve",
       "color": "amarillo",
       "match_opcion_index": 0,
-      "approach": "Hospitalización u observación. Análogo rápido SC: 0,1 U/kg de bolo y 0,1 U/kg cada hora o 0,2 U/kg cada 2 h."
+      "approach": "Cetoacidosis leve: puede manejarse en hospitalización general u observación. El consenso acepta un análogo rápido subcutáneo: un bolo de 0,1 U/kg y luego 0,1 U/kg cada hora o 0,2 U/kg cada 2 horas, junto con líquidos y potasio. Se sugiere vigilar la glucosa y las cetonas, buscar la causa y mantener el tratamiento hasta que se resuelva la acidosis, no sólo la glucemia.",
+      "fuentes": [
+        2,
+        1
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Regla de clasificación",
+      "latex": "\\text{Gravedad} = \\max(\\text{estado mental},\\ \\text{pH},\\ \\text{HCO}_3^-,\\ \\beta\\text{-hidroxibutirato})",
+      "nota": "No hace falta que se cumplan todas las variables: manda el dato más grave."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: la gravedad es un consenso de expertos (ADA, EASD, JBDS, AACE y DTS, 2024), que aclara que no se necesitan todas las variables para asignar el grado.",
+      "ref": 3
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Criterios de gravedad (ADA 2024)",
+      "cabecera": [
+        "Dato",
+        "Leve",
+        "Moderada",
+        "Grave"
+      ],
+      "filas": [
+        [
+          "pH",
+          "> 7,25 a < 7,30",
+          "7,0-7,25",
+          "< 7,0"
+        ],
+        [
+          "Bicarbonato",
+          "15-18 mEq/L",
+          "10 a < 15 mEq/L",
+          "< 10 mEq/L"
+        ],
+        [
+          "β-hidroxibutirato",
+          "3,0-6,0 mmol/L",
+          "3,0-6,0 mmol/L",
+          "> 6,0 mmol/L"
+        ],
+        [
+          "Estado mental",
+          "Alerta",
+          "Alerta o somnoliento",
+          "Estupor o coma"
+        ]
+      ],
+      "ref": 1
     }
   ]
 }

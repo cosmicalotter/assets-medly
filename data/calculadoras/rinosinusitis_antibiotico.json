@@ -79,6 +79,11 @@
       "url": "https://www.medigraphic.com/pdfs/actaotorrino/aoc-2024/aoc244g.pdf",
       "paginas": "14",
       "texto": "En aquellos pacientes que presenten condiciones de base como fibrosis quística, asma, inmunodeficiencia, cirugía previa de los senos paranasales o alteración anatómica del tracto respiratorio superior (1)."
+    },
+    {
+      "titulo": "Shaikh N, Hoberman A, Shope TR, et al. Identifying Children Likely to Benefit From Antibiotics for Acute Sinusitis: A Randomized Clinical Trial. JAMA 2023;330(4):349-358.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37490085/",
+      "texto": "The mean symptom scores were significantly lower in children in the amoxicillin and clavulanate group (9.04 [95% CI, 8.71 to 9.37]) compared with those in the placebo group (10.60 [95% CI, 10.27 to 10.93]) (between-group difference, -1.69 [95% CI, -2.07 to -1.31])"
     }
   ],
   "secciones": [
@@ -289,7 +294,7 @@
       "categoria": "Sin indicación de antibiótico: observar",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Observar 48-72 h con manejo sintomático: lavados con solución salina 60-100 mL al día; sin antibiótico, corticoide nasal u oral ni antigripales combinados. Volver si dura 10 días o más o empeora tras mejorar (ACORL).",
+      "approach": "No cumple un patrón de rinosinusitis bacteriana: lo más probable es que sea viral. La guía ACORL sugiere observar 48 a 72 horas con lavados nasales de solución salina en alto volumen (60 a 100 mL al día) y analgésico si hay dolor. No se recomiendan antibiótico, corticoides ni antigripales combinados. Conviene volver si los síntomas llegan a 10 días sin mejorar, si empeora tras haber mejorado o si aparece edema del ojo.",
       "si": {
         "todos": [
           {
@@ -341,7 +346,11 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        4,
+        6
+      ]
     },
     {
       "min": 0.5,
@@ -349,7 +358,7 @@
       "categoria": "Bacteriana: antibiótico",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "Amoxicilina 80-90 mg/kg/día en 2 dosis, 7 días; amoxicilina-clavulanato si es <2 años, va a guardería, recibió antibiótico el último mes, tiene enfermedad de base o inmunosupresión, o hay neumococo resistente en la región (ACORL).",
+      "approach": "Cumple un patrón bacteriano. La guía ACORL recomienda amoxicilina 80 a 90 mg/kg al día en 2 dosis durante 7 días. Sugiere amoxicilina-clavulanato si es menor de 2 años, va a guardería, recibió antibiótico en el último mes, tiene enfermedad de base o hay neumococo resistente en la región. Conviene mantener los lavados nasales y revalorar en 48 a 72 horas si no mejora.",
       "si": {
         "todos": [
           {
@@ -401,7 +410,13 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "min": 1.5,
@@ -409,11 +424,27 @@
       "categoria": "Sospecha de complicación",
       "color": "rojo",
       "match_opcion_index": 2,
-      "approach": "TC de senos paranasales como estudio inicial, antibiótico IV y valoración por ORL en el hospital (ACORL).",
+      "approach": "Hay signos que hacen sospechar una complicación orbitaria o intracraneal. La guía ACORL recomienda una tomografía de senos paranasales como estudio inicial. Se sugiere manejarlo en el hospital, con antibiótico IV y valoración pronta por otorrinolaringología (y oftalmología o neurocirugía según el signo). La alteración visual o neurológica no debería esperar.",
       "si": {
         "id": "complicacion",
         "igual": 1
-      }
+      },
+      "fuentes": [
+        5
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Regla de la ACORL",
+      "latex": "\\text{Antibiótico} \\iff \\text{persistente} \\lor \\text{grave} \\lor \\text{doble enfermedad}",
+      "nota": "También si reúne 3 o más datos bacterianos y tiene un factor que lo justifique, como antibiótico en las últimas 4 semanas."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En un ensayo en niños con sinusitis persistente o que empeora, la amoxicilina-clavulanato bajó el puntaje de síntomas frente al placebo (9,04 frente a 10,60). Los niños sin bacterias en la nasofaringe se beneficiaron menos.",
+      "ref": 12
     }
   ]
 }

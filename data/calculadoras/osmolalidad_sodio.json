@@ -30,6 +30,11 @@
       "paginas": "1265",
       "texto": "the rate of decline of serum sodium should not exceed 10 mmol/L in 24 h and the rate of fall in osmolality should be no greater than 3.0–8.0 mOsm/kg/h",
       "anio": "2024"
+    },
+    {
+      "titulo": "Rueanthip S, Sri-On J, Buaprasert P, et al. Development of a Calculated Serum Osmolality Equation for Older Adults. Curr Aging Sci 2025.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41133838/",
+      "texto": "Additionally, the new equation's Area Under the Receiving Operating Characteristics (AUROC) curve was 0.87 (95% CI 0.80-0.94), indicating a very good ability to forecast HD (serum osmolality > 300 mOsm/kg as the gold standard)"
     }
   ],
   "secciones": [
@@ -86,7 +91,10 @@
       "categoria": "Sin hiperosmolalidad efectiva",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "No cumple el criterio de osmolalidad del EHH (>300 mOsm/kg). En el EHH, resolución con <300 mOsm/kg."
+      "approach": "No cumple el criterio de osmolalidad del estado hiperosmolar (más de 300 mOsm/kg). Si el paciente ya estaba en tratamiento, un valor menor de 300 apoya que se está resolviendo. Se sugiere revisar también el sodio corregido por la glucosa, que muestra el déficit de agua real, y buscar otra causa si hay alteración de la conciencia.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 300.01,
@@ -94,7 +102,11 @@
       "categoria": "Hiperosmolalidad (criterio de EHH)",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Osmolalidad efectiva >300 mOsm/kg. Bajarla 3-8 mOsm/kg/h y el sodio ≤10 mEq/L en 24 h para evitar complicaciones neurológicas."
+      "approach": "Cumple el criterio de osmolalidad del estado hiperosmolar; el diagnóstico pide además glucosa de 600 mg/dL o más y ausencia de cetosis o acidosis importantes. Se sugiere reponer líquidos y bajar la osmolalidad entre 3 y 8 mOsm/kg por hora, sin que el sodio descienda más de 10 mEq/L en 24 horas, para evitar edema cerebral. Conviene repetir los electrolitos cada 2 a 4 horas.",
+      "fuentes": [
+        0,
+        2
+      ]
     }
   ],
   "extras": [
@@ -115,6 +127,27 @@
       "formula": "2 * na + glu / 18 + bun / 2.8",
       "sufijo": "mOsm/kg",
       "decimales": 0
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Osmolalidad efectiva",
+      "latex": "\\text{Osm}_{\\text{ef}} = 2 \\times \\text{Na} + \\dfrac{\\text{glucosa}}{18}",
+      "nota": "Na en mEq/L y glucosa en mg/dL. No incluye la urea, que cruza las membranas."
+    },
+    {
+      "titulo": "Sodio corregido",
+      "latex": "\\text{Na}_{\\text{corr}} = \\text{Na} + 1{,}6 \\times \\dfrac{\\text{glucosa} - 100}{100}"
+    },
+    {
+      "titulo": "Osmolalidad total",
+      "latex": "\\text{Osm}_{\\text{total}} = 2 \\times \\text{Na} + \\dfrac{\\text{glucosa}}{18} + \\dfrac{\\text{BUN}}{2{,}8}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La osmolalidad calculada se acerca a la medida, pero no la reemplaza. En adultos mayores, una ecuación calculada tuvo un área bajo la curva de 0,87 para detectar deshidratación.",
+      "ref": 3
     }
   ]
 }

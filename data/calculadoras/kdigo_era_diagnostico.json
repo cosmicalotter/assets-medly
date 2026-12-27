@@ -120,7 +120,7 @@
       "categoria": "ERA sin LRA",
       "color": "naranja",
       "match_opcion_index": 0,
-      "approach": "Buscar y tratar la causa; reevaluar función y albuminuria antes de los 3 meses para ver si resuelve.",
+      "approach": "Hay una alteración renal de 3 meses o menos que no alcanza la definición de lesión renal aguda. KDIGO 2026 sugiere buscar y tratar la causa, que puede ser distinta (glomerular, intersticial u obstructiva), y revisar los fármacos. Conviene repetir la función renal y la albuminuria antes de los 3 meses para saber si se resolvió o si pasó a enfermedad renal crónica.",
       "si": {
         "todos": [
           {
@@ -148,7 +148,11 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 1,
@@ -156,7 +160,7 @@
       "categoria": "Más de 3 meses: ERC",
       "color": "rojo",
       "match_opcion_index": 1,
-      "approach": "Cumple criterios de ERC: estudiar y tratar como enfermedad renal crónica.",
+      "approach": "La alteración dura más de 3 meses: cumple los criterios de enfermedad renal crónica. Se sugiere clasificarla por la causa, la TFG y la albuminuria, estimar el riesgo de falla renal y empezar el tratamiento que la frena. Conviene controlar la presión, la glucemia y el riesgo cardiovascular, y revisar los criterios para remitir a nefrología.",
       "si": {
         "todos": [
           {
@@ -184,7 +188,10 @@
             "igual": 0
           }
         ]
-      }
+      },
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 0,
@@ -192,7 +199,23 @@
       "categoria": "Ni LRA ni ERA",
       "color": "verde",
       "match_opcion_index": 2,
-      "approach": "Sin enfermedad renal aguda: vigilancia habitual y evitar nefrotóxicos si hay riesgo."
+      "approach": "No cumple criterios de lesión ni de enfermedad renal aguda. Se sugiere la vigilancia habitual y evitar nefrotóxicos si hay factores de riesgo (diabetes, hipertensión, edad avanzada, falla cardíaca). Conviene repetir creatinina y albuminuria en los controles o ante una enfermedad intercurrente.",
+      "fuentes": [
+        0
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Definición de KDIGO 2026",
+      "latex": "\\text{ERA} \\iff (\\text{TFG} < 60 \\lor \\Delta\\text{TFG} \\ge 35 \\lor \\Delta\\text{Cr} > 50\\ \\% \\lor \\text{daño}) \\land t \\le 3\\ \\text{meses}",
+      "nota": "TFG en mL/min/1,73 m². ΔTFG: caída desde la basal; ΔCr: aumento de la creatinina."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: es una definición de guía. KDIGO la creó porque algunos pacientes con daño reciente no cumplen los criterios de lesión renal aguda y quedaban sin seguimiento.",
+      "ref": 1
     }
   ]
 }

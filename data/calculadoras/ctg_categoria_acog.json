@@ -43,6 +43,11 @@
       "url": "https://unisalud.unal.edu.co/fileadmin/archivos/10-G.completa.Embarazo.Parto.2013.Julio17.pdf",
       "paginas": "418",
       "texto": "Se recomienda la utilización de la clasificación del American College of Obstetricians and Gynecologists para la interpretación de la monitoría fetal electrónica."
+    },
+    {
+      "titulo": "Santo S, Ayres-de-Campos D, Costa-Santos C, et al. Agreement and accuracy using the FIGO, ACOG and NICE cardiotocography interpretation guidelines. Acta Obstet Gynecol Scand 2017;96(2):166-175.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27869985/",
+      "texto": "Federation of Gynecology and Obstetrics (κ = 0.37, 95% confidence interval 0.31-0.43), and National Institute for Health and Care Excellence (κ = 0.33, 95% confidence interval 0.28-0.39) than with American College of Obstetrics and Gynecology (κ = 0.15, 95% confidence"
     }
   ],
   "secciones": [
@@ -182,7 +187,7 @@
       "categoria": "Categoría III (anormal)",
       "color": "rojo",
       "match_opcion_index": 2,
-      "approach": "Preparar el parto e iniciar ya las medidas de reanimación intrauterina. Si el trazado no mejora, parto expedito por la vía más rápida y segura.",
+      "approach": "Trazado anormal, asociado a un estado ácido-base fetal anormal. Se recomienda la valoración urgente por obstetricia, descartar un evento agudo (prolapso, desprendimiento, ruptura uterina) e iniciar la reanimación intrauterina: cambio de posición, suspender la oxitocina, corregir la hipotensión y tratar la taquisistolia. Si no mejora con rapidez, la ACOG recomienda el parto por la vía más rápida y segura. Conviene preparar el equipo neonatal mientras tanto.",
       "si": {
         "alguno": [
           {
@@ -214,7 +219,11 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        5
+      ]
     },
     {
       "min": 1,
@@ -222,7 +231,7 @@
       "categoria": "Categoría II (indeterminada)",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "Evaluar la causa, vigilar y reevaluar con el cuadro clínico. Aplicar las medidas de reanimación intrauterina y buscar variabilidad moderada o aceleraciones.",
+      "approach": "Trazado indeterminado: no predice un estado anormal, pero tampoco lo descarta. Se sugiere revisar los signos vitales maternos y buscar la causa (fiebre, hipotensión, taquisistolia, fármacos), aplicar medidas de reanimación intrauterina y vigilar de forma continua. La variabilidad moderada o las aceleraciones, espontáneas o tras estimular, son tranquilizadoras. Si persiste o empeora, conviene revalorar la vía y el momento del parto.",
       "si": {
         "alguno": [
           {
@@ -266,7 +275,11 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        3,
+        5
+      ]
     },
     {
       "min": 0,
@@ -274,7 +287,28 @@
       "categoria": "Categoría I (normal)",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Seguir la atención habitual del parto: predice con fuerza un estado ácido-base fetal normal. Reevaluar el trazado al menos cada 30 min."
+      "approach": "Trazado normal: predice con fuerza un estado ácido-base fetal normal en ese momento. Se sugiere continuar la atención habitual del parto y revisar el trazado al menos cada 30 minutos en la fase activa y con más frecuencia en el expulsivo. Conviene reclasificarlo si aparece sangrado, fiebre, meconio o taquisistolia.",
+      "fuentes": [
+        1,
+        5
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Categoría III",
+      "latex": "\\text{Categoría III} \\iff \\text{sinusoidal} \\lor (\\text{variabilidad ausente} \\land \\text{desaceleraciones recurrentes o bradicardia})"
+    },
+    {
+      "titulo": "Categoría I",
+      "latex": "\\text{Categoría I} \\iff 110\\text{ a }160\\ \\text{lpm} \\land \\text{variabilidad moderada} \\land \\text{sin tardías ni variables}",
+      "nota": "Todo lo que no es I ni III es categoría II."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La concordancia entre observadores es limitada: en un estudio, el kappa de la clasificación ACOG fue de 0,15. Conviene que dos personas revisen un trazado dudoso.",
+      "ref": 6
     }
   ]
 }
