@@ -274,7 +274,8 @@ pide urea en mmol/L), BUN mg/dL = urea mg/dL × 0,467.
     frases completas: qué significa el resultado (con su cifra de riesgo),
     qué se sugiere hacer y con qué dosis, meta o plazo, qué vigilar o cuándo
     reevaluar, y qué cambia la decisión aunque el puntaje diga otra cosa.
-  - **La primera frase resume**: la pantalla enseña dos y el resto se abre.
+  - **La primera frase resume**: la pantalla enseña la conducta entera, una
+    frase por renglón.
   - Sin negritas (`**`): las versiones antiguas enseñan los asteriscos.
   - Si la escala sólo estima un riesgo, dice qué riesgo es y qué decisión
     apoya; no se inventa un tratamiento. Un consejo general de buena
