@@ -191,7 +191,7 @@
       "categoria": "Crisis leve",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Salbutamol 2-4 pulsaciones con cámara y reevaluar a los 15 min (GEMA).",
+      "approach": "Crisis leve: 0 a 3 puntos y saturación mayor de 94 %. GEMA sugiere salbutamol, 2 a 4 pulsaciones con cámara, y reevaluar a los 15 minutos. Si mantiene la mejoría, suele poder tratarse en casa. Conviene dar por escrito cómo repetir la dosis, cuándo volver y un control en pocos días.",
       "si": {
         "ninguno": [
           {
@@ -207,7 +207,11 @@
             "mayorIgual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 0.5,
@@ -215,7 +219,7 @@
       "categoria": "Crisis moderada",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "Salbutamol 6-8 pulsaciones con cámara cada 20 min hasta 3 dosis; prednisolona 1-2 mg/kg (máx. 40 mg; GINA en ≤5 años, 20-30 mg); oxígeno si SaO2 <94 % (GEMA).",
+      "approach": "Crisis moderada: 4 a 6 puntos o saturación de 91 a 94 %. GEMA sugiere salbutamol, 6 a 8 pulsaciones con cámara cada 20 minutos hasta 3 dosis, prednisolona, 1 a 2 mg/kg (máximo 40 mg; en los de 5 años o menos, GINA propone 20 a 30 mg), y oxígeno si la saturación baja de 94 %. Conviene reevaluar tras cada dosis y remitir si no mejora.",
       "si": {
         "ninguno": [
           {
@@ -231,7 +235,11 @@
             "igual": 2
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2
+      ]
     },
     {
       "min": 1.5,
@@ -239,7 +247,11 @@
       "categoria": "Crisis grave",
       "color": "rojo",
       "match_opcion_index": 2,
-      "approach": "Oxígeno, salbutamol 10 pulsaciones + ipratropio 2-4 pulsaciones cada 20 min hasta 3 dosis, prednisona 2 mg/kg (máx. 40 mg); remitir al hospital en ambulancia medicalizada (GEMA)."
+      "approach": "Crisis grave: 7 a 9 puntos o saturación menor de 91 %. GEMA sugiere oxígeno, salbutamol, 10 pulsaciones, más ipratropio, 2 a 4, cada 20 minutos hasta 3 dosis, y prednisona, 2 mg/kg (máximo 40 mg), con traslado al hospital en ambulancia medicalizada. Conviene vigilar el agotamiento y considerar sulfato de magnesio y UCI pediátrica si no responde.",
+      "fuentes": [
+        0,
+        2
+      ]
     }
   ],
   "extras": [
@@ -285,6 +297,52 @@
       "etiqueta": "Gravedad por saturación (0 leve · 1 moderada · 2 grave)",
       "formula": "sat_puntos",
       "decimales": 0
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Pulmonary Score",
+      "latex": "PS = \\text{FR} + \\text{sibilancias} + \\text{ECM}",
+      "nota": "Cada signo de 0 a 3; total de 0 a 9. ECM: esternocleidomastoideo."
+    },
+    {
+      "titulo": "Gravedad",
+      "latex": "\\text{Gravedad} = \\max(PS,\\ SaO_2)",
+      "nota": "Si no coinciden, manda la más grave."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "GEMA advierte que ninguna escala clínica está bien validada; elige esta por sencilla y aplicable a todas las edades.",
+      "ref": 0
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Gravedad según el puntaje y la saturación",
+      "cabecera": [
+        "Crisis",
+        "Puntos",
+        "SaO₂"
+      ],
+      "filas": [
+        [
+          "Leve",
+          "0-3",
+          "> 94 %"
+        ],
+        [
+          "Moderada",
+          "4-6",
+          "91-94 %"
+        ],
+        [
+          "Grave",
+          "7-9",
+          "< 91 %"
+        ]
+      ],
+      "ref": 0
     }
   ]
 }

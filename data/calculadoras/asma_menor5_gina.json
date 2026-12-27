@@ -110,7 +110,7 @@
       "categoria": "Asma",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Cumple los 3 criterios: tratamiento de mantenimiento según el escalón.",
+      "approach": "Cumple los tres criterios de GINA 2026: se puede hacer el diagnóstico de asma. Se sugiere iniciar el tratamiento de mantenimiento según el escalón, con cámara espaciadora y máscara si hace falta, y enseñar la técnica. Conviene dar un plan de acción escrito, evitar el humo de tabaco y controlar a los 2 a 3 meses para confirmar la respuesta.",
       "si": {
         "todos": [
           {
@@ -126,7 +126,11 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 0.5,
@@ -134,11 +138,15 @@
       "categoria": "Sospecha de asma",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "1-2 criterios: prueba con corticoide inhalado diario 2-3 meses (fluticasona 100-250 mcg/día o equivalente).",
+      "approach": "Cumple uno o dos criterios: es una sospecha. GINA sugiere una prueba con corticoide inhalado diario por 2 a 3 meses (fluticasona de 100 a 250 mcg al día o equivalente) y salbutamol a necesidad, y revalorar la respuesta. Si no mejora, conviene revisar la técnica y la adherencia, suspender y buscar otro diagnóstico.",
       "si": {
         "id": "alternativo",
         "igual": 1
-      }
+      },
+      "fuentes": [
+        0,
+        3
+      ]
     },
     {
       "min": 1.5,
@@ -146,7 +154,23 @@
       "categoria": "Buscar otro diagnóstico",
       "color": "amarillo",
       "match_opcion_index": 2,
-      "approach": "Hay otra causa posible: buscarla y remitir antes de diagnosticar asma."
+      "approach": "Puede haber otra causa que explique los síntomas. Se sugiere buscarla antes de diagnosticar asma y remitir si hay señales de alarma: síntomas desde el nacimiento, mal crecimiento, tos con las comidas, estridor, fiebre persistente, dedos en palillo de tambor o hipoxemia. Conviene pensar en cuerpo extraño si el inicio fue súbito.",
+      "fuentes": [
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Criterios de GINA 2026",
+      "latex": "\\text{Asma} \\iff \\text{episodios} \\land \\text{sin otro diagnóstico} \\land \\text{respuesta al tratamiento}",
+      "nota": "En niños de 5 años o menos se exigen los tres."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: son criterios de consenso de GINA; a esta edad no hay una prueba que confirme el asma con fiabilidad.",
+      "ref": 0
     }
   ]
 }

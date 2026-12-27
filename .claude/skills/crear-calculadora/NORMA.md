@@ -1,4 +1,4 @@
-# Norma de calculadoras Empirica (v3)
+# Norma de calculadoras Empirica (v4)
 
 Lo que tiene que llevar una calculadora para darse por terminada. El formato
 de cada llave y lo que la app hace con ella está en
@@ -7,7 +7,7 @@ modelo elegir, cómo redactar y de dónde sale cada cifra**.
 
 | | qué contesta | meta |
 |---|---|---|
-| `python3 tools/calculadoras.py <escala>` | ¿se rompe algo? (errores) ¿está completa? (nota) | **0 errores, nota ≥ 85** |
+| `python3 tools/calculadoras.py <escala>` | ¿se rompe algo? (errores) ¿está completa? (nota) | **0 errores, nota ≥ 95** |
 | `node update_firebase_date.js --validar` | ¿el índice está bien y dónde se usa? | sin errores |
 | el algoritmo que la abre (`galgo validar`) | ¿la rama que elige existe? | sin errores nuevos |
 
@@ -78,6 +78,41 @@ Reglas para decidir:
   - `texto`: **cita literal de 12-30 palabras** que respalda los puntos de
     corte o la conducta (la app la enseña en cursiva bajo el título);
   - `paginas` si la fuente es una guía larga.
+
+---
+
+## 2b. «Cómo funciona»: fórmula, validación y tablas
+
+La ficha explica **esta** escala, no las escalas en general. Además de la
+portada (§2) lleva, desde el 27 de diciembre de 2026:
+
+- **`formulas`** (obligatoria): la fórmula **correcta** de la escala en
+  LaTeX, copiada de la publicación.
+  `[{"titulo": "Probabilidad a 48 horas (%)", "latex": "P = \\dfrac{100}{1 + e^{-x}}", "nota": "x: el exponente de abajo."}]`
+  - Una suma se escribe con los puntos de cada criterio; una regla, con
+    `\iff`, `\land`, `\lor`; una clasificación, con
+    `\begin{cases}`; una ecuación larga, en renglones con
+    `\begin{aligned}` (en 320 px no caben más de unos 30 caracteres).
+  - Decimales con coma y sin espacio: `2{,}68`. Texto en `\text{…}`.
+    Las unidades y lo que es cada letra, en `nota`.
+  - Sólo lo que la app sabe dibujar: `\frac`, `\dfrac`, `\tfrac`,
+    `\sqrt`, `\sum`, `\min`, `\max`, `\ln`, `\log`, griegas,
+    comparaciones, `\times`, `\cdot`, `cases`, `aligned`. Una prueba de
+    la web lee todas.
+- **`validacion`** (obligatoria): qué tan bien funciona, en una a tres frases
+  con sus cifras y su población: área bajo la curva, sensibilidad y
+  especificidad (con el corte), valor predictivo, concordancia (kappa) o
+  mortalidad por grupo. `[{"texto": "…", "ref": 5}]`, con `ref` a una
+  referencia cuya cita literal trae esas cifras. Se prefiere un metaanálisis
+  o una validación externa. Lo malo también se dice («descarta mal»). Si no
+  es una escala validada (una dosis, un criterio de consenso), se dice tal
+  cual: «No es una escala con un estudio de validación propio: …».
+- **`tablas`** (si aportan): riesgo por grupo, rendimiento por corte, límites
+  por edad o altitud. `[{"titulo": "…", "cabecera": […], "filas": [[…]],
+  "ref": 5}]`, de 2 a 5 columnas y celdas cortas.
+- **No se escriben** la tabla de criterios y puntos ni la de interpretación:
+  la app las arma con el JSON. Tampoco «Algoritmos donde se usa»: sale de
+  los algoritmos visibles y lleva al paso que abre la calculadora.
 
 ---
 
@@ -227,12 +262,27 @@ pide urea en mmol/L), BUN mg/dL = urea mg/dL × 0,467.
 - **`categoria`**: ≤ 6 palabras, en minúscula salvo nombres propios: «Crup
   moderado», «Riesgo alto», «Clase III», «G3a: descenso moderado».
 - **`color`**: verde, amarillo, naranja, rojo según la gravedad.
-- **`approach`** (la conducta): lo que se hace con ese resultado según la
-  fuente, en frases completas pero breves (verbos en infinitivo, cifras en
-  negrita si caben), **≤ 40 palabras**, 1-3 acciones (NORMA de algoritmos §4). «Ingreso; considerar UCI si
-  PAS < 90 o FR ≥ 30.» No se escribe conducta que la fuente no da: si la
-  escala sólo estima un riesgo, la conducta dice qué riesgo es y qué decisión
-  apoya, sin inventar tratamientos.
+- **`approach`** (la conducta; lo pidió el dueño el 27 dic 2026): **todo
+  resultado la lleva**, justo al salir, y es completa. Reglas:
+  - **Sugiere, no ordena.** Dice lo que la guía recomienda y de quién es:
+    «La ESGE recomienda…», «NICE sugiere…», «Los autores proponen…», «Se
+    sugiere…», «Conviene…», «Puede considerarse…». Nunca un infinitivo
+    suelto («Ingresar a UCI»), «hay que», «debe», «siempre» ni «nunca». La
+    fuerza del verbo es la de la guía: «recomienda» sólo donde la guía
+    recomienda.
+  - **Se entiende sola.** De 20 a 110 palabras (lo normal, 40 a 80), en
+    frases completas: qué significa el resultado (con su cifra de riesgo),
+    qué se sugiere hacer y con qué dosis, meta o plazo, qué vigilar o cuándo
+    reevaluar, y qué cambia la decisión aunque el puntaje diga otra cosa.
+  - **La primera frase resume**: la pantalla enseña dos y el resto se abre.
+  - Sin negritas (`**`): las versiones antiguas enseñan los asteriscos.
+  - Si la escala sólo estima un riesgo, dice qué riesgo es y qué decisión
+    apoya; no se inventa un tratamiento. Un consejo general de buena
+    práctica va con «Conviene», y sin cifras que no estén en la fuente.
+  - Si la guía tiene una edición nueva, se actualiza con ella.
+- **`fuentes`**: la lista de posiciones en `referencias` (desde 0) que
+  sostienen la conducta de ese resultado: `"fuentes": [2, 3]`. La app las
+  enseña bajo la conducta.
 - **`match_opcion_index`**: sólo si un nodo con `ramificar: true` la usa y
   sus opciones siguen ese orden; si no, `-1`. **Nunca** se cambia el orden
   ni el número de resultados de una escala que ya decide ramas sin revisar
@@ -281,9 +331,11 @@ la fuente, cita). Los PDF de guías no entran al repositorio.
   las filas alternativas, colores por gravedad.
 - [ ] Formulario: ids sin `e` inicial, `min`/`max` y `unidades` en cada
   número, `decimales`.
-- [ ] Resultados: cubren todo, categoría corta, color, conducta con fuente
-  en cada uno; `match_opcion_index` sin romper ramas.
-- [ ] `python3 tools/calculadoras.py <escala>`: 0 errores, nota ≥ 85.
+- [ ] `formulas` en LaTeX, `validacion` con cifras y cita, `tablas` si aportan
+  (§2b).
+- [ ] Resultados: cubren todo, categoría corta, color; conducta completa que
+  sugiere según la guía, con sus `fuentes`, en cada uno (§7); `match_opcion_index` sin romper ramas.
+- [ ] `python3 tools/calculadoras.py <escala>`: 0 errores, nota ≥ 95.
 - [ ] `python3 tools/norma.py --vocabulario data/calculadoras/<escala>.json`:
   sin español de España (salvo citas).
 - [ ] Entrada en `indices/index_calculadoras.json` con URL raw completa,

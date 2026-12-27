@@ -21,6 +21,11 @@
       "url": "https://doi.org/10.1002/jhbp.516",
       "paginas": "Q5, p. 64",
       "texto": "For Grade I and II patients, we propose scores of CCI ≥6 and ASA-PS ≥3 as surgical risk factors."
+    },
+    {
+      "titulo": "Shichino T, Hirao M, Haga Y. Inter-rater reliability of the American Society of Anesthesiologists physical status rating for emergency gastrointestinal surgery. Acute Med Surg 2017;4(2):161-165.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29123855/",
+      "texto": "Between 66% and 90% of these anesthesiologists assigned the same ratings as the reference ratings for the individual scenarios"
     }
   ],
   "columnas": [
@@ -83,7 +88,10 @@
       "categoria": "ASA 1",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Paciente sano."
+      "approach": "Paciente sano, sin enfermedad sistémica. Se sugiere la valoración preanestésica habitual, sin pedir exámenes de rutina que no cambien la conducta. Conviene revisar alergias, antecedentes de anestesia, vía aérea y ayuno. La clase no estima por sí sola el riesgo: también cuentan el tipo de cirugía y la urgencia.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 2,
@@ -91,7 +99,11 @@
       "categoria": "ASA 2",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Enfermedad sistémica leve."
+      "approach": "Enfermedad sistémica leve, sin limitación importante. Se sugiere confirmar que esté controlada (presión, glucosa, asma, tabaquismo), definir qué medicamentos seguir o suspender y pedir sólo los exámenes que cambien la conducta. En la colecistitis aguda, las guías de Tokio 2018 consideran que tolera la cirugía temprana.",
+      "fuentes": [
+        1,
+        3
+      ]
     },
     {
       "min": 3,
@@ -99,7 +111,11 @@
       "categoria": "ASA 3",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Riesgo quirúrgico: en la colecistitis aguda de Tokio grado I-II, ASA ≥ 3 es factor de riesgo quirúrgico."
+      "approach": "Enfermedad sistémica grave con limitación funcional. Se sugiere valorar con anestesiología antes de una cirugía electiva, optimizar la enfermedad de base y planear la vigilancia posoperatoria. En la colecistitis aguda de grado I o II, las guías de Tokio 2018 proponen el ASA de 3 o más como factor de riesgo quirúrgico: conviene considerar el tratamiento médico primero.",
+      "fuentes": [
+        1,
+        3
+      ]
     },
     {
       "min": 4,
@@ -107,7 +123,11 @@
       "categoria": "ASA 4",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Riesgo quirúrgico: en la colecistitis aguda de Tokio grado I-II, ASA ≥ 3 es factor de riesgo quirúrgico."
+      "approach": "Enfermedad grave que amenaza la vida de forma constante. Se sugiere aplazar lo electivo hasta estabilizar, valorar opciones menos invasivas y decidir en equipo, con el paciente y la familia. Si la cirugía no puede esperar, conviene la monitoría invasiva según el caso y prever la UCI. En la colecistitis aguda es un factor de riesgo quirúrgico.",
+      "fuentes": [
+        2,
+        3
+      ]
     },
     {
       "min": 5,
@@ -115,7 +135,10 @@
       "categoria": "ASA 5",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "No se espera que sobreviva sin la operación."
+      "approach": "No se espera que sobreviva sin la operación. Se sugiere una decisión rápida y compartida entre cirugía, anestesiología, cuidado intensivo y la familia, que incluya si la cirugía ofrece un beneficio real. Conviene reanimar mientras se prepara el quirófano y definir las metas de cuidado.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 6,
@@ -123,10 +146,26 @@
       "categoria": "ASA 6",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Donante de órganos en muerte encefálica."
+      "approach": "Persona con muerte encefálica cuyos órganos se extraen para donación. Se sugiere activar la red de donación, confirmar el diagnóstico y los requisitos legales, y mantener la estabilidad hemodinámica, la temperatura y la oxigenación de los órganos.",
+      "fuentes": [
+        2
+      ]
     }
   ],
   "instrucciones": "Elige la clase que describe al paciente. Si la cirugía es urgente, añade «E» a la clase (p. ej., ASA 3E).",
   "limitaciones": "Describe el estado físico del paciente antes de la intervención, no el riesgo propio del procedimiento.",
-  "mostrarPuntaje": false
+  "mostrarPuntaje": false,
+  "formulas": [
+    {
+      "titulo": "Clasificación, no puntaje",
+      "latex": "\\text{ASA} \\in \\{\\text{I}, \\text{II}, \\text{III}, \\text{IV}, \\text{V}, \\text{VI}\\}",
+      "nota": "Si es una urgencia se añade la letra E, por ejemplo «III-E»."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "La concordancia entre anestesiólogos es moderada: kappa de 0,55, con entre un 66 y un 90 % de acuerdo con la clase de referencia.",
+      "ref": 4
+    }
+  ]
 }

@@ -21,6 +21,11 @@
       "url": "https://doi.org/10.1002/jhbp.516",
       "paginas": "p. 55, 64",
       "texto": "who meet the criteria of CCI ≤3 and ASA-PS ≤2 and who are being treated at an advanced center (where experienced surgeons practice)."
+    },
+    {
+      "titulo": "Stanley J, Sarfati D. The new measuring multimorbidity index predicted mortality better than Charlson and Elixhauser indices among the general population. J Clin Epidemiol 2017;92:99-110.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28844785/",
+      "texto": "Validation results were improved for the M3 index for predicting 1-year mortality compared to Charlson and Elixhauser on the c-statistic (M3: 0.931, Charlson: 0.921, Elixhauser: 0.922; difference M3 vs"
     }
   ],
   "columnas": [
@@ -219,7 +224,11 @@
       "categoria": "CCI 0-3",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Con ASA ≤2, tolera la colecistectomía temprana en cualquier grado de Tokio 2018."
+      "approach": "Carga baja o moderada de comorbilidad. En la colecistitis aguda, las guías de Tokio 2018 consideran que con 3 o menos y ASA de 2 o menos se tolera la cirugía temprana, incluso en casos seleccionados del grado III en un centro avanzado. En otras decisiones, se sugiere usarlo para hablar del pronóstico y optimizar cada enfermedad, no como único criterio.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 4,
@@ -227,7 +236,11 @@
       "categoria": "CCI 4-5",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Grados I-II: cirugía temprana si ASA ≤2. Grado III: riesgo alto (Tokio 2018)."
+      "approach": "Carga alta. En la colecistitis aguda de grado I o II, las guías de Tokio 2018 aceptan la cirugía temprana hasta 5 puntos si el ASA es de 2 o menos; en el grado III, el riesgo es alto y suele preferirse el drenaje. Se sugiere valorar con anestesiología, optimizar lo que se pueda y hablar con el paciente de riesgos y beneficios.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 6,
@@ -235,9 +248,57 @@
       "categoria": "CCI ≥6",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Riesgo quirúrgico alto en todos los grados (Tokio 2018): tratamiento médico y drenaje si no responde."
+      "approach": "Carga muy alta. Las guías de Tokio 2018 proponen 6 puntos o más como factor de riesgo quirúrgico en la colecistitis: se sugiere empezar con tratamiento médico y drenar la vesícula si no responde. En general, conviene revisar las metas de cuidado, los medicamentos que ya no aportan y el apoyo de cuidados paliativos si hace falta. El índice no debería negar por sí solo un tratamiento.",
+      "fuentes": [
+        1
+      ]
     }
   ],
   "instrucciones": "Marca las comorbilidades presentes; lo no marcado cuenta 0. Hepatopatía, diabetes y tumor tienen dos niveles: elige el que corresponda.",
-  "limitaciones": "Versión original sin puntos por edad. Pocos pacientes por condición en la derivación: los pesos son aproximados."
+  "limitaciones": "Versión original sin puntos por edad. Pocos pacientes por condición en la derivación: los pesos son aproximados.",
+  "formulas": [
+    {
+      "titulo": "Índice de Charlson",
+      "latex": "\\text{CCI} = \\sum_{i} w_i, \\quad w_i \\in \\{1, 2, 3, 6\\}",
+      "nota": "Versión original, sin sumar puntos por la edad."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la cohorte original, la mortalidad a 1 año fue de 12 % con 0 puntos, 26 % con 1 a 2, 52 % con 3 a 4 y 85 % con 5 o más.",
+      "ref": 0
+    },
+    {
+      "texto": "El estadístico C para la mortalidad a 1 año fue de 0,921 en un estudio poblacional.",
+      "ref": 3
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Mortalidad a 1 año (cohorte original, 1987)",
+      "cabecera": [
+        "Puntos",
+        "Mortalidad"
+      ],
+      "filas": [
+        [
+          "0",
+          "12 %"
+        ],
+        [
+          "1-2",
+          "26 %"
+        ],
+        [
+          "3-4",
+          "52 %"
+        ],
+        [
+          "5 o más",
+          "85 %"
+        ]
+      ],
+      "ref": 0
+    }
+  ]
 }

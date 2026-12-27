@@ -17,6 +17,11 @@
       "titulo": "Raju NV, K N, Meenakshisundaram S, et al. Comparative evaluation of airway assessment parameters for predicting difficult intubation: a prospective observational study. Cureus 2026;18(1):e101087.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41664725/",
       "texto": "Class I - Faucial pillars, uvula, and soft palate visualized; Class II - Base of the uvula and soft palate visualized; Class III - Soft palate only visualized; Class IV - Hard palate only visualized."
+    },
+    {
+      "titulo": "Wang Z, Jin Y, Zheng Y, et al. Evaluation of preoperative difficult airway prediction methods for adult patients without obvious airway abnormalities: a systematic review and meta-analysis. BMC Anesthesiol 2024;24(1):242.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39020308/",
+      "texto": "The modified Mallampati test (MMT) showed a SEN of 0.39 and SPC of 0.86, while the thyromental distance (TMD) had a SEN of 0.38 and SPC of 0.83"
     }
   ],
   "imagenBottomUrl": "https://raw.githubusercontent.com/cosmicalotter/assets-medly/main/data/calculadoras/imagenes/mallampati.png",
@@ -65,35 +70,64 @@
       "max": 1,
       "categoria": "Clase I",
       "color": "verde",
-      "approach": "Visión completa: menor probabilidad de laringoscopia difícil.",
-      "match_opcion_index": -1
+      "approach": "Se ven pilares, úvula y paladar: menor probabilidad de una laringoscopia difícil, sin descartarla. No basta por sí sola: conviene sumar la apertura bucal, la distancia tiromentoniana, la movilidad del cuello y la prueba de mordida del labio. Se sugiere tener listo, como en toda intubación, un plan de rescate.",
+      "match_opcion_index": -1,
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 2,
       "max": 2,
       "categoria": "Clase II",
       "color": "amarillo",
-      "approach": "Visión parcial de la úvula.",
-      "match_opcion_index": -1
+      "approach": "Se ven la base de la úvula y el paladar blando: la dificultad es poco probable, pero posible. No basta por sí sola: conviene sumar la apertura bucal, la distancia tiromentoniana, la movilidad del cuello y la prueba de mordida del labio. Se sugiere preoxigenar bien, colocar en posición de olfateo o en rampa y tener a mano un introductor y un dispositivo supraglótico.",
+      "match_opcion_index": -1,
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 3,
       "max": 3,
       "categoria": "Clase III",
       "color": "naranja",
-      "approach": "Mayor probabilidad de laringoscopia difícil: valorar otros predictores y preparar el plan de vía aérea.",
-      "match_opcion_index": -1
+      "approach": "Sólo se ve el paladar blando: aumenta la probabilidad de una laringoscopia difícil. No basta por sí sola: conviene sumar la apertura bucal, la distancia tiromentoniana, la movilidad del cuello y la prueba de mordida del labio. Se sugiere llamar al operador con más experiencia, preferir el videolaringoscopio si lo hay y dejar definido el plan B antes de administrar el relajante.",
+      "match_opcion_index": -1,
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 4,
       "max": 4,
       "categoria": "Clase IV",
       "color": "rojo",
-      "approach": "Mayor probabilidad de laringoscopia difícil: valorar otros predictores y preparar el plan de vía aérea.",
-      "match_opcion_index": -1
+      "approach": "Sólo se ve el paladar duro: es la clase con mayor probabilidad de una laringoscopia difícil. No basta por sí sola: conviene sumar la apertura bucal, la distancia tiromentoniana, la movilidad del cuello y la prueba de mordida del labio. Se sugiere pedir ayuda antes de empezar, preparar videolaringoscopio, supraglótico y equipo de vía aérea quirúrgica, y considerar la intubación despierto si no hay urgencia.",
+      "match_opcion_index": -1,
+      "fuentes": [
+        1,
+        2
+      ]
     }
   ],
   "instrucciones": "Paciente sentado, boca abierta al máximo y lengua fuera, sin fonar. Mira desde la altura de sus ojos.",
   "limitaciones": "Es uno de varios predictores de vía aérea difícil: se valora junto con los demás de la exploración de la vía aérea.",
-  "mostrarPuntaje": false
+  "mostrarPuntaje": false,
+  "formulas": [
+    {
+      "titulo": "Clasificación modificada",
+      "latex": "\\text{Clase} = \\begin{cases} \\text{I} & \\text{pilares, úvula y paladar} \\\\ \\text{II} & \\text{base de la úvula y paladar} \\\\ \\text{III} & \\text{sólo paladar blando} \\\\ \\text{IV} & \\text{sólo paladar duro} \\end{cases}",
+      "nota": "Sentado, boca abierta, lengua fuera y sin fonar."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En una revisión reciente, la prueba modificada tuvo una sensibilidad de 0,39 y una especificidad de 0,86: un resultado normal no descarta la dificultad.",
+      "ref": 3
+    }
+  ]
 }

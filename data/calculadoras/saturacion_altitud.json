@@ -38,6 +38,11 @@
       "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/gpc-completa-neumonia-bronquiolitis.pdf",
       "paginas": "31",
       "texto": "Menores con SaO2 sin factores de riesgo ni signos clínicos de neumonía grave, con saturaciones mayores a los límites inferiores referidos para la altura sobre el nivel del mar pueden considerarse tratamiento."
+    },
+    {
+      "titulo": "Lozano JM, Duque OR, Buitrago T, et al. Pulse oximetry reference values at high altitude. Arch Dis Child 1992;67(3):299-301.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1575552/",
+      "texto": "The mean saturation in sleeping children was significantly lower than that during other physiological states (91.1% v 93.3%) but the difference was not clinically important"
     }
   ],
   "secciones": [
@@ -103,7 +108,7 @@
       "categoria": "Hipoxemia para la altitud",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Con signos de neumonía o bronquiolitis: hospitalizar o remitir para hospitalizar, con oxígeno durante el traslado.",
+      "approach": "Hipoxemia para la altitud. Si el niño tiene signos de neumonía o bronquiolitis, la guía colombiana sugiere hospitalizar o remitir, con oxígeno durante el traslado. Conviene repetir la medición con un sensor de su tamaño, el niño tranquilo y la mano caliente, y buscar signos de gravedad: tiraje marcado, quejido, cianosis o somnolencia. El oxígeno no debería esperar a la confirmación.",
       "si": {
         "alguno": [
           {
@@ -179,7 +184,12 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        1,
+        2
+      ]
     },
     {
       "min": -1,
@@ -187,7 +197,7 @@
       "categoria": "Saturación limítrofe para la altitud",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "En el límite o hasta 1 % por debajo: decidir el ingreso por la clasificación AIEPI, la edad, los factores sociales y geográficos y la fase de la enfermedad.",
+      "approach": "Saturación en el límite o hasta 1 % por debajo. La guía colombiana sugiere decidir el ingreso con la clasificación AIEPI, la edad, los factores sociales y geográficos y la fase de la enfermedad. Conviene observar unas horas y repetir la medición despierto y dormido o comiendo. Si vive lejos o la enfermedad apenas empieza, es razonable ser más cauto.",
       "si": {
         "alguno": [
           {
@@ -287,7 +297,10 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        3
+      ]
     },
     {
       "min": 0.5,
@@ -295,7 +308,59 @@
       "categoria": "Sin hipoxemia para la altitud",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Por encima del límite: sin factores de riesgo ni signos de neumonía grave, puede tratarse en casa; lo decide la clasificación AIEPI."
+      "approach": "Sin hipoxemia para la altitud. Si no hay factores de riesgo ni signos de neumonía grave, la guía colombiana acepta el manejo en casa. Se sugiere explicar los signos de alarma (respira rápido, se le hunden las costillas, no come, está muy dormido) y citar a control en 2 días. Una saturación normal no descarta la neumonía.",
+      "fuentes": [
+        4
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Límite según la altitud",
+      "latex": "\\text{Hipoxemia} \\iff SaO_2 \\le L(\\text{altitud})",
+      "nota": "L es el límite de la tabla; la app llama limítrofe a la cifra en el límite o hasta 1 % por debajo."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En niños sanos a gran altitud, la saturación media fue de 93,3 %, y de 91,1 % dormidos: por eso los límites bajan con la altitud.",
+      "ref": 5
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Límite de saturación según la altitud",
+      "cabecera": [
+        "Altitud (m)",
+        "Hipoxemia"
+      ],
+      "filas": [
+        [
+          "0-1500",
+          "≤ 94 %"
+        ],
+        [
+          "1501-2000",
+          "≤ 92 %"
+        ],
+        [
+          "2001-2500",
+          "≤ 90 %"
+        ],
+        [
+          "2501-3000",
+          "≤ 88 %"
+        ],
+        [
+          "3001-3500",
+          "≤ 85 %"
+        ],
+        [
+          "3501-4000",
+          "≤ 83 %"
+        ]
+      ],
+      "ref": 1
     }
   ]
 }

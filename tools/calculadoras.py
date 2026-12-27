@@ -49,7 +49,7 @@ LLAVES = {
     "titulo", "descripcion", "instrucciones", "limitaciones", "referencias",
     "tipoCalculo", "formula", "secciones", "prefijoResultado", "sufijoResultado",
     "mostrarPuntaje", "mostrar_puntaje", "decimales", "extras", "columnas",
-    "filas", "resultados", "imagenTopUrl", "imagenBottomUrl", "calculo", "bolsa",
+    "filas", "resultados", "formulas", "validacion", "tablas", "imagenTopUrl", "imagenBottomUrl", "calculo", "bolsa",
 }
 LLAVES_BOLSA = {"titulo", "volumen", "capacidad", "velocidad", "por_kg", "unidad_por_kg",
                 "rotulo", "capas", "aportes"}
@@ -58,7 +58,7 @@ COLORES_BOLSA = {"azul", "teal", "turquesa", "morado", "violeta", "naranja", "am
 LLAVES_FILA = {"nombre", "descripciones", "detalles", "ayuda", "grupo", "entrada"}
 LLAVES_ELEMENTO = {"id", "tipo", "label", "unidad", "unidades", "opciones",
                    "intervalos", "ayuda", "min", "max"}
-LLAVES_RESULTADO = {"min", "max", "categoria", "color", "approach",
+LLAVES_RESULTADO = {"min", "max", "categoria", "color", "approach", "fuentes",
                     "match_opcion_index", "matchOpcionIndex", "si"}
 OPERADORES = {"igual", "distinto", "en", "mayor", "menor", "mayorIgual", "menorIgual"}
 FUNCIONES = {"abs": abs, "sqrt": math.sqrt, "ln": math.log, "exp": math.exp,
@@ -67,6 +67,17 @@ FUNCIONES = {"abs": abs, "sqrt": math.sqrt, "ln": math.log, "exp": math.exp,
              "log": lambda b, x: math.log(x, b),
              "sgn": lambda x: (x > 0) - (x < 0)}
 MAX_COMBINACIONES = 20000
+
+# La conducta sugiere según la guía, nunca ordena (NORMA §7): palabras que la
+# vuelven tajante. Se mira sólo «approach», no las citas.
+TAJANTE = re.compile(
+    r"\b((?<!no )(?<!casi )(?<!como )siempre(?! que)|(?<!«)nunca|jamás|obligatori[oa]s?|hay que|(?<!no )(?<!se )debe(?:n)?(?! de)|"
+    r"tiene que|está prohibido|sin excepción)\b", re.IGNORECASE)
+SUGIERE = re.compile(
+    r"\b(sugier\w+|recomiend\w+|recomendaci\w+|propon\w+|conviene|consider\w+|puede[n]?|podría[n]?|"
+    r"suele[n]?|acepta[n]?|es razonable|plantea[n]?|favorece|valorar|apoya|prefiere[n]?|justifica[n]?)\b",
+    re.IGNORECASE)
+PALABRAS_CONDUCTA = (20, 110)
 VACIAS = {"", "-", "–", "—"}
 
 
@@ -682,23 +693,70 @@ def describir(els: list[dict], eleccion: dict, numeros: dict) -> str:
 # La nota
 # --------------------------------------------------------------------------
 
+def chequear_ficha(d: dict, inf: Informe) -> None:
+    """Lo que «Cómo funciona» enseña (NORMA §2b) y el tono de la conducta (§7)."""
+    refs = d.get("referencias") or []
+
+    def indice(valor, donde: str) -> None:
+        if valor is None:
+            return
+        if not isinstance(valor, int) or isinstance(valor, bool) or not 0 <= valor < len(refs):
+            inf.errores.append(f"{donde}: la referencia {valor!r} no existe (hay {len(refs)}, desde 0)")
+
+    for i, f in enumerate(d.get("formulas") or []):
+        latex = f.get("latex") if isinstance(f, dict) else None
+        if not latex:
+            inf.errores.append(f"formulas[{i}]: sin «latex»")
+        elif latex.count("{") - latex.count("\\{") != latex.count("}") - latex.count("\\}"):
+            inf.errores.append(f"formulas[{i}]: llaves sin cerrar en el LaTeX")
+        elif latex.count("\\begin{") != latex.count("\\end{"):
+            inf.errores.append(f"formulas[{i}]: un \\begin sin su \\end")
+    for i, v in enumerate(d.get("validacion") or []):
+        if not isinstance(v, dict) or not v.get("texto"):
+            inf.errores.append(f"validacion[{i}]: sin «texto»")
+        else:
+            indice(v.get("ref"), f"validacion[{i}]")
+    for i, t in enumerate(d.get("tablas") or []):
+        cabecera, filas = t.get("cabecera") or [], t.get("filas") or []
+        if not t.get("titulo") or not cabecera or not filas:
+            inf.errores.append(f"tablas[{i}]: necesita «titulo», «cabecera» y «filas»")
+        elif any(len(f) != len(cabecera) for f in filas):
+            inf.errores.append(f"tablas[{i}]: una fila no tiene {len(cabecera)} celdas")
+        indice(t.get("ref"), f"tablas[{i}]")
+    for i, r in enumerate(d.get("resultados") or []):
+        for x in r.get("fuentes") or []:
+            indice(x, f"resultados[{i}].fuentes")
+        texto = str(r.get("approach") or "")
+        if not texto:
+            continue
+        n = len(texto.split())
+        if not PALABRAS_CONDUCTA[0] <= n <= PALABRAS_CONDUCTA[1]:
+            inf.avisos.append(f"resultados[{i}]: la conducta tiene {n} palabras (de {PALABRAS_CONDUCTA[0]} a {PALABRAS_CONDUCTA[1]})")
+        if tajante := TAJANTE.search(texto):
+            inf.avisos.append(f"resultados[{i}]: conducta tajante («{tajante[0]}»): se sugiere según la guía")
+        if not SUGIERE.search(texto):
+            inf.avisos.append(f"resultados[{i}]: la conducta no dice quién la sugiere («La guía recomienda…», «Se sugiere…»)")
+        if "**" in texto:
+            inf.avisos.append(f"resultados[{i}]: la conducta lleva negritas; la app antigua enseña los asteriscos")
+
+
 def puntuar(d: dict, inf: Informe) -> None:
     puntos = 0.0
     descripcion = str(d.get("descripcion") or "")
     if len(descripcion) >= 120:
-        puntos += 15
+        puntos += 10
     elif descripcion:
-        puntos += 7
+        puntos += 5
         inf.faltas.append("«descripcion» corta: qué estima, en quién y de qué publicación sale")
     else:
         inf.faltas.append("sin «descripcion»")
     refs = d.get("referencias") or []
     if any(str(r.get("url") or r.get("enlace") or "").startswith("http") for r in refs):
-        puntos += 15
+        puntos += 10
     else:
         inf.faltas.append("sin referencia con enlace (PubMed o DOI)")
     if any(r.get("titulo") and r.get("texto") for r in refs):
-        puntos += 10
+        puntos += 5
     else:
         inf.faltas.append("sin cita literal («texto») de la fuente en las referencias")
     resultados = d.get("resultados") or []
@@ -710,12 +768,24 @@ def puntuar(d: dict, inf: Informe) -> None:
     largos = [r.get("categoria") for r in resultados if len(str(r.get("categoria") or "").split()) > 7]
     if largos:
         inf.faltas.append(f"categorías largas (> 7 palabras): «{largos[0]}»")
-    if d.get("instrucciones"):
+    if resultados and all(r.get("fuentes") for r in resultados):
+        puntos += 5
+    else:
+        inf.faltas.append("«fuentes» en cada resultado (qué referencias sostienen la conducta)")
+    if d.get("formulas"):
         puntos += 10
+    else:
+        inf.faltas.append("sin «formulas» (la fórmula de la escala en LaTeX)")
+    if d.get("validacion"):
+        puntos += 10
+    else:
+        inf.faltas.append("sin «validacion» (qué tan bien funciona, con sus cifras)")
+    if d.get("instrucciones"):
+        puntos += 5
     else:
         inf.faltas.append("sin «instrucciones» (cómo se puntúa: qué valor, qué momento, qué excluir)")
     if d.get("limitaciones"):
-        puntos += 10
+        puntos += 5
     else:
         inf.faltas.append("sin «limitaciones» (cuándo no aplica)")
     if resultados and all(r.get("color") in COLORES for r in resultados):
@@ -787,6 +857,7 @@ def medir(ruta: Path) -> Informe:
         rangos_solapados(d, inf)
         chequear_tabla(d, inf)
     chequear_ramas(d, ruta.name, inf)
+    chequear_ficha(d, inf)
     puntuar(d, inf)
     return inf
 

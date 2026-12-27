@@ -18,7 +18,7 @@ node update_firebase_date.js --validar      # índices
 node update_firebase_date.js --mostrar      # lo que se publica, con «Se usa en»
 ```
 
-Meta: **0 errores y nota ≥ 85**. Un error del validador es un paciente real
+Meta: **0 errores y nota ≥ 95**. Un error del validador es un paciente real
 que no recibe resultado o recibe uno equivocado.
 
 ## 1. Antes de crear: ¿ya existe?
@@ -72,7 +72,11 @@ Llaves (NORMA §2-§7): `titulo`, `descripcion` (40-80 palabras: qué estima,
 en quién, qué decide), `instrucciones` (cómo se puntúa, ≤ 45 palabras),
 `limitaciones` (cuándo no aplica), `referencias` (original + guía, con
 cita), el modelo, y `resultados` con `categoria` corta, `color`, `approach`
-(conducta con cifras, ≤ 40 palabras, de la fuente) y `match_opcion_index`.
+(la conducta completa: **sugiere según la guía, nunca ordena**, y se entiende
+sola; NORMA §7), `fuentes` (qué referencias la sostienen) y
+`match_opcion_index`. Y para «Cómo funciona» (NORMA §2b): `formulas` (la
+fórmula correcta en LaTeX), `validacion` (qué tan bien funciona, con cifras y
+cita) y `tablas` si aportan.
 
 Piezas que hacen la escala cómoda en el teléfono:
 
@@ -92,7 +96,7 @@ escala sólo con reglas (va con su `formula` equivalente; NORMA §6).
 
 ## 5. Comprobarla
 
-1. `python3 tools/calculadoras.py <escala>` sin errores y nota ≥ 85.
+1. `python3 tools/calculadoras.py <escala>` sin errores y nota ≥ 95.
 2. **Tres casos** de la publicación (uno por categoría, con los bordes):
    entrada → total → categoría. Se escriben en el PR.
 3. Si cambió una cifra respecto a la versión anterior: valor anterior, valor
@@ -126,8 +130,8 @@ definitivo / sospecha / no; grado), el nodo lleva la escala con
 el orden de las opciones del nodo, se crea una variante
 (`tokyocolecistitis_diagnostico.json` junto a `tokyocolecistitis.json`).
 
-«Se usa en» (la sección de la ventana de información con los algoritmos que
-usan la escala) **no se escribe**: lo calcula el workflow al publicar
+«Algoritmos donde se usa» (la sección que lista los algoritmos y lleva al
+paso que abre la escala) **no se escribe**: lo calcula el workflow al publicar
 `index_calculadoras` con los algoritmos visibles.
 
 ## 7. El menú de Calculadoras

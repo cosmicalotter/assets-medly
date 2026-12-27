@@ -186,7 +186,7 @@
       "categoria": "Sin anemia",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Hb ajustada igual o por encima del corte de su grupo: no hay anemia según la OMS.",
+      "approach": "No hay anemia según los cortes de la OMS 2024, ya ajustados por la altitud y el tabaco. Una hemoglobina normal no descarta la deficiencia de hierro: si hay cansancio, sangrado menstrual abundante, embarazo o enfermedad crónica, se sugiere medir la ferritina. Conviene comparar con valores previos, porque una caída dentro de lo normal también puede importar.",
       "si": {
         "alguno": [
           {
@@ -270,13 +270,17 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        3,
+        4
+      ]
     },
     {
       "categoria": "Anemia leve",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Buscar la causa: VCM, reticulocitos, química sanguínea con parámetros de hemólisis y perfil férrico.",
+      "approach": "Anemia leve. La anemia no es un diagnóstico final: se sugiere buscar la causa. Conviene pedir VCM, reticulocitos, ferritina con saturación de transferrina, creatinina y, según el caso, vitamina B12, folato y pruebas de hemólisis. En la deficiencia de hierro, se propone tratar y buscar el origen de la pérdida; en el hombre y en la mujer posmenopáusica, conviene estudiar el tubo digestivo.",
       "si": {
         "alguno": [
           {
@@ -360,13 +364,17 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        4,
+        5
+      ]
     },
     {
       "categoria": "Anemia moderada",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Hb ajustada de 8 a 10,9 g/dL (de 7 a 9,9 en el embarazo; de 7 a 9,4 en el 2.º trimestre). Buscar la causa: VCM, reticulocitos, química sanguínea con parámetros de hemólisis y perfil férrico.",
+      "approach": "Anemia moderada: hemoglobina ajustada de 8 a 10,9 g/dL (de 7 a 9,9 en el embarazo; de 7 a 9,4 en el segundo trimestre). Se sugiere buscar la causa sin demora y preguntar por sangrado, disnea, dolor torácico o síncope. Conviene pedir VCM, reticulocitos, ferritina con saturación de transferrina, creatinina y, según el caso, vitamina B12, folato y pruebas de hemólisis. El tratamiento depende de la causa; la transfusión no suele hacer falta si está estable.",
       "si": {
         "alguno": [
           {
@@ -450,13 +458,17 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        4,
+        5
+      ]
     },
     {
       "categoria": "Anemia grave",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Hb ajustada <8 g/dL (<7 en el embarazo). Buscar la causa: VCM, reticulocitos, química sanguínea con parámetros de hemólisis y perfil férrico.",
+      "approach": "Anemia grave: hemoglobina ajustada menor de 8 g/dL (menor de 7 en el embarazo). Se sugiere valorar hoy mismo los signos de inestabilidad y de sangrado activo. La transfusión se decide por los síntomas, las comorbilidades y la hemoglobina medida, no por la ajustada. Conviene pedir VCM, reticulocitos, ferritina con saturación de transferrina, creatinina y, según el caso, vitamina B12, folato y pruebas de hemólisis. Conviene tomar las muestras antes de transfundir.",
       "si": {
         "alguno": [
           {
@@ -500,7 +512,53 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        4,
+        5
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Hemoglobina ajustada, en g/dL",
+      "latex": "\\text{Hb ajustada} = \\text{Hb medida} - \\text{ajuste por altitud} - \\text{ajuste por tabaco}",
+      "nota": "El ajuste por altitud va de 0 a 3,3 g/dL según los metros sobre el nivel del mar."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "No es una escala con un estudio de validación propio: son los cortes de la guía de la OMS de 2024, que actualizó también los ajustes por altitud y tabaco.",
+      "ref": 3
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Cortes de gravedad fuera del embarazo (g/dL)",
+      "cabecera": [
+        "Grupo",
+        "Sin anemia",
+        "Leve",
+        "Moderada",
+        "Grave"
+      ],
+      "filas": [
+        [
+          "Mujer",
+          "≥ 12",
+          "11-11,9",
+          "8-10,9",
+          "< 8"
+        ],
+        [
+          "Hombre",
+          "≥ 13",
+          "11-12,9",
+          "8-10,9",
+          "< 8"
+        ]
+      ],
+      "ref": 4
     }
   ]
 }

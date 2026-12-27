@@ -197,9 +197,15 @@ Firebase directamente, saltándose `indices/`.
   `NORMA.md` es la definición de terminado (Norma Empirica v2).
 - Escalas nuevas, mejorar las que hay o conectarlas: skill
   **`crear-calculadora`**. Su `NORMA.md` es la definición de terminado de una
-  calculadora (modelos tabla / fórmula / reglas, conducta con fuente en cada
-  resultado); el formato está en `praxis/docs/calculadoras_json.md`. «Se usa
-  en» lo calcula el workflow; no se escribe a mano.
+  calculadora (modelos tabla / fórmula / reglas); el formato está en
+  `praxis/docs/calculadoras_json.md`. Desde el 27 de diciembre de 2026 (lo
+  pidió el dueño) **toda calculadora lleva**: la **conducta completa** en
+  cada resultado, que **sugiere según la guía y nunca ordena** («La ESGE
+  recomienda…», «Se sugiere…»; NORMA §7), con sus `fuentes`; y en «Cómo
+  funciona», la **fórmula en LaTeX** (`formulas`), la **validación
+  estadística** con cifras y cita (`validacion`) y las `tablas` que aporten
+  (NORMA §2b). «Algoritmos donde se usa» lo calculan el workflow y la web; no
+  se escribe a mano.
 - Imágenes, galerías y GIF: skill **`imagenes-clinicas`**. **El modelo de
   imágenes es `data/Adultos/sindromecoronario.json` (noviembre de 2026): todo
   algoritmo que se crea o se reforma lleva imágenes como las suyas, en

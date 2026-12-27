@@ -26,6 +26,11 @@
       "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/gpc-completa-diabetes-mellitus-tipo2-poblacion-mayor-18-anos.pdf",
       "paginas": "32",
       "texto": "A las personas con puntaje menor a 12 en el FINDRISC, se les debe instruir sobre la importancia de estilos de vida saludable y realizar nueva tamización a los 3 años."
+    },
+    {
+      "titulo": "Wirawan F, Almutairi A, Prigge R, et al. Population-based diagnostic prediction scores to identify undiagnosed type 2 diabetes mellitus in low- and middle-income countries in South and East Asia and the Pacific: A systematic Review and meta-analysis. Diabetes Metab Syndr 2026;20(9):103483.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42810255/",
+      "texto": "The meta-analyses of Finnish Diabetes Risk Score (FINDRISC) variations and of the Indian risk score show fair pooled discriminative performance for both scores (AUC = 0.735 and AUC = 0.704, respectively)"
     }
   ],
   "columnas": [
@@ -226,7 +231,10 @@
       "categoria": "Riesgo bajo (menos de 12)",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Si tiene 35 años o más, sobrepeso (IMC ≥25), diabetes gestacional o prediabetes previas, medir igualmente la glucosa: es criterio de la ADA. Si no, educar en hábitos y repetir el FINDRISC a los 3 años."
+      "approach": "Riesgo bajo según el corte de la guía colombiana (12). Se sugiere educar en alimentación, actividad física y peso, y repetir el cuestionario a los 3 años. Conviene medir de todos modos la glucosa si hay síntomas o si cumple los criterios de la ADA: 35 años o más, sobrepeso con otro factor de riesgo, diabetes gestacional o prediabetes previas.",
+      "fuentes": [
+        3
+      ]
     },
     {
       "min": 12,
@@ -234,7 +242,27 @@
       "categoria": "Riesgo alto (12 o más)",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Pedir una glucemia plasmática en ayunas (la prueba diagnóstica de elección en Colombia). Si no llega a diabetes, buscar prediabetes para incluirlo en un programa de prevención."
+      "approach": "Riesgo alto: 12 puntos o más no diagnostican diabetes, pero justifican buscarla. La guía colombiana recomienda una glucemia plasmática en ayunas. Si está entre 100 y 125 mg/dL, se sugiere la prueba de tolerancia a la glucosa; si llega a 126, repetirla para confirmar. Si no tiene diabetes, conviene un programa de cambio de hábitos y un control anual.",
+      "fuentes": [
+        1,
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{FINDRISC} = {} & \\text{Edad}\\;(0\\text{ a }4) \\\\ & {}+ \\text{Índice de masa corporal}\\;(0\\text{ a }3) \\\\ & {}+ \\text{Cintura (hombre)}\\;(0\\text{ o }4) \\\\ & {}+ \\text{Cintura (mujer)}\\;(0\\text{ o }4) \\\\ & {}+ \\text{Actividad física diaria de 30 minutos o más}\\;(0\\text{ o }2) \\\\ & {}+ \\text{Come verduras o frutas}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Toma medicamentos para la hipertensión}\\;(0\\text{ o }2) \\\\ & {}+ \\text{Glucosa alta alguna vez}\\;(0\\text{ o }5) \\\\ & {}+ \\text{Familiares con diabetes}\\;(0\\text{ a }5) \\end{aligned}",
+      "nota": "Total de 0 a 26. La cintura cuenta una sola vez, según el sexo."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En las cohortes finlandesas, un corte de 9 tuvo una sensibilidad de 0,78 y 0,81 y una especificidad de 0,77 y 0,76.",
+      "ref": 0
+    },
+    {
+      "texto": "En un metaanálisis reciente, el área bajo la curva fue de 0,735. El corte de 12 es el que recomienda la guía colombiana.",
+      "ref": 4
     }
   ]
 }
