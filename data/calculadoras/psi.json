@@ -33,6 +33,11 @@
       "url": "https://revistainfectio.org/P_OJS/index.php/infectio/article/view/1293",
       "paginas": "199, tabla 4",
       "texto": "I - 0.1 Ambulatorio II ≤70 0.6 Ambulatorio III 71-90 0.9 Observación / Criterio clínico IV 91-130 9.3 Hospitalización V >130 27.0 Hospitalización intensiva"
+    },
+    {
+      "titulo": "Loke YK, Kwok CS, Niruban A, et al. Value of severity scales in predicting mortality from community-acquired pneumonia: systematic review and meta-analysis. Thorax 2010;65(10):884-90.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20729235/",
+      "texto": "Overall, PSI had the highest sensitivity and lowest specificity for mortality, CRB-65 was the most specific (but least sensitive) test"
     }
   ],
   "tipoCalculo": "formula",
@@ -460,7 +465,12 @@
           }
         ]
       },
-      "approach": "Mortalidad del 0,1-0,4 %. Candidato a tratamiento ambulatorio si el juicio clínico lo permite."
+      "approach": "Mortalidad del 0,1 al 0,4 %. La guía ATS/IDSA orienta a considerar el tratamiento ambulatorio si el juicio clínico lo respalda. Antes del alta se sugiere confirmar que no haya hipoxemia, que tolere la vía oral y que cuente con apoyo en casa, porque el PSI no mide esos factores y puede subestimar el riesgo en personas jóvenes.",
+      "fuentes": [
+        2,
+        3,
+        4
+      ]
     },
     {
       "min": 0,
@@ -493,7 +503,12 @@
         ],
         "maximo": 70.99
       },
-      "approach": "70 puntos o menos; mortalidad del 0,6-0,7 %. Candidato a tratamiento ambulatorio."
+      "approach": "70 puntos o menos, con mortalidad del 0,6 al 0,7 %. Se sugiere considerar el tratamiento ambulatorio, con las mismas condiciones de seguridad: oxigenación adecuada, vía oral tolerada y apoyo en casa. Conviene explicar los signos de alarma y acordar un control, porque el puntaje describe el riesgo de muerte y no el de fracaso del tratamiento.",
+      "fuentes": [
+        2,
+        3,
+        4
+      ]
     },
     {
       "min": 71,
@@ -527,7 +542,12 @@
         "minimo": 71,
         "maximo": 90.99
       },
-      "approach": "71-90 puntos; mortalidad del 0,9-2,8 %. Observación corta o decidir el sitio por criterio clínico."
+      "approach": "De 71 a 90 puntos, con mortalidad del 0,9 al 2,8 %. La guía colombiana propone observación o decidir el sitio de atención con criterio clínico. Puede optarse por una observación corta y dar de alta si evoluciona bien, u hospitalizar si hay hipoxemia, comorbilidad descompensada, intolerancia oral o poco apoyo.",
+      "fuentes": [
+        2,
+        3,
+        4
+      ]
     },
     {
       "min": 91,
@@ -561,7 +581,12 @@
         "minimo": 91,
         "maximo": 130.99
       },
-      "approach": "91-130 puntos; mortalidad del 8,2-9,3 %. Hospitalizar."
+      "approach": "De 91 a 130 puntos, con mortalidad del 8,2 al 9,3 %. Se sugiere la hospitalización. Al ingreso se recomienda buscar los criterios mayores y menores de la IDSA/ATS, porque el PSI se diseñó para reconocer el riesgo bajo y no para decidir la UCI, y reevaluar a diario la respuesta y la oxigenación.",
+      "fuentes": [
+        2,
+        3,
+        4
+      ]
     },
     {
       "min": 131,
@@ -594,7 +619,75 @@
         ],
         "minimo": 131
       },
-      "approach": "Más de 130 puntos; mortalidad del 27-31 %. Hospitalizar y valorar la UCI con los criterios IDSA/ATS."
+      "approach": "Más de 130 puntos, con mortalidad del 27 al 31 %. Se recomienda la hospitalización y la guía colombiana orienta a cuidado intensivo. Para decidirlo se sugiere apoyarse en los criterios de la IDSA/ATS: un criterio mayor, o tres o más menores. Conviene revisar pronto la respuesta al tratamiento y hablar de los objetivos de cuidado.",
+      "fuentes": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Puntaje",
+      "latex": "\\text{PSI} = \\text{edad (años)} - 10\\,(\\text{si es mujer}) + \\sum \\text{puntos de cada dato presente}",
+      "nota": "La clase I se asigna sin sumar: 50 años o menos, sin comorbilidades ni hallazgos de riesgo en el examen."
+    },
+    {
+      "titulo": "Clase de riesgo",
+      "latex": "\\text{Clase} = \\begin{cases} \\text{II} & \\text{PSI} \\le 70 \\\\ \\text{III} & 71 \\le \\text{PSI} \\le 90 \\\\ \\text{IV} & 91 \\le \\text{PSI} \\le 130 \\\\ \\text{V} & \\text{PSI} > 130 \\end{cases}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Se derivó con 14 199 pacientes hospitalizados y se validó en más de 40 000. En la derivación, 1372 pacientes (9,7 %) quedaron en la clase I. La mortalidad fue del 0,1-0,4 % en la clase I, 0,6-0,7 % en la II y 0,9-2,8 % en la III.",
+      "ref": 2
+    },
+    {
+      "texto": "En un metaanálisis fue la escala más sensible para mortalidad (razón de momios diagnóstica de 10,77 y valor predictivo negativo de 0,98), a cambio de la menor especificidad: su valor predictivo positivo fue 0,14.",
+      "ref": 20729235
+    },
+    {
+      "texto": "La guía ATS/IDSA 2019 prefiere el PSI sobre el CURB-65 para decidir la hospitalización (recomendación fuerte, evidencia moderada).",
+      "ref": 3
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Mortalidad a 30 días por clase",
+      "cabecera": [
+        "Clase",
+        "Puntos",
+        "Mortalidad"
+      ],
+      "filas": [
+        [
+          "I",
+          "Sin factores",
+          "0,1-0,4 %"
+        ],
+        [
+          "II",
+          "≤ 70",
+          "0,6-0,7 %"
+        ],
+        [
+          "III",
+          "71-90",
+          "0,9-2,8 %"
+        ],
+        [
+          "IV",
+          "91-130",
+          "8,2-9,3 %"
+        ],
+        [
+          "V",
+          "> 130",
+          "27-31 %"
+        ]
+      ],
+      "ref": 2
     }
   ]
 }

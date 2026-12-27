@@ -19,6 +19,11 @@
       "titulo": "Sen L, Kangpin X, Yihui L, et al. Research progress on bleeding risk assessment models in anticoagulant therapy. Front Cardiovasc Med 2025;12:1645823.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41306267/",
       "texto": "use of medications or alcohol abuse (1 point each). A total score of ≥3 indicates a high bleeding risk."
+    },
+    {
+      "titulo": "Caldeira D, Costa J, Fernandes RM, et al. Performance of the HAS-BLED high bleeding-risk category, compared to ATRIA and HEMORR2HAGES in patients with atrial fibrillation: a systematic review and meta-analysis. J Interv Card Electrophysiol 2014;40(3):277-84.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25012972/",
+      "texto": "Sensitivity, specificity, and DOR were respectively 0.53 (0.52-0.54), 0.65 (0.65-0.65) and 2.11 (1.91-2.35) for HAS-BLED, and 0.27 (0.26-0.27), 0.89 (0.89-0.89) and 2.90 (2.77-3.04) for HEMORR2HAGES"
     }
   ],
   "columnas": [
@@ -127,7 +132,10 @@
       "categoria": "Riesgo de sangrado no alto",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Corregir los factores modificables que haya y seguir con el control habitual."
+      "approach": "El riesgo de sangrado no es alto según la escala. Se sugiere mantener la anticoagulación si está indicada y corregir los factores modificables que haya: presión arterial no controlada, antiagregantes o AINE sin indicación clara, alcohol e INR inestable. Conviene repetir la valoración en los controles, porque estos factores cambian.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 3,
@@ -135,7 +143,27 @@
       "categoria": "Riesgo de sangrado alto",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "No retirar la anticoagulación por la escala: corregir lo modificable (PA, antiagregantes, AINE, alcohol, INR) y acortar el seguimiento."
+      "approach": "Con 3 o más puntos el riesgo de sangrado es alto. La escala no busca que se retire ni se reduzca la dosis del anticoagulante, sino que se corrija lo que se puede: controlar la presión, revisar antiagregantes y AINE, reducir el alcohol y mejorar el control del INR o pasar a un anticoagulante directo si se puede. Se sugiere acortar los intervalos de control y vigilar la hemoglobina y la función renal.",
+      "fuentes": [
+        1,
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{HAS-BLED} = {} & \\text{Hipertensión no controlada}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Función renal alterada}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Función hepática alterada}\\;(0\\text{ o }1) \\\\ & {}+ \\text{ACV previo}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Sangrado o predisposición}\\;(0\\text{ o }1) \\\\ & {}+ \\text{INR lábil}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Edad > 65 años}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Antiagregantes o AINE}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Alcohol}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "Total de 0 a 9. Se considera alto desde 3."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la cohorte original, el estadístico C fue de 0,72 en toda la población.",
+      "ref": 0
+    },
+    {
+      "texto": "En un metaanálisis, la categoría de alto riesgo tuvo una sensibilidad de 0,53 y una especificidad de 0,65 para el sangrado mayor.",
+      "ref": 3
     }
   ]
 }

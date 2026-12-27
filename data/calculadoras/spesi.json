@@ -6,7 +6,8 @@
   "referencias": [
     {
       "titulo": "Jiménez D, Aujesky D, Moores L, et al. Simplification of the pulmonary embolism severity index for prognostication in patients with acute symptomatic pulmonary embolism. Arch Intern Med 2010;170:1383-1389.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Simplification%20of%20the%20pulmonary%20embolism%20severity%20index%20for%20prognostication%20in%20patients%20with%20acute%20symptomatic%20pulmonary%20embolism"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20696966/",
+      "texto": "The 305 of 995 patients (30.7%) who were classified as low risk by the simplified PESI had a 30-day mortality of 1.0% (95% CI, 0.0%-2.1%) compared with 10.9% (8.5%-13.2%) in the high-risk group."
     },
     {
       "titulo": "Creager MA, Barnes GD, Giri J, et al. 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. Circulation 2026;153:e977-e1051. Tabla 6: sPESI.",
@@ -25,6 +26,16 @@
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001415#page=15",
       "paginas": "e991",
       "texto": "use of the Hestia, PESI, and/or sPESI risk scores is recommended to identify patients with a low risk for short-term adverse outcomes."
+    },
+    {
+      "titulo": "Jim&#xe9;nez D, Aujesky D, Moores L, et al. Simplification of the pulmonary embolism severity index for prognostication in patients with acute symptomatic pulmonary embolism. Arch Intern Med 2010;170(15):1383-9.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20696966/",
+      "texto": "2569 of 7106 patients (36.2%) who were classified as low risk by the simplified PESI had a 30-day mortality of 1.1% (95% CI, 0.7%-1.5%) compared with 8.9% (8.1%-9.8%) in the high-risk group."
+    },
+    {
+      "titulo": "Palas M, Silva BV, Jorge C, et al. The Accuracy of Hestia and Simplified PESI to Predict the Prognosis in Pulmonary Embolism: Systematic Review with Meta-analysis. TH Open 2022;6(4):e347-e353.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36452203/",
+      "texto": "0.972 (95%CI: 0.917-0.991), 0.269 (95%CI: 0.209-0.338) and 12.738 (95%CI: 3.979-40.774) for sPESI score"
     }
   ],
   "columnas": [
@@ -151,7 +162,12 @@
       "categoria": "Riesgo bajo (0)",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Escala de gravedad **baja**: categoría **B** si hay síntomas. Valorar el tratamiento **ambulatorio**."
+      "approach": "Ningún dato de riesgo: mortalidad a 30 días cercana al 1 %. En las categorías AHA/ACC 2026 es una escala de gravedad baja (categoría B si hay síntomas). Se sugiere considerar el tratamiento ambulatorio o el alta precoz si la regla de Hestia lo respalda: sin sangrado ni necesidad de oxígeno, con acceso inmediato al anticoagulante y un control rápido y confiable. Conviene explicar los signos de sangrado y de empeoramiento.",
+      "fuentes": [
+        1,
+        2,
+        3
+      ]
     },
     {
       "min": 1,
@@ -159,7 +175,32 @@
       "categoria": "Riesgo alto (≥1)",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Escala de gravedad **alta**: categoría **C** o mayor. Medir el **VD**, la **troponina** o el BNP y el **lactato**."
+      "approach": "Uno o más datos de riesgo: mortalidad a 30 días cercana al 9-11 %. En las categorías AHA/ACC 2026 es una escala de gravedad alta (categoría C o mayor). Se sugiere hospitalizar y medir la función del ventrículo derecho (eco o angio-TC), la troponina o el BNP y el lactato, porque de ellos depende la categoría de la guía AHA/ACC 2026 y la intensidad del tratamiento. Un puntaje de 1 por la edad o por un cáncer antiguo no obliga por sí solo a hospitalizar: conviene integrarlo con la clínica.",
+      "fuentes": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{sPESI} = {} & \\text{Edad > 80 años}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Cáncer}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Enfermedad cardiopulmonar crónica}\\;(0\\text{ o }1) \\\\ & {}+ \\text{FC ≥ 110 lpm}\\;(0\\text{ o }1) \\\\ & {}+ \\text{PAS < 100 mmHg}\\;(0\\text{ o }1) \\\\ & {}+ \\text{SaO2 < 90 \\%}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "0 puntos: riesgo bajo. 1 o más: riesgo alto."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la derivación (995 pacientes), el 30,7 % quedó en riesgo bajo, con mortalidad a 30 días del 1,0 %, frente al 10,9 % en riesgo alto. El área bajo la curva fue 0,75, igual que con el PESI original.",
+      "ref": 0
+    },
+    {
+      "texto": "En la validación externa con 7106 pacientes del registro RIETE, la mortalidad fue del 1,1 % en riesgo bajo y del 8,9 % en riesgo alto.",
+      "ref": 20696966
+    },
+    {
+      "texto": "Un metaanálisis encontró para mortalidad una sensibilidad de 0,972 y una especificidad de 0,269: de cada 1000 pacientes, clasificaría mal como riesgo bajo a 2 que fallecen.",
+      "ref": 36452203
     }
   ]
 }

@@ -25,6 +25,16 @@
       "titulo": "Schlapbach LJ, Watson RS, Sorce LR, et al. International consensus criteria for pediatric sepsis and septic shock. JAMA 2024;331(8):665-74.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38245889/",
       "texto": "The SCCM task force recommends that sepsis in children be identified by a Phoenix Sepsis Score of at least 2 points in children with suspected infection"
+    },
+    {
+      "titulo": "Wang Z, He Y, Zhang X, et al. Prognostic accuracy of SOFA and qSOFA for mortality among children with infection: a meta-analysis. Pediatr Res 2023;93(4):763-771.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35902704/",
+      "texto": "The area under the summary receiver operating characteristic curve (AUSROC) for age-adjusted SOFA, age-adjusted qSOFA, and SIRS were 0.82 (95% CI, 0.79-0.85), 0.66 (95% CI, 0.62-0.70), and 0.64 (95% CI, 0.60-0.68), respectively."
+    },
+    {
+      "titulo": "Sanchez-Pinto LN, Bennett TD, DeWitt PE, et al. Development and Validation of the Phoenix Criteria for Pediatric Sepsis and Septic Shock. JAMA 2024;331(8):675-686.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38245897/",
+      "texto": "resulted in a higher positive predictive value and higher or similar sensitivity compared with the 2005 International Pediatric Sepsis Consensus Conference (IPSCC) criteria across differently resourced settings."
     }
   ],
   "tipoCalculo": "formula",
@@ -231,7 +241,11 @@
           }
         ]
       },
-      "approach": "Antimicrobianos de amplio espectro en < 1 h (hemocultivos antes si no retrasan). Bolos de 10-20 mL/kg hasta 40-60 mL/kg en la 1.ª h si hay UCI; vasoactivos si persiste la hipoperfusión."
+      "approach": "Sepsis con disfunción cardiovascular. La campaña Sobreviviendo a la Sepsis pediátrica recomienda el antimicrobiano de amplio espectro dentro de la primera hora, con hemocultivos antes si no lo retrasan. Donde hay UCI, sugiere bolos de 10-20 mL/kg hasta 40-60 mL/kg en la primera hora, ajustados a la perfusión y suspendidos si aparece sobrecarga. Si persiste la hipoperfusión, sugiere iniciar vasoactivos.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 3,
@@ -284,7 +298,11 @@
           }
         ]
       },
-      "approach": "Antimicrobianos en < 3 h tras evaluar (hemocultivos antes). Con UCI disponible, bolos de 10-20 mL/kg hasta 40-60 mL/kg en la 1.ª h, titulados al gasto cardiaco."
+      "approach": "Sepsis con SDRA o con dos o más disfunciones orgánicas. Sin choque, la guía pediátrica sugiere el antimicrobiano lo antes posible tras evaluar, dentro de las 3 horas, con hemocultivos antes si no lo retrasan. Los líquidos se ajustan a la perfusión y al gasto cardíaco, con revaloración tras cada bolo. Se sugiere el manejo en una unidad con vigilancia continua.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 2,
@@ -325,7 +343,10 @@
           }
         ]
       },
-      "approach": "SIRS con infección. Buscar disfunción orgánica (Phoenix ≥ 2 define hoy la sepsis) y obtener hemocultivos antes del antibiótico."
+      "approach": "SIRS con infección sospechada o probada, sin disfunción orgánica marcada. Se sugiere buscarla con el puntaje de Phoenix, porque desde 2024 la sepsis pediátrica se define por 2 puntos o más y no por el SIRS. Conviene tomar hemocultivos antes del antibiótico, tratar el foco y vigilar con frecuencia la conciencia, la perfusión y la respiración.",
+      "fuentes": [
+        3
+      ]
     },
     {
       "min": 1,
@@ -358,7 +379,10 @@
           }
         ]
       },
-      "approach": "Sin infección sospechada no es sepsis. Reevaluar si aparece un foco."
+      "approach": "Hay respuesta inflamatoria sin sospecha de infección, lo que no cumple la definición de sepsis. Se sugiere buscar otras causas (deshidratación, dolor, trauma, cirugía, enfermedad inflamatoria) y volver a valorar si aparece un foco, fiebre persistente o deterioro. En los menores de 3 meses conviene un umbral más bajo para estudiar una infección.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 0,
@@ -366,7 +390,38 @@
       "categoria": "No cumple SIRS",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Si hay infección, valorar la disfunción orgánica: los criterios de Phoenix no exigen SIRS."
+      "approach": "No cumple el SIRS, pero eso no descarta una infección grave. Los criterios de Phoenix de 2024 no exigen SIRS: si se sospecha una infección, se sugiere valorar la disfunción respiratoria, cardiovascular, de la coagulación y neurológica. Conviene repetir la valoración si cambia el estado general.",
+      "fuentes": [
+        3
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "SIRS pediátrico",
+      "latex": "\\text{SIRS} \\iff (\\text{T} + \\text{FC} + \\text{FR} + \\text{leucocitos} \\ge 2) \\land (\\text{T} \\lor \\text{leucocitos})"
+    },
+    {
+      "titulo": "Sepsis (2005)",
+      "latex": "\\text{Sepsis} \\iff \\text{SIRS} \\land \\text{infección}"
+    },
+    {
+      "titulo": "Choque séptico (2005)",
+      "latex": "\\text{Choque séptico} \\iff \\text{sepsis} \\land \\text{disfunción cardiovascular}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Son definiciones de consenso de 2005, basadas en la opinión de expertos.",
+      "ref": 3
+    },
+    {
+      "texto": "Para predecir la muerte en niños con infección, un metaanálisis encontró para el SIRS una sensibilidad de 0,79, una especificidad de 0,39 y un área bajo la curva de 0,64, inferior al SOFA ajustado a la edad (0,82).",
+      "ref": 35902704
+    },
+    {
+      "texto": "En la validación de Phoenix, los criterios de 2024 tuvieron mayor valor predictivo positivo y una sensibilidad igual o mejor que los de 2005; por eso los reemplazan.",
+      "ref": 38245897
     }
   ]
 }

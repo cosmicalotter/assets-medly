@@ -75,6 +75,16 @@
       "url": "https://link.springer.com/content/pdf/10.1007/s00134-026-08361-1.pdf#page=14",
       "paginas": "876",
       "texto": "The presence of a positive qSOFA should alert clinicians to the possibility of sepsis in all resource settings"
+    },
+    {
+      "titulo": "Wang C, Xu R, Zeng Y, et al. A comparison of qSOFA, SIRS and NEWS in predicting the accuracy of mortality in patients with suspected sepsis: A meta-analysis. PLoS One 2022;17(4):e0266755.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35427367/",
+      "texto": "qSOFA had the highest specificity and the lowest sensitivity with a specificity of 0.82 (95% CI: 0.76-0.86) and a sensitivity of 0.46 (95% CI: 0.39-0.53)."
+    },
+    {
+      "titulo": "Maitra S, Som A, Bhattacharjee S. Accuracy of quick Sequential Organ Failure Assessment (qSOFA) score and systemic inflammatory response syndrome (SIRS) criteria for predicting mortality in hospitalized patients with suspected infection: a meta-analysis of observational studies. Clin Microbiol Infect 2018;24(11):1123-1129.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29605565/",
+      "texto": "in patients who were not in an intensive care unit (ICU) was 0.48 (0.41-0.55) and 0.83 (0.78-0.87), respectively."
     }
   ],
   "columnas": [
@@ -151,7 +161,11 @@
       "categoria": "qSOFA negativo",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "No descarta la **sepsis**: si se sospecha infección, tamizar con **NEWS2, MEWS o SIRS** y no aplazar su estudio ni su tratamiento. Repetir el qSOFA si el paciente empeora."
+      "approach": "No descarta la sepsis: es poco sensible. Si se sospecha una infección, la campaña Sobreviviendo a la Sepsis 2026 recomienda tamizar con NEWS, NEWS2, MEWS o SIRS en lugar del qSOFA como herramienta única. Sepsis-3 advierte que no llegar a 2 puntos no debería aplazar el estudio ni el tratamiento de la infección. Conviene repetirlo si el paciente empeora.",
+      "fuentes": [
+        5,
+        9
+      ]
     },
     {
       "min": 2,
@@ -159,7 +173,56 @@
       "categoria": "qSOFA positivo",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Riesgo de muerte hospitalaria **3 a 14 veces** mayor: buscar **disfunción orgánica** (SOFA), iniciar o escalar el tratamiento, vigilar más seguido y considerar la **UCI**. Sin infección conocida, pensar en ella."
+      "approach": "Con sospecha de infección, el riesgo de muerte hospitalaria es de 3 a 14 veces mayor. Sepsis-3 sugiere buscar disfunción orgánica (con el SOFA y el lactato), iniciar o escalar el tratamiento según corresponda, vigilar con más frecuencia y considerar cuidados críticos. Si no se conocía una infección, propone pensar en ella. Un resultado positivo alerta, pero no diagnostica sepsis.",
+      "fuentes": [
+        2,
+        4,
+        6
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{qSOFA} = {} & \\text{FR ≥ 22 rpm}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Estado mental alterado}\\;(0\\text{ o }1) \\\\ & {}+ \\text{PAS ≤ 100 mmHg}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "Positivo con 2 o más puntos."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Un metaanálisis de 26 estudios y 62 338 pacientes encontró para mortalidad una sensibilidad de 0,46 y una especificidad de 0,82. En los mismos estudios, el SIRS tuvo 0,82 y 0,24, y el NEWS 0,73 y 0,52.",
+      "ref": 35427367
+    },
+    {
+      "texto": "Fuera de la UCI, otro metaanálisis encontró una sensibilidad de 0,48 y una especificidad de 0,83.",
+      "ref": 29605565
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Predicción de mortalidad (metaanálisis)",
+      "cabecera": [
+        "Escala",
+        "Sensibilidad",
+        "Especificidad"
+      ],
+      "filas": [
+        [
+          "qSOFA",
+          "0,46",
+          "0,82"
+        ],
+        [
+          "SIRS",
+          "0,82",
+          "0,24"
+        ],
+        [
+          "NEWS",
+          "0,73",
+          "0,52"
+        ]
+      ],
+      "ref": 35427367
     }
   ]
 }

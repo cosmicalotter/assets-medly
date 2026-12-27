@@ -17,6 +17,11 @@
       "titulo": "DeGeare VS, Boura JA, Grines LL, et al. Predictive value of the Killip classification in patients undergoing primary percutaneous coronary intervention for acute myocardial infarction. Am J Cardiol 2001;87(9):1035-8.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/11348598/",
       "texto": "Higher Killip classification was associated with greater in-hospital (2.4%, 7%, and 19% for class I, II, and III, respectively) and 6-month mortality"
+    },
+    {
+      "titulo": "Ramonfaur D, Hinojosa-Gonz&#xe1;lez DE, Paredes-V&#xe1;zquez JG. Killip-Kimball classification in octogenarians with acute coronary syndrome: An 11-year experience. Arch Cardiol Mex 2022;92(4):425-430.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35144335/",
+      "texto": "In-hospital mortality was 12%, 5% in KC-I, 11% in KC-II, 22% in KC-III, and 40% in KC-IV with a significant difference between classes (p = 0.002)"
     }
   ],
   "mostrarPuntaje": false,
@@ -60,7 +65,11 @@
       "categoria": "Clase I",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Mortalidad a 30 días 2,8 % en SCASEST; hospitalaria 2,4 % con ICP primaria."
+      "approach": "Sin signos de falla cardíaca: mortalidad a 30 días del 2,8 % en el síndrome coronario sin elevación del ST y hospitalaria del 2,4 % con ICP primaria. Se sugiere continuar el tratamiento de reperfusión o antitrombótico según el tipo de infarto y repetir la exploración pulmonar durante el ingreso, porque la clase puede empeorar en las primeras horas.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 2,
@@ -68,7 +77,11 @@
       "categoria": "Clase II",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Mortalidad a 30 días 8,8 % en SCASEST; hospitalaria 7 % con ICP primaria."
+      "approach": "Hay congestión leve (crepitantes basales o tercer ruido): mortalidad a 30 días del 8,8 % y hospitalaria del 7 % con ICP primaria. Se sugiere un ecocardiograma, tratar la congestión con diurético si hay sobrecarga y vigilar de cerca. La falla cardíaca aguda por isquemia en curso es, en el infarto sin elevación del ST, un criterio de angiografía inmediata.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 3,
@@ -76,7 +89,11 @@
       "categoria": "Clase III",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Mortalidad hospitalaria 19 % con ICP primaria; clases III-IV, 14,4 % a 30 días en SCASEST. Es el predictor de mortalidad más potente."
+      "approach": "Edema agudo de pulmón: mortalidad hospitalaria del 19 % con ICP primaria. Se sugiere oxígeno si la saturación es menor de 90 %, apoyo ventilatorio y diurético IV, con vigilancia en unidad coronaria. La falla cardíaca aguda por isquemia apoya una angiografía inmediata; conviene un ecocardiograma urgente para buscar una complicación mecánica.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 4,
@@ -84,7 +101,60 @@
       "categoria": "Clase IV",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Shock cardiogénico: clases III-IV, 14,4 % de mortalidad a 30 días en SCASEST y el predictor más potente de muerte."
+      "approach": "Choque cardiogénico: la clase de mayor mortalidad. La guía europea recomienda la angiografía inmediata con ICP de la arteria culpable, o la cirugía de revascularización si no es posible, y un ecocardiograma urgente para buscar complicaciones mecánicas. Se sugiere el manejo en una unidad con soporte hemodinámico y el traslado sin demora si el centro no tiene hemodinamia.",
+      "fuentes": [
+        1
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Regla de clasificación",
+      "latex": "\\text{Killip} = \\begin{cases} \\text{I} & \\text{sin signos de falla cardíaca} \\\\ \\text{II} & \\text{crepitantes basales o S3} \\\\ \\text{III} & \\text{edema agudo de pulmón} \\\\ \\text{IV} & \\text{choque cardiogénico} \\end{cases}",
+      "nota": "No suma puntos: se elige la clase más alta presente."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En el síndrome coronario sin elevación del ST, las clases III y IV fueron el predictor más potente de muerte a 30 días (HR de 2,35) y a 6 meses (HR de 2,12).",
+      "ref": 1
+    },
+    {
+      "texto": "En mayores de 80 años con síndrome coronario agudo, la mortalidad hospitalaria fue de 5 %, 11 %, 22 % y 40 % de la clase I a la IV.",
+      "ref": 3
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Mortalidad según la clase",
+      "cabecera": [
+        "Clase",
+        "30 días, sin elevación del ST",
+        "Hospitalaria, con ICP primaria"
+      ],
+      "filas": [
+        [
+          "I",
+          "2,8 %",
+          "2,4 %"
+        ],
+        [
+          "II",
+          "8,8 %",
+          "7 %"
+        ],
+        [
+          "III",
+          "14,4 % (III y IV)",
+          "19 %"
+        ],
+        [
+          "IV",
+          "14,4 % (III y IV)",
+          "—"
+        ]
+      ],
+      "ref": 1
     }
   ]
 }

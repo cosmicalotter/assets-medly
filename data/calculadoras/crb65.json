@@ -27,6 +27,16 @@
       "url": "https://revistainfectio.org/P_OJS/index.php/infectio/article/view/1293",
       "paginas": "198",
       "texto": "Preferir la utilización de CRB-65 (Tabla 3) para una clasificación y decisión inicial rápida del sitio de atención."
+    },
+    {
+      "titulo": "Loke YK, Kwok CS, Niruban A, et al. Value of severity scales in predicting mortality from community-acquired pneumonia: systematic review and meta-analysis. Thorax 2010;65(10):884-90.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20729235/",
+      "texto": "CRB-65 was the most specific (but least sensitive) test and CURB-65/CURB were between the two."
+    },
+    {
+      "titulo": "Al Hussain SK, Kurdi A, Abutheraa N, et al. Validity of Pneumonia Severity Assessment Scores in Africa and South Asia: A Systematic Review and Meta-Analysis. Healthcare (Basel) 2021;9(9).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34574976/",
+      "texto": "CURB-65 and CRB-65 appear to be valid for predicting mortality in LMICs."
     }
   ],
   "columnas": [
@@ -109,7 +119,11 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Mortalidad menor del 1 %. Tratar en casa con indicaciones de alarma, si el juicio clínico lo permite."
+      "approach": "Mortalidad a 30 días menor del 1 %. Se sugiere considerar el tratamiento en casa si el juicio clínico lo permite: sin hipoxemia, con buena tolerancia oral y apoyo. Conviene dejar por escrito los signos de alarma y cuándo volver. La edad avanzada, la comorbilidad o el embarazo pueden justificar una valoración en el hospital aunque el puntaje sea 0.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 1,
@@ -117,7 +131,11 @@
       "categoria": "Riesgo intermedio",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Mortalidad del 1 al 10 %. Con 2 puntos, remitir al hospital; con 1, casa con indicaciones de alarma o valoración en el hospital, según la clínica."
+      "approach": "Mortalidad a 30 días del 1 al 10 %. Con 2 puntos, NICE recomienda remitir al hospital. Con 1 punto propone elegir entre la valoración el mismo día en el hospital y el manejo en casa con signos de alarma claros, según la clínica y el apoyo disponible. Si hay laboratorio, puede afinarse con el CURB-65 o el PSI.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 3,
@@ -125,7 +143,31 @@
       "categoria": "Riesgo alto",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Mortalidad mayor del 10 %. Remitir para hospitalización urgente."
+      "approach": "Mortalidad a 30 días mayor del 10 %. NICE recomienda remitir al hospital. Mientras se organiza el traslado, se sugiere valorar la oxigenación y la perfusión, y avisar al servicio que recibe. Al llegar, conviene completar el CURB-65 o el PSI y buscar los criterios de neumonía grave de la IDSA/ATS para definir si necesita UCI.",
+      "fuentes": [
+        1,
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{CRB-65} = {} & \\text{Confusión}\\;(0\\text{ o }1) \\\\ & {}+ \\text{FR ≥ 30 rpm}\\;(0\\text{ o }1) \\\\ & {}+ \\text{PAS < 90 o PAD ≤ 60 mmHg}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Edad ≥ 65 años}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "Un punto por cada criterio presente; total de 0 a 4. Es el CURB-65 sin la urea."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Se probó en la misma cohorte de 1068 pacientes del CURB-65, como modelo que usa sólo datos de la valoración clínica, sin laboratorio.",
+      "ref": 0
+    },
+    {
+      "texto": "En un metaanálisis de escalas de neumonía fue la prueba más específica y la menos sensible para mortalidad, con un valor predictivo negativo de 0,94 y un valor predictivo positivo de 0,28.",
+      "ref": 20729235
+    },
+    {
+      "texto": "En África y el sur de Asia, con el corte de 1 punto o más, la sensibilidad para mortalidad fue 0,93 y la especificidad 0,43; con 3 o más, 0,09 y 0,99. Por eso un puntaje menor de 3 no descarta un desenlace grave.",
+      "ref": 34574976
     }
   ]
 }

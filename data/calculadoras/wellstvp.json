@@ -24,6 +24,11 @@
     {
       "titulo": "Wells PS, Anderson DR, Bormanis J, et al. Value of assessment of pretest probability of deep-vein thrombosis in clinical management. Lancet 1997;350(9094):1795-8.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/9428249/"
+    },
+    {
+      "titulo": "Geersing GJ, Zuithoff NP, Kearon C, et al. Exclusion of deep vein thrombosis using the Wells rule in clinically important subgroups: individual patient data meta-analysis. BMJ 2014;348:g1340.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24615063/",
+      "texto": "An unlikely score on the Wells rule (≤ 1) combined with a negative D-dimer test result was associated with an extremely low probability of deep vein thrombosis (1.2%, 95% confidence interval 0.7% to 1.8%)."
     }
   ],
   "columnas": [
@@ -140,7 +145,10 @@
       "categoria": "TVP improbable (≤ 1)",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Dímero D (en < 4 h; si no, anticoagulación provisional). Negativo: TVP descartada. Positivo: ecografía venosa proximal."
+      "approach": "1 punto o menos hacen improbable la trombosis. NICE recomienda pedir el dímero D con resultado en menos de 4 horas y, si no es posible, ofrecer anticoagulación provisional mientras llega. Si es negativo, orienta a suspenderla y pensar en otro diagnóstico, como una celulitis o un quiste de Baker roto. Si es positivo, recomienda la ecografía venosa proximal.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 2,
@@ -148,7 +156,30 @@
       "categoria": "TVP probable (≥ 2)",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Ecografía venosa proximal en < 4 h (si no, dímero D y anticoagulación provisional). Ecografía negativa con dímero D positivo: repetir a los 6-8 días."
+      "approach": "2 puntos o más hacen probable la trombosis. NICE recomienda la ecografía venosa proximal en menos de 4 horas. Si no es posible, propone pedir el dímero D, anticoagular de forma provisional y hacer la ecografía en 24 horas. Si la ecografía es negativa y el dímero D positivo, sugiere repetirla a los 6-8 días, porque un trombo distal puede extenderse.",
+      "fuentes": [
+        1
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{Wells TVP} = {} & \\text{Cáncer activo}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Parálisis o yeso en pierna}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Encamado o cirugía mayor}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Dolor en trayecto venoso}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Toda la pierna hinchada}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Pantorrilla ≥ 3 cm mayor}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Edema con fóvea}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Venas colaterales}\\;(0\\text{ o }1) \\\\ & {}+ \\text{TVP previa documentada}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Otro diagnóstico probable}\\;(-2\\text{ a }0) \\end{aligned}",
+      "nota": "Total de −2 a 9. TVP improbable: 1 punto o menos. TVP probable: 2 o más."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la validación de 593 pacientes, tuvo trombosis el 3 %, 17 % y 75 % de quienes tenían probabilidad baja, moderada y alta. Al descartarla, sólo el 0,6 % tuvo eventos en 3 meses.",
+      "ref": 3
+    },
+    {
+      "texto": "En el ensayo con dímero D, quienes tenían trombosis improbable y dímero D negativo no necesitaron ecografía: hubo eventos en el 0,4 % durante 3 meses, y el uso de ecografías bajó de 1,34 a 0,78 por paciente.",
+      "ref": 0
+    },
+    {
+      "texto": "Un metaanálisis de datos individuales confirmó que un Wells de 1 o menos con dímero D negativo deja una probabilidad del 1,2 %, y que esa combinación aparece en el 29 % de los pacientes. En el cáncer rinde menos: sólo ocurre en el 9 % y deja un 2,2 %.",
+      "ref": 24615063
     }
   ]
 }

@@ -104,6 +104,16 @@
       "paginas": "1013-1027",
       "texto": "The presence of confirmatory signs should prompt treatment for FRI. Suggestive signs should motivate the medical team to further investigate the probability of an FRI",
       "anio": "2020"
+    },
+    {
+      "titulo": "Onsea J, Van Lieshout EMM, Zalavras C, et al. Validation of the diagnostic criteria of the consensus definition of fracture-related infection. Injury 2022;53(6):1867-1879.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35331479/",
+      "texto": "The presence of at least one confirmatory sign was associated with a sensitivity of 97.5%, a specificity of 100% and a high discriminatory value (AUROC 0.99, p < 0.001)"
+    },
+    {
+      "titulo": "Dudareva M, Barrett LK, Morgenstern M, et al. Providing an Evidence Base for Tissue Sampling and Culture Interpretation in Suspected Fracture-Related Infection. J Bone Joint Surg Am 2021;103(11):977-983.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33764925/",
+      "texto": "A diagnostic cut-off of at least 2 of 5 specimens with indistinguishable microorganisms identified by culture was 68% sensitive (95% confidence interval [CI], 62% to 74%) and 87% specific (95% CI, 81% to 94%) for the diagnosis of FRI"
     }
   ],
   "secciones": [
@@ -301,9 +311,13 @@
       "categoria": "Confirmada",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Iniciar el tratamiento: **desbridar**, tomar muestras **profundas** y decidir qué hacer con el **implante**.",
+      "approach": "Un criterio confirmatorio basta para diagnosticar la infección asociada a la fractura, y el consenso recomienda empezar su tratamiento. Suele incluir desbridar, tomar varias muestras profundas para cultivo e histología y decidir en equipo (ortopedia e infectología) si el implante se conserva, se cambia o se retira, según su estabilidad, la consolidación y el tiempo transcurrido. El antibiótico se ajusta después al cultivo.",
       "min": 2,
-      "max": 2
+      "max": 2,
+      "fuentes": [
+        3,
+        13
+      ]
     },
     {
       "si": {
@@ -333,18 +347,45 @@
       "categoria": "Sugestiva",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Investigar más hasta encontrar un criterio **confirmatorio**; no dar antibiótico **antes** de las muestras, salvo **sepsis**.",
+      "approach": "Hay datos que hacen pensar en la infección, pero no la prueban. El consenso sugiere seguir investigando hasta hallar un criterio confirmatorio: imagen, marcadores y, sobre todo, muestras profundas del tejido y del implante. Si el paciente está estable, conviene tomar las muestras antes del antibiótico para no negativizar los cultivos; con sepsis, el tratamiento no debería esperar.",
       "min": 1,
-      "max": 1
+      "max": 1,
+      "fuentes": [
+        4,
+        12,
+        13
+      ]
     },
     {
       "categoria": "Sin criterios",
       "color": "verde",
       "match_opcion_index": 2,
-      "approach": "No hay datos de infección: **vigilar** la evolución y la **consolidación**, sin antibiótico.",
+      "approach": "No hay criterios que confirmen ni sugieran infección. Se sugiere seguir la evolución de la herida, el dolor y la consolidación, sin antibiótico mientras no aparezcan datos nuevos. Si la fractura no consolida, reaparece el dolor o la herida drena, conviene volver a aplicar los criterios, porque una infección de baja intensidad puede manifestarse tarde.",
       "min": 0,
-      "max": 0
+      "max": 0,
+      "fuentes": [
+        4
+      ]
     }
   ],
-  "formula": "2 * (1 - (1 - fistula) * (1 - pus) * (1 - cultivos) * (1 - microorganismos) * (1 - neutrofilos)) + (1 - (1 - (1 - fistula) * (1 - pus) * (1 - cultivos) * (1 - microorganismos) * (1 - neutrofilos))) * (1 - (1 - signos) * (1 - drenaje) * (1 - imagen) * (1 - marcadores) * (1 - un_cultivo))"
+  "formula": "2 * (1 - (1 - fistula) * (1 - pus) * (1 - cultivos) * (1 - microorganismos) * (1 - neutrofilos)) + (1 - (1 - (1 - fistula) * (1 - pus) * (1 - cultivos) * (1 - microorganismos) * (1 - neutrofilos))) * (1 - (1 - signos) * (1 - drenaje) * (1 - imagen) * (1 - marcadores) * (1 - un_cultivo))",
+  "formulas": [
+    {
+      "titulo": "Regla del consenso",
+      "latex": "\\text{Infección confirmada} \\iff \\text{al menos 1 criterio confirmatorio}"
+    },
+    {
+      "latex": "\\text{Infección sugerida} \\iff \\text{0 confirmatorios} \\land \\text{al menos 1 sugestivo}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En un estudio de validación, los criterios confirmatorios tuvieron una sensibilidad de 97,5 % y una especificidad de 100 %, con un área bajo la curva de 0,99.",
+      "ref": 14
+    },
+    {
+      "texto": "El número de muestras importa: con al menos 2 cultivos positivos de 5, la sensibilidad fue de 68 % y la especificidad de 87 %.",
+      "ref": 15
+    }
+  ]
 }

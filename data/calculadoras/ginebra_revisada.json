@@ -6,7 +6,8 @@
   "referencias": [
     {
       "titulo": "Le Gal G, Righini M, Roy PM, et al. Prediction of pulmonary embolism in the emergency department: the revised Geneva score. Ann Intern Med 2006;144:165-171.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Prediction%20of%20pulmonary%20embolism%20in%20the%20emergency%20department%3A%20the%20revised%20Geneva%20score"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16461960/",
+      "texto": "the prevalence of pulmonary embolism was 8% in the low-probability category (0 to 3 points), 28% in the intermediate-probability category (4 to 10 points), and 74% in the high-probability category"
     },
     {
       "titulo": "Creager MA, Barnes GD, Giri J, et al. 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. Circulation 2026;153:e977-e1051. Tabla 3: Ginebra revisada.",
@@ -19,6 +20,16 @@
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001415#page=9",
       "paginas": "e985",
       "texto": "Age >65 1 1 Revised Geneva: Previous DVT or PE 3 1 Low: 0-3"
+    },
+    {
+      "titulo": "Ceriani E, Combescure C, Le Gal G, et al. Clinical prediction rules for pulmonary embolism: a systematic review and meta-analysis. J Thromb Haemost 2010;8(5):957-70.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20149072/",
+      "texto": "low, 9% (95% CI, 8-11), intermediate, 26% (95% CI, 24-28) and high, 76% (95% CI, 69-82) for the revised Geneva score"
+    },
+    {
+      "titulo": "Lucassen W, Geersing GJ, Erkens PM, et al. Clinical decision rules for excluding pulmonary embolism: a meta-analysis. Ann Intern Med 2011;155(7):448-60.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21969343/",
+      "texto": "the revised Geneva rule (4 studies; sensitivity, 0.91; specificity, 0.37)"
     }
   ],
   "columnas": [
@@ -187,7 +198,11 @@
       "categoria": "Probabilidad baja (0-3)",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Probabilidad **baja**: aplicar los criterios **PERC** o pedir el **dímero D**."
+      "approach": "De 0 a 3 puntos: probabilidad baja. Se sugiere aplicar los criterios PERC si la impresión clínica también es baja, o pedir directamente el dímero D. Si el dímero D queda por debajo del umbral, el TEP puede considerarse descartado sin imagen, y conviene buscar otra causa de los síntomas.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 4,
@@ -195,7 +210,11 @@
       "categoria": "Probabilidad intermedia (4-10)",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Probabilidad **intermedia**: pedir el **dímero D** con el umbral ajustado a la **edad** o con **YEARS**."
+      "approach": "De 4 a 10 puntos: probabilidad intermedia. La guía AHA/ACC 2026 orienta a pedir el dímero D e interpretarlo con el umbral ajustado a la edad o con los criterios YEARS. Por debajo del umbral se considera descartado el TEP; en el umbral o por encima, se sugiere la angio-TC.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 11,
@@ -203,7 +222,59 @@
       "categoria": "Probabilidad alta (≥11)",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Probabilidad **alta**: hacer la **angio-TC** sin pedir el dímero D."
+      "approach": "11 puntos o más: probabilidad alta. Se recomienda pasar a la angio-TC sin pedir el dímero D, porque uno negativo no bastaría para descartar el TEP: en la validación, cerca de tres de cada cuatro pacientes de este grupo lo tenían. Si la imagen se demora, puede valorarse la anticoagulación según el riesgo de sangrado.",
+      "fuentes": [
+        1,
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{Ginebra revisada} = {} & \\text{Edad > 65 años}\\;(0\\text{ o }1) \\\\ & {}+ \\text{TVP o TEP previos}\\;(0\\text{ o }3) \\\\ & {}+ \\text{Cirugía o fractura reciente}\\;(0\\text{ o }2) \\\\ & {}+ \\text{Cáncer activo}\\;(0\\text{ o }2) \\\\ & {}+ \\text{Dolor unilateral en la pierna}\\;(0\\text{ o }3) \\\\ & {}+ \\text{Hemoptisis}\\;(0\\text{ o }2) \\\\ & {}+ \\text{Frecuencia cardíaca}\\;(0\\text{ a }5) \\\\ & {}+ \\text{Dolor venoso y edema unilateral}\\;(0\\text{ o }4) \\end{aligned}",
+      "nota": "La frecuencia cardíaca puntúa una sola vez. Baja: 0 a 3. Intermedia: 4 a 10. Alta: 11 o más."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la validación externa, la prevalencia de TEP fue del 8 % con probabilidad baja, 28 % con intermedia y 74 % con alta.",
+      "ref": 0
+    },
+    {
+      "texto": "Un metaanálisis encontró cifras casi iguales: 9 %, 26 % y 76 %.",
+      "ref": 20149072
+    },
+    {
+      "texto": "Con el corte que separa el riesgo bajo, otro metaanálisis encontró una sensibilidad de 0,91 y una especificidad de 0,37. No depende del juicio clínico, a diferencia de Wells.",
+      "ref": 21969343
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Prevalencia de TEP",
+      "cabecera": [
+        "Probabilidad",
+        "Validación",
+        "Metaanálisis"
+      ],
+      "filas": [
+        [
+          "Baja (0-3)",
+          "8 %",
+          "9 %"
+        ],
+        [
+          "Intermedia (4-10)",
+          "28 %",
+          "26 %"
+        ],
+        [
+          "Alta (≥ 11)",
+          "74 %",
+          "76 %"
+        ]
+      ],
+      "ref": 20149072
     }
   ]
 }

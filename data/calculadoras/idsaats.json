@@ -21,6 +21,11 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/31573350/",
       "paginas": "Recomendaciones 2 y 10",
       "texto": "In inpatient adults with severe CAP without risk factors for MRSA or P. aeruginosa, we recommend: a β-lactam plus a macrolide (strong recommendation, moderate quality of evidence)"
+    },
+    {
+      "titulo": "Salih W, Schembri S, Chalmers JD. Simplification of the IDSA/ATS criteria for severe CAP using meta-analysis and observational data. Eur Respir J 2014;43(3):842-51.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24114960/",
+      "texto": "AUC 0.77 (95% CI 0.73-0.81) versus 0.78 (95% CI 0.74-0.82) (p=0.9) and intensive care unit admission, AUC 0.85 (95% CI 0.82-0.87) versus 0.85 (95% CI 0.82-0.88)"
     }
   ],
   "tipoCalculo": "formula",
@@ -226,7 +231,12 @@
           }
         ]
       },
-      "approach": "Ingreso directo en UCI. Hemocultivos y cultivo de esputo antes del antibiótico; β-lactámico + macrólido."
+      "approach": "Hay al menos un criterio mayor: hipotensión que necesita vasopresores o falla respiratoria con ventilación mecánica. La ATS/IDSA recomienda el ingreso directo a UCI. También sugiere tomar hemocultivos y cultivo de esputo antes del antibiótico, sin retrasarlo, y recomienda un betalactámico más un macrólido si no hay factores de riesgo para SARM o Pseudomonas aeruginosa.",
+      "fuentes": [
+        0,
+        1,
+        2
+      ]
     },
     {
       "min": 3,
@@ -248,7 +258,12 @@
         ],
         "minimo": 3
       },
-      "approach": "Valorar UCI o cuidados intermedios con el juicio clínico. Hemocultivos y cultivo de esputo; β-lactámico + macrólido."
+      "approach": "Tres o más criterios menores definen neumonía grave. La ATS/IDSA sugiere apoyarse en ellos y en el juicio clínico para decidir entre UCI, cuidados intermedios o sala con vigilancia estrecha. Se recomienda tomar hemocultivos y cultivo de esputo, y usar un betalactámico más un macrólido si no hay factores de riesgo para SARM o Pseudomonas aeruginosa.",
+      "fuentes": [
+        0,
+        1,
+        2
+      ]
     },
     {
       "min": 0,
@@ -256,7 +271,28 @@
       "categoria": "NAC no grave",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "No cumple criterios de gravedad IDSA/ATS. Lugar de atención según CURB-65 o PSI y el juicio clínico."
+      "approach": "No reúne la definición de neumonía grave: ningún criterio mayor y menos de tres menores. Se sugiere decidir el sitio de atención con el PSI o el CURB-65 y el juicio clínico. Si se hospitaliza, conviene repetir la búsqueda de criterios cuando haya algún deterioro, porque la neumonía puede progresar en los primeros días.",
+      "fuentes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\text{NAC grave} \\iff \\text{mayores} \\ge 1 \\;\\lor\\; \\text{menores} \\ge 3",
+      "nota": "Mayores: shock séptico con vasopresores y ventilación mecánica. Menores: los otros nueve criterios."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En un metaanálisis con datos observacionales, los criterios tuvieron un área bajo la curva de 0,78 para mortalidad y 0,85 para ingreso a UCI. Una versión sin las variables menos frecuentes rindió casi igual (0,77 y 0,85).",
+      "ref": 24114960
+    },
+    {
+      "texto": "Entre los predictores añadidos, sólo la acidosis (pH menor de 7,35) modificó el área bajo la curva, a 0,82 para mortalidad y 0,86 para UCI, sin una diferencia estadísticamente significativa.",
+      "ref": 24114960
     }
   ]
 }

@@ -39,6 +39,11 @@
       "url": "https://www.nice.org.uk/guidance/ng37/resources/fractures-complex-assessment-and-management-pdf-1837397402053#page=12",
       "paginas": "12",
       "texto": "Base the decision whether to perform limb salvage or delayed primary amputation on multidisciplinary assessment involving an orthopaedic surgeon, a plastic surgeon, a rehabilitation specialist"
+    },
+    {
+      "titulo": "Omoto R, Umemura Y, Hanaoka K, et al. Re-evaluation of cutting criteria for limb amputation using the Mangled Extremity Severity Score. Trauma Surg Acute Care Open 2025;10(1):e001694.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40166773/",
+      "texto": "MESS ≥7 demonstrated a sensitivity of 83% and a specificity of 78%, whereas MESS ≥8 showed increased specificity (92%) with slightly reduced sensitivity (78%)"
     }
   ],
   "columnas": [
@@ -164,7 +169,11 @@
       "categoria": "MESS menor de 7",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "En la serie de Johansen, todas las extremidades **salvadas** tenían **6 o menos**. El puntaje no decide: valorar la extremidad en **equipo** con el paciente."
+      "approach": "Por debajo de 7, la serie original orienta a que la extremidad podría salvarse: todas las salvadas tenían 6 o menos. El puntaje no garantiza el resultado. NICE recomienda decidir con una valoración multidisciplinaria (ortopedia, cirugía plástica y rehabilitación), junto con el paciente o su familia cuando sea posible. Se sugiere revalorar la perfusión y los tejidos tras la reperfusión y el desbridamiento.",
+      "fuentes": [
+        2,
+        5
+      ]
     },
     {
       "min": 7,
@@ -172,7 +181,28 @@
       "categoria": "MESS de 7 o más",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "En la serie de Johansen, todas las **amputadas** tenían **7 o más**. No decidir sólo por el puntaje: valorar la **amputación** en equipo con el paciente."
+      "approach": "Desde 7, en la serie original todas las extremidades terminaron en amputación, pero estudios posteriores muestran que muchas se salvan. NICE recomienda no basar la decisión de salvar o amputar en un puntaje de gravedad. Se sugiere valorarlo en equipo (ortopedia, cirugía plástica, rehabilitación y, si hay lesión arterial, cirugía vascular), considerando el estado general, la isquemia y las preferencias del paciente.",
+      "fuentes": [
+        2,
+        3,
+        5
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\text{MESS} = \\text{lesión} + \\text{isquemia} \\times k + \\text{choque} + \\text{edad}",
+      "nota": "k = 1 si la isquemia lleva 6 horas o menos y k = 2 si lleva más de 6: sólo cuenta una de las dos filas de isquemia."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la publicación original, la media fue de 4,88 en las extremidades salvadas y de 9,11 en las amputadas (serie retrospectiva), y de 4,00 y 8,83 en el ensayo prospectivo.",
+      "ref": 0
+    },
+    {
+      "texto": "Un estudio posterior encontró que, con un MESS de 7 o más, la sensibilidad para predecir la amputación fue de 83 % y la especificidad de 78 %, con un área bajo la curva de 0,86.",
+      "ref": 6
     }
   ]
 }

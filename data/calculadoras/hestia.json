@@ -6,7 +6,8 @@
   "referencias": [
     {
       "titulo": "Zondag W, Mos IC, Creemers-Schild D, et al. Outpatient treatment in patients with acute pulmonary embolism: the Hestia Study. J Thromb Haemost 2011;9:1500-1507.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Outpatient%20treatment%20in%20patients%20with%20acute%20pulmonary%20embolism%3A%20the%20Hestia%20Study"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21645235/",
+      "texto": "six (2.0%; 95% confidence interval [CI] 0.8-4.3) had recurrent VTE (five PE [1.7%] and one DVT [0.3%])."
     },
     {
       "titulo": "Creager MA, Barnes GD, Giri J, et al. 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. Circulation 2026;153:e977-e1051. Tabla 6: Hestia.",
@@ -25,6 +26,16 @@
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001415#page=20",
       "paginas": "e996",
       "texto": "Patients suitable for discharge from the outpatient or emergency setting must have immediate access to anticoagulant medication and rapid, reliable, expert follow-up in place."
+    },
+    {
+      "titulo": "Palas M, Silva BV, Jorge C, et al. The Accuracy of Hestia and Simplified PESI to Predict the Prognosis in Pulmonary Embolism: Systematic Review with Meta-analysis. TH Open 2022;6(4):e347-e353.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36452203/",
+      "texto": "0.923 (95%CI: 0.843-0.964), 0.338 (95%CI: 0.262-0.423) and 6.120 (95%CI: 2.905-12.890) for Hestia Criteria"
+    },
+    {
+      "titulo": "Chaibi S, Roy PM, Gu&#xe9;n&#xe9;gou AA, et al. Outpatient management of cancer-associated pulmonary embolism: A post-hoc analysis from the HOME-PE trial. Thromb Res 2024;235:79-87.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38308882/",
+      "texto": "Patients treated at home had composite outcome rates of 4.3 % (2/47) for those with cancer vs. 1.0 % (7/691) for those without"
     }
   ],
   "columnas": [
@@ -130,7 +141,12 @@
       "categoria": "Hestia negativo",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Considerar el tratamiento **ambulatorio** si tiene el **anticoagulante** a mano y un **control** rápido."
+      "approach": "Todas las respuestas son «No». La guía AHA/ACC 2026 sugiere considerar el tratamiento ambulatorio. Para que sea seguro propone que el paciente salga con acceso inmediato al anticoagulante y un control rápido y confiable. Conviene explicar los signos de sangrado y de empeoramiento, y citarlo en la primera semana.",
+      "fuentes": [
+        1,
+        2,
+        3
+      ]
     },
     {
       "min": 1,
@@ -138,7 +154,32 @@
       "categoria": "Hestia positivo",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "Considerar la **hospitalización**."
+      "approach": "Hay al menos una respuesta «Sí». La guía AHA/ACC 2026 sugiere considerar la hospitalización. El criterio que se cumple orienta qué hacer: puede necesitar oxígeno, analgesia, otro anticoagulante por la función renal o el embarazo, o resolver un problema social. Si ese motivo se corrige pronto, puede volver a valorarse el alta.",
+      "fuentes": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\text{Hestia negativo} \\iff \\sum_{i=1}^{11} c_i = 0",
+      "nota": "cᵢ vale 1 si la respuesta a la pregunta i es «Sí». Basta una para que sea positiva."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En el estudio Hestia, de 297 pacientes tratados en casa, el 2,0 % tuvo una recurrencia en 3 meses, el 1,0 % murió (ninguno por TEP) y el 0,7 % tuvo un sangrado mayor.",
+      "ref": 0
+    },
+    {
+      "texto": "Un metaanálisis encontró para mortalidad una sensibilidad de 0,923 y una especificidad de 0,338: clasificaría mal como riesgo bajo a 5 de cada 1000 pacientes que fallecen.",
+      "ref": 36452203
+    },
+    {
+      "texto": "En quienes tienen cáncer activo conviene más cautela: tratados en casa se complicaron más que quienes no lo tenían (4,3 % frente a 1,0 %).",
+      "ref": 38308882
     }
   ]
 }

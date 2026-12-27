@@ -19,6 +19,11 @@
       "url": "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations",
       "paginas": "1.1.16",
       "texto": "If clinical suspicion of PE is low based on the overall clinical impression … and other diagnoses are feasible, consider using the pulmonary embolism rule-out criteria (PERC)"
+    },
+    {
+      "titulo": "Singh B, Mommer SK, Erwin PJ, et al. Pulmonary embolism rule-out criteria (PERC) in pulmonary embolism--revisited: a systematic review and meta-analysis. Emerg Med J 2013;30(9):701-6.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23038695/",
+      "texto": "Pooled (95% CI) sensitivity, specificity, positive and negative likelihood ratio were 0.97 (0.96 to 0.98), 0.22 (0.22 to 0.23), 1.22 (1.16 to 1.29) and 0.17 (0.13 to 0.23), respectively."
     }
   ],
   "tipoCalculo": "formula",
@@ -177,7 +182,11 @@
       "categoria": "PERC negativo",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Con sospecha baja, TEP o muerte < 2 %: no hace falta dímero D ni imagen por TEP. Buscar otro diagnóstico."
+      "approach": "No se cumple ningún criterio. Si la sospecha clínica ya era baja (menos del 15 %), el riesgo de tromboembolismo o muerte queda por debajo del 2 % y puede omitirse el dímero D y la imagen. Se sugiere buscar otra causa de los síntomas. Si la sospecha es intermedia o alta, este resultado no descarta el TEP y conviene usar Wells.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 1,
@@ -185,7 +194,55 @@
       "categoria": "PERC positivo",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "PERC no descarta el TEP: pedir el dímero D."
+      "approach": "Se cumple al menos un criterio, así que la regla no alcanza para descartar el TEP. No significa que lo haya: casi 4 de cada 5 pacientes sin TEP también dan positivo. Se sugiere continuar con el dímero D, interpretado con el umbral ajustado a la edad o con YEARS, y pedir la angio-TC sólo si está elevado.",
+      "fuentes": [
+        1,
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\text{PERC negativo} \\iff \\sum_{i=1}^{8} c_i = 0",
+      "nota": "cᵢ vale 1 si se cumple el criterio i y 0 si no. Sólo es válida con sospecha clínica baja."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Se derivó con 3148 pacientes de 10 hospitales y se validó en 8138 de 13 servicios de urgencias. Con sospecha baja y PERC negativo, la tasa de falsos negativos fue del 1,0 % (16 de 1666), con sensibilidad del 97,4 % y especificidad del 21,9 %.",
+      "ref": 1
+    },
+    {
+      "texto": "Un metaanálisis de 13 cohortes con 14 844 pacientes encontró sensibilidad de 0,97, especificidad de 0,22, razón de verosimilitud positiva de 1,22 y negativa de 0,17.",
+      "ref": 23038695
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Rendimiento diagnóstico (metaanálisis)",
+      "cabecera": [
+        "Medida",
+        "Valor (IC 95 %)"
+      ],
+      "filas": [
+        [
+          "Sensibilidad",
+          "0,97 (0,96-0,98)"
+        ],
+        [
+          "Especificidad",
+          "0,22 (0,22-0,23)"
+        ],
+        [
+          "RV positiva",
+          "1,22 (1,16-1,29)"
+        ],
+        [
+          "RV negativa",
+          "0,17 (0,13-0,23)"
+        ]
+      ],
+      "ref": 23038695
     }
   ]
 }

@@ -25,6 +25,16 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/34599691/",
       "paginas": "Recomendaciones 5, 9, 10, 12 y 14",
       "texto": "For adults with possible septic shock or a high likelihood for sepsis, we recommend administering antimicrobials immediately, ideally within 1 h of recognition"
+    },
+    {
+      "titulo": "Wang C, Xu R, Zeng Y, et al. A comparison of qSOFA, SIRS and NEWS in predicting the accuracy of mortality in patients with suspected sepsis: A meta-analysis. PLoS One 2022;17(4):e0266755.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35427367/",
+      "texto": "SIRS had the highest sensitivity and the lowest specificity with a sensitivity of 0.82 (95% CI: 0.78-0.85) and a specificity 0.24 (95% CI: 0.19-0.29)."
+    },
+    {
+      "titulo": "Chua WL, Rusli KDB, Aitken LM. Early warning scores for sepsis identification and prediction of in-hospital mortality in adults with sepsis: A systematic review and meta-analysis. J Clin Nurs 2024;33(6):2005-2018.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38379353/",
+      "texto": "the pooled sensitivity of EWS (65%, 95% CI: 55, 75) was similar to SIRS ≥2 (70%, 95% CI: 49, 85) and higher than qSOFA ≥2 (37%, 95% CI: 20, 59)."
     }
   ],
   "tipoCalculo": "formula",
@@ -193,7 +203,11 @@
           }
         ]
       },
-      "approach": "Mortalidad hospitalaria > 40 %. Antimicrobianos de inmediato (< 1 h). Cristaloide ≥ 30 mL/kg en 3 h, vasopresor con PAM objetivo 65 mmHg e ingreso en UCI en < 6 h."
+      "approach": "Sepsis con vasopresor para mantener la PAM en 65 mmHg y lactato mayor de 2 mmol/L tras reponer volumen: mortalidad hospitalaria mayor del 40 %. La campaña Sobreviviendo a la Sepsis recomienda el antimicrobiano de inmediato, idealmente en la primera hora. También sugiere al menos 30 mL/kg de cristaloide en las primeras 3 horas, norepinefrina con meta de PAM de 65 mmHg y el ingreso pronto a UCI.",
+      "fuentes": [
+        1,
+        3
+      ]
     },
     {
       "min": 3,
@@ -213,7 +227,11 @@
           }
         ]
       },
-      "approach": "Mortalidad hospitalaria > 10 %. Antimicrobianos de inmediato (< 1 h) y medir lactato. Con hipoperfusión, cristaloide ≥ 30 mL/kg en las primeras 3 h."
+      "approach": "Infección con aumento del SOFA de 2 o más puntos: mortalidad hospitalaria mayor del 10 %. Con sepsis probable, se recomienda el antimicrobiano idealmente en la primera hora, con cultivos antes si no lo retrasan, y medir el lactato. Si hay hipoperfusión, se sugieren al menos 30 mL/kg de cristaloide en 3 horas, con revaloración frecuente, además de buscar y controlar el foco.",
+      "fuentes": [
+        0,
+        3
+      ]
     },
     {
       "min": 2,
@@ -238,7 +256,11 @@
           }
         ]
       },
-      "approach": "Sin disfunción orgánica no es sepsis (Sepsis-3). Buscar disfunción (SOFA, lactato); si persiste la sospecha, antimicrobianos en < 3 h."
+      "approach": "Hay infección y respuesta inflamatoria, pero sin disfunción orgánica demostrada: con Sepsis-3 no se llama sepsis. Se sugiere buscar la disfunción (SOFA y lactato) y tratar la infección según su foco. Si la sospecha de sepsis persiste tras una evaluación rápida y no hay choque, se sugiere el antimicrobiano dentro de las primeras 3 horas.",
+      "fuentes": [
+        0,
+        3
+      ]
     },
     {
       "min": 1,
@@ -255,7 +277,10 @@
         ],
         "minimo": 2
       },
-      "approach": "Valorar causa infecciosa frente a no infecciosa y reevaluar."
+      "approach": "La respuesta inflamatoria no siempre es infecciosa: también aparece en pancreatitis, trauma, quemaduras, cirugía o tromboembolismo. Se sugiere buscar la causa, revisar si hay un foco infeccioso que no se ha visto y reevaluar con frecuencia. Si la probabilidad de infección es baja y no hay choque, puede diferirse el antimicrobiano y seguir de cerca.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 0,
@@ -263,7 +288,39 @@
       "categoria": "Sin SIRS ni sepsis",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "No descarta sepsis: si hay infección, buscar disfunción orgánica aunque no cumpla SIRS."
+      "approach": "No se reúnen los criterios marcados, pero esto no descarta una sepsis: los adultos mayores, los inmunosuprimidos y quienes toman betabloqueadores pueden no cumplir el SIRS. Si hay infección, se sugiere buscar disfunción orgánica de todos modos y repetir la valoración ante cualquier cambio.",
+      "fuentes": [
+        0
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "SIRS (1992)",
+      "latex": "\\text{SIRS} \\iff \\text{T} + \\text{FC} + \\text{FR} + \\text{leucocitos} \\ge 2"
+    },
+    {
+      "titulo": "Sepsis (Sepsis-3)",
+      "latex": "\\text{Sepsis} \\iff \\text{infección} \\land \\Delta\\text{SOFA} \\ge 2"
+    },
+    {
+      "titulo": "Choque séptico (Sepsis-3)",
+      "latex": "\\text{Choque séptico} \\iff \\text{sepsis} \\land \\text{vasopresor (PAM} \\ge 65) \\land \\text{lactato} > 2",
+      "nota": "PAM en mmHg; lactato en mmol/L, tras reponer volumen."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En un metaanálisis de 26 estudios, el SIRS fue el más sensible para mortalidad (0,82) y el menos específico (0,24): sirve para sospechar y no para confirmar.",
+      "ref": 35427367
+    },
+    {
+      "texto": "Para reconocer la sepsis, otro metaanálisis encontró una sensibilidad del 70 % y una especificidad del 62 % con 2 o más criterios de SIRS.",
+      "ref": 38379353
+    },
+    {
+      "texto": "La definición de Sepsis-3 se apoya en el SOFA: un aumento de 2 o más puntos se asocia a una mortalidad hospitalaria mayor del 10 %, y el choque séptico, a una mayor del 40 %.",
+      "ref": 0
     }
   ]
 }

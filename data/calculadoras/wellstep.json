@@ -6,7 +6,8 @@
   "referencias": [
     {
       "titulo": "Wells PS, Anderson DR, Rodger M, et al. Derivation of a simple clinical model to categorize patients probability of pulmonary embolism: increasing the models utility with the SimpliRED D-dimer. Thromb Haemost 2000;83(3):416-20.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/10744147/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10744147/",
+      "texto": "Pulmonary embolism unlikely was assigned to patients with scores < or =4.0 and PE likely if the score was >4.0."
     },
     {
       "titulo": "National Institute for Health and Care Excellence. Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158). 2020, actualizada 2023.",
@@ -24,6 +25,11 @@
       "titulo": "Wolf SJ, McCubbin TR, Feldhaus KM, et al. Prospective validation of Wells Criteria in the evaluation of patients with suspected pulmonary embolism. Ann Emerg Med 2004;44(5):503-10.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/15520710/",
       "texto": "When Wells Criteria were dichotomized into pulmonary embolism-unlikely (n=88, 66%) or pulmonary embolism-likely (n=46, 34%), the prevalence was 3% and 28%, respectively."
+    },
+    {
+      "titulo": "van Es N, Kraaijpoel N, Klok FA, et al. The original and simplified Wells rules and age-adjusted D-dimer testing to rule out pulmonary embolism: an individual patient data meta-analysis. J Thromb Haemost 2017;15(4):678-684.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28106338/",
+      "texto": "The discriminatory performances of the original and simplified Wells scores were comparable (c-statistic 0.73 [95% confidence interval (CI) 0.72-0.75] versus 0.72 [95% CI 0.70-0.73])."
     }
   ],
   "columnas": [
@@ -139,7 +145,10 @@
       "categoria": "TEP improbable (≤ 4)",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Dímero D (resultado en < 4 h; si no, anticoagulación provisional). Negativo: TEP descartado, buscar otro diagnóstico. Positivo: angio-TC."
+      "approach": "Un Wells de 4 puntos o menos hace improbable el TEP. NICE recomienda pedir el dímero D con resultado en menos de 4 horas y, si no es posible, ofrecer anticoagulación provisional mientras llega. Con un dímero D negativo, orienta a suspenderla y pensar en otro diagnóstico; con uno positivo, recomienda la angio-TC inmediata si es posible.",
+      "fuentes": [
+        1
+      ]
     },
     {
       "min": 4.5,
@@ -147,7 +156,30 @@
       "categoria": "TEP probable (> 4)",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Angio-TC de inmediato (gammagrafía V/Q si alergia al contraste, insuficiencia renal grave o riesgo por radiación). Anticoagulación provisional si se retrasa."
+      "approach": "Más de 4 puntos hacen probable el TEP. NICE recomienda la angio-TC inmediata si es posible, sin esperar el dímero D, porque uno negativo no lo descarta con esta probabilidad. Si la imagen se demora, propone la anticoagulación provisional. En la alergia al contraste, la insuficiencia renal grave o un riesgo alto por la radiación, sugiere considerar la gammagrafía V/Q.",
+      "fuentes": [
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{Wells} = {} & \\text{Signos clínicos de TVP}\\;(0\\text{ o }3) \\\\ & {}+ \\text{Otro diagnóstico menos probable}\\;(0\\text{ o }3) \\\\ & {}+ \\text{FC > 100 lpm}\\;(0\\text{ o }1.5) \\\\ & {}+ \\text{Inmovilización o cirugía}\\;(0\\text{ o }1.5) \\\\ & {}+ \\text{TVP o TEP previos}\\;(0\\text{ o }1.5) \\\\ & {}+ \\text{Hemoptisis}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Cáncer}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "Total de 0 a 12,5. TEP improbable: 4 puntos o menos. TEP probable: más de 4."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la derivación, tuvo TEP el 7,8 % de los pacientes con 4 puntos o menos; si además el dímero D era negativo, sólo el 2,2 % (1,7 % en la validación).",
+      "ref": 0
+    },
+    {
+      "texto": "En una validación prospectiva con 134 pacientes de urgencias, la prevalencia fue del 3 % en «improbable» y del 28 % en «probable». La concordancia entre evaluadores fue buena con dos niveles (kappa 0,72) y moderada con tres (0,54).",
+      "ref": 3
+    },
+    {
+      "texto": "En 7268 pacientes de seis estudios, la escala original discriminó de forma moderada (estadístico c de 0,73). Con el dímero D ajustado a la edad, la tasa de fallo fue del 0,9 %.",
+      "ref": 28106338
     }
   ]
 }

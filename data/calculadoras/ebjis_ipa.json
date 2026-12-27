@@ -118,6 +118,11 @@
       "paginas": "20",
       "texto": "If centrifugation is applied, then the suggested cut-off is 200 CFU/ml to confirm infection. If other variations to the protocol are used, the published cut-offs for each protocol must be applied.",
       "anio": "2021"
+    },
+    {
+      "titulo": "Sousa R, Ribau A, Alfaro P, et al. The European Bone and Joint Infection Society definition of periprosthetic joint infection is meaningful in clinical practice: a multicentric validation study with comparison with previous definitions. Acta Orthop 2023;94:8-18.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36701120/",
+      "texto": "EBJIS showed the highest agreement between pre-operative and definitive classification (k = 0.9, CI 0.8-0.9) and was better at ruling out PJI with an infection unlikely result (sensitivity 89% [84-93], negative predictive value 90% [85-93])"
     }
   ],
   "secciones": [
@@ -346,9 +351,12 @@
       "categoria": "Confirmada",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Tratar como **infección de prótesis**: decidir con ortopedia si se puede **conservar** (DAIR) o hay que **recambiarla**.",
+      "approach": "Un solo criterio confirmatorio basta para el diagnóstico según la EBJIS. Se sugiere tratarla como infección de la prótesis en un equipo con ortopedia e infectología, que decide si se puede conservar el implante con desbridamiento (DAIR) o si conviene recambiarlo, según el tiempo de evolución, la estabilidad, el germen y el estado de los tejidos. Conviene ajustar el antibiótico al cultivo.",
       "min": 3,
-      "max": 3
+      "max": 3,
+      "fuentes": [
+        0
+      ]
     },
     {
       "si": {
@@ -398,9 +406,13 @@
       "categoria": "Probable",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Riesgo **importante** de infección: completar el estudio (nueva punción, **alfadefensina**, muestras de la cirugía) hasta hallar un criterio **confirmatorio**.",
+      "approach": "Hay un riesgo importante de infección, aunque falta la prueba que la confirme. La EBJIS sugiere ampliar el estudio: repetir la punción con líquido claro y sin lavado, medir la alfadefensina si está disponible y, si se opera, enviar varias muestras de tejido para cultivo e histología. Si el paciente está estable, conviene tomar las muestras antes de dar el antibiótico.",
       "min": 2,
-      "max": 2
+      "max": 2,
+      "fuentes": [
+        1,
+        14
+      ]
     },
     {
       "si": {
@@ -450,18 +462,68 @@
       "categoria": "Improbable",
       "color": "verde",
       "match_opcion_index": 2,
-      "approach": "Todas las pruebas **negativas**: buscar otra causa del dolor, como el **aflojamiento** aséptico.",
+      "approach": "Con todas las pruebas negativas, la EBJIS considera improbable la infección. Se sugiere buscar otra causa del dolor, sobre todo mecánica: aflojamiento aséptico, fractura, mala posición o desgaste del implante. Si no se hicieron todas las pruebas o el paciente recibió antibiótico antes, el resultado es menos seguro y conviene repetir el estudio si los síntomas siguen.",
       "min": 0,
-      "max": 0
+      "max": 0,
+      "fuentes": [
+        4
+      ]
     },
     {
       "categoria": "Prueba aislada positiva",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Una **sola** prueba sugestiva no hace probable la infección: interpretarla con la **clínica** y repetir el estudio si la sospecha **persiste**.",
+      "approach": "Una sola prueba sugestiva, sin un signo clínico ni PCR alta que la acompañe, no hace probable la infección según la EBJIS. Se sugiere interpretarla con la historia, descartar causas que alteran el líquido (gota, artritis inflamatoria activa, metalosis, cirugía reciente) y repetir el estudio si la sospecha persiste, antes de iniciar un antibiótico.",
       "min": 1,
-      "max": 1
+      "max": 1,
+      "fuentes": [
+        3,
+        13
+      ]
     }
   ],
-  "formula": "3 * (1 - (1 - fistula) * (1 - (leucocitos * (leucocitos - 1) / 2)) * (1 - (polimorfonucleares * (polimorfonucleares - 1) / 2)) * (1 - alfadefensina) * (1 - (cultivos * (cultivos - 1) / 2)) * (1 - (sonicacion * (sonicacion - 1) / 2)) * (1 - (histologia * (histologia - 1) / 2))) + (1 - (1 - (1 - fistula) * (1 - (leucocitos * (leucocitos - 1) / 2)) * (1 - (polimorfonucleares * (polimorfonucleares - 1) / 2)) * (1 - alfadefensina) * (1 - (cultivos * (cultivos - 1) / 2)) * (1 - (sonicacion * (sonicacion - 1) / 2)) * (1 - (histologia * (histologia - 1) / 2)))) * (2 * (1 - (1 - clinica) * (1 - pcr)) * (1 - (1 - (1 - (1 - leucocitos) * (2 - leucocitos) / 2)) * (1 - (1 - (1 - polimorfonucleares) * (2 - polimorfonucleares) / 2)) * (1 - (1 - (1 - cultivos) * (2 - cultivos) / 2)) * (1 - (1 - (1 - sonicacion) * (2 - sonicacion) / 2)) * (1 - (1 - (1 - histologia) * (2 - histologia) / 2)) * (1 - gammagrafia)) + (1 - (1 - (1 - clinica) * (1 - pcr)) * (1 - (1 - (1 - (1 - leucocitos) * (2 - leucocitos) / 2)) * (1 - (1 - (1 - polimorfonucleares) * (2 - polimorfonucleares) / 2)) * (1 - (1 - (1 - cultivos) * (2 - cultivos) / 2)) * (1 - (1 - (1 - sonicacion) * (2 - sonicacion) / 2)) * (1 - (1 - (1 - histologia) * (2 - histologia) / 2)) * (1 - gammagrafia))) * (1 - (1 - fistula) * (1 - alfadefensina) * (1 - clinica) * (1 - pcr) * (1 - gammagrafia) * (1 - (1 - (1 - leucocitos) * (2 - leucocitos) / 2)) * (1 - (1 - (1 - polimorfonucleares) * (2 - polimorfonucleares) / 2)) * (1 - (1 - (1 - cultivos) * (2 - cultivos) / 2)) * (1 - (1 - (1 - sonicacion) * (2 - sonicacion) / 2)) * (1 - (1 - (1 - histologia) * (2 - histologia) / 2))))"
+  "formula": "3 * (1 - (1 - fistula) * (1 - (leucocitos * (leucocitos - 1) / 2)) * (1 - (polimorfonucleares * (polimorfonucleares - 1) / 2)) * (1 - alfadefensina) * (1 - (cultivos * (cultivos - 1) / 2)) * (1 - (sonicacion * (sonicacion - 1) / 2)) * (1 - (histologia * (histologia - 1) / 2))) + (1 - (1 - (1 - fistula) * (1 - (leucocitos * (leucocitos - 1) / 2)) * (1 - (polimorfonucleares * (polimorfonucleares - 1) / 2)) * (1 - alfadefensina) * (1 - (cultivos * (cultivos - 1) / 2)) * (1 - (sonicacion * (sonicacion - 1) / 2)) * (1 - (histologia * (histologia - 1) / 2)))) * (2 * (1 - (1 - clinica) * (1 - pcr)) * (1 - (1 - (1 - (1 - leucocitos) * (2 - leucocitos) / 2)) * (1 - (1 - (1 - polimorfonucleares) * (2 - polimorfonucleares) / 2)) * (1 - (1 - (1 - cultivos) * (2 - cultivos) / 2)) * (1 - (1 - (1 - sonicacion) * (2 - sonicacion) / 2)) * (1 - (1 - (1 - histologia) * (2 - histologia) / 2)) * (1 - gammagrafia)) + (1 - (1 - (1 - clinica) * (1 - pcr)) * (1 - (1 - (1 - (1 - leucocitos) * (2 - leucocitos) / 2)) * (1 - (1 - (1 - polimorfonucleares) * (2 - polimorfonucleares) / 2)) * (1 - (1 - (1 - cultivos) * (2 - cultivos) / 2)) * (1 - (1 - (1 - sonicacion) * (2 - sonicacion) / 2)) * (1 - (1 - (1 - histologia) * (2 - histologia) / 2)) * (1 - gammagrafia))) * (1 - (1 - fistula) * (1 - alfadefensina) * (1 - clinica) * (1 - pcr) * (1 - gammagrafia) * (1 - (1 - (1 - leucocitos) * (2 - leucocitos) / 2)) * (1 - (1 - (1 - polimorfonucleares) * (2 - polimorfonucleares) / 2)) * (1 - (1 - (1 - cultivos) * (2 - cultivos) / 2)) * (1 - (1 - (1 - sonicacion) * (2 - sonicacion) / 2)) * (1 - (1 - (1 - histologia) * (2 - histologia) / 2))))",
+  "formulas": [
+    {
+      "titulo": "Regla de la EBJIS (2021)",
+      "latex": "\\text{Confirmada} \\iff \\text{al menos 1 prueba confirmatoria}"
+    },
+    {
+      "latex": "\\text{Probable} \\iff (\\text{clínica} \\lor \\text{PCR} > 10\\ \\text{mg/L}) \\land \\text{otra prueba positiva}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En una cohorte de revisiones de cadera y rodilla, la definición tuvo la mejor concordancia entre el diagnóstico preoperatorio y el definitivo (kappa de 0,9) y descartó mejor la infección, con una sensibilidad de 89 %.",
+      "ref": 16
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Puntos de corte del líquido sinovial",
+      "cabecera": [
+        "Prueba",
+        "Sugiere",
+        "Confirma"
+      ],
+      "filas": [
+        [
+          "Leucocitos",
+          "> 1500/µL",
+          "> 3000/µL"
+        ],
+        [
+          "Polimorfonucleares",
+          "> 65 %",
+          "> 80 %"
+        ],
+        [
+          "Sonicación",
+          "> 1 UFC/mL",
+          "> 50 UFC/mL"
+        ]
+      ],
+      "ref": 6
+    }
+  ]
 }

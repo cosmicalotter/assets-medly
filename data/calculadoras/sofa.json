@@ -23,6 +23,11 @@
       "titulo": "Ferreira FL, Bota DP, Bross A, Mélot C, Vincent JL. Serial evaluation of the SOFA score to predict outcome in critically ill patients. JAMA 2001;286(14):1754-8.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/11594901/",
       "texto": "Initial and highest scores of more than 11 or mean scores of more than 5 corresponded to mortality of more than 80%."
+    },
+    {
+      "titulo": "Nikravangolsefid N, Reddy S, Truong HH, et al. Machine learning for predicting mortality in adult critically ill patients with Sepsis: A systematic review. J Crit Care 2024;84:154889.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39059094/",
+      "texto": "Compared with conventional scoring systems such as SOFA, the ML models showed slightly higher performance in predicting mortality (AUROC ranges: 0.62-0.90 vs. 0.47-0.86)."
     }
   ],
   "prefijoResultado": "SOFA",
@@ -275,7 +280,11 @@
       "categoria": "SOFA < 2",
       "color": "verde",
       "match_opcion_index": 1,
-      "approach": "Sin el aumento de 2 puntos que define la disfunción orgánica de la sepsis (si la basal era 0). Repetir cada 48 h."
+      "approach": "No llega al aumento de 2 puntos que define la disfunción orgánica de la sepsis, si antes no había daño de órganos (basal de 0). Esto no descarta una infección ni aplaza su estudio o tratamiento. Se sugiere repetirlo si el paciente cambia y cada 48 horas en la UCI, porque la tendencia informa más que un valor aislado.",
+      "fuentes": [
+        2,
+        3
+      ]
     },
     {
       "min": 2,
@@ -283,7 +292,11 @@
       "categoria": "Disfunción orgánica",
       "color": "naranja",
       "match_opcion_index": 0,
-      "approach": "Aumento ≥ 2 con infección: sepsis, mortalidad hospitalaria > 10 %. Repetir cada 48 h: si sube, mortalidad ≥ 50 %; si baja, menor."
+      "approach": "Si hay infección y el puntaje subió 2 o más sobre la basal, se cumple la definición de sepsis, con mortalidad hospitalaria mayor del 10 %. La campaña Sobreviviendo a la Sepsis recomienda el antimicrobiano pronto (idealmente en la primera hora si la sepsis es probable) y medir el lactato. Conviene repetirlo cada 48 horas: si sube, la mortalidad fue de al menos el 50 %; si baja, menor del 27 %.",
+      "fuentes": [
+        2,
+        3
+      ]
     },
     {
       "min": 12,
@@ -291,7 +304,56 @@
       "categoria": "Disfunción orgánica grave",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "SOFA inicial o máximo > 11: mortalidad > 80 % en la cohorte de validación. Repetir cada 48 h."
+      "approach": "Un SOFA mayor de 11 señala una falla orgánica múltiple: en la cohorte de validación, la mortalidad fue mayor del 80 %. Se sugiere el manejo en UCI, buscar y controlar el foco si hay infección, y repetir el puntaje cada 48 horas. No debería usarse solo para limitar el tratamiento: ayuda a hablar del pronóstico con la familia, junto con la evolución y la voluntad del paciente.",
+      "fuentes": [
+        2,
+        3
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Puntaje",
+      "latex": "\\text{SOFA} = \\text{resp.} + \\text{coag.} + \\text{hígado} + \\text{cardiov.} + \\text{SNC} + \\text{riñón}",
+      "nota": "Cada órgano suma de 0 a 4; total de 0 a 24. En el riñón cuenta el peor entre creatinina y diuresis."
+    },
+    {
+      "titulo": "Uso en la sepsis (Sepsis-3)",
+      "latex": "\\text{Sepsis} \\iff \\text{infección} \\land \\Delta\\text{SOFA} \\ge 2"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En la evaluación seriada de pacientes de UCI, un SOFA inicial o máximo mayor de 11 se asoció a una mortalidad mayor del 80 %. En las primeras 96 horas, la mortalidad fue de al menos el 50 % si subía, del 27 al 35 % si no cambiaba y menor del 27 % si bajaba.",
+      "ref": 3
+    },
+    {
+      "texto": "Los modelos que lo usan para predecir la muerte en sepsis tienen un rendimiento variable: en una revisión sistemática, el área bajo la curva de las escalas convencionales como el SOFA fue de 0,47 a 0,86.",
+      "ref": 39059094
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Mortalidad según la tendencia (primeras 96 h)",
+      "cabecera": [
+        "SOFA",
+        "Mortalidad"
+      ],
+      "filas": [
+        [
+          "Sube",
+          "≥ 50 %"
+        ],
+        [
+          "No cambia",
+          "27-35 %"
+        ],
+        [
+          "Baja",
+          "< 27 %"
+        ]
+      ],
+      "ref": 3
     }
   ]
 }

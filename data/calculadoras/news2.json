@@ -40,6 +40,16 @@
       "url": "https://link.springer.com/content/pdf/10.1007/s00134-026-08361-1.pdf#page=13",
       "paginas": "875",
       "texto": "For acutely ill patients in hospital, we “recommend” using NEWS, NEW2, MEWS, or SIRS over qSOFA as a single tool to screen for sepsis"
+    },
+    {
+      "titulo": "Wei S, Xiong D, Wang J, et al. The accuracy of the National Early Warning Score 2 in predicting early death in prehospital and emergency department settings: a systematic review and meta-analysis. Ann Transl Med 2023;11(2):95.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36819553/",
+      "texto": "NEWS2 has excellent sensitivity and specificity in predicting early mortality in patients in the prehospitals setting and emergency departments."
+    },
+    {
+      "titulo": "Guan G, Lee CMY, Begg S, et al. The use of early warning system scores in prehospital and emergency department settings to predict clinical deterioration: A systematic review and meta-analysis. PLoS One 2022;17(3):e0265559.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35298560/",
+      "texto": "had similar pooled diagnostic odds ratios (DOR) to predict 30-day mortality, ranging from 4.05 (95% Confidence Interval (CI) 2.35-6.99) to 6.48 (95% CI 1.83-22.89), p = 0.757."
     }
   ],
   "columnas": [
@@ -308,7 +318,10 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Seguir con la vigilancia del servicio: constantes al menos cada **12 h**."
+      "approach": "Todas las constantes están en rango. El Royal College of Physicians propone seguir con la vigilancia habitual, al menos cada 12 horas. Un puntaje de 0 no reemplaza la valoración clínica: si el equipo o la familia notan un cambio que les preocupa, se sugiere volver a tomar las constantes y avisar.",
+      "fuentes": [
+        3
+      ]
     },
     {
       "min": 1,
@@ -316,7 +329,11 @@
       "categoria": "Riesgo bajo",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Respuesta del equipo del servicio y constantes cada **4-6 h**. Si una sola constante suma **3**, valoración urgente por un clínico y constantes cada hora."
+      "approach": "Riesgo bajo. Se propone que la enfermería valore al paciente y decida si conviene vigilar más seguido, con constantes al menos cada 4-6 horas. Si una sola constante suma 3 puntos, se recomienda una valoración urgente por un médico para encontrar la causa y constantes al menos cada hora, aunque el total sea bajo.",
+      "fuentes": [
+        2,
+        3
+      ]
     },
     {
       "min": 5,
@@ -324,7 +341,11 @@
       "categoria": "Riesgo medio",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Umbral clave: valoración **urgente** por un clínico competente en el paciente agudo y constantes al menos cada hora. Con infección conocida o sospechada, pensar en **sepsis**."
+      "approach": "Riesgo medio. 5 puntos es el umbral que recomienda una valoración urgente por un médico o un equipo con experiencia en el paciente agudo, y constantes al menos cada hora. Si hay una infección conocida o sospechada, se sugiere pensar en sepsis. Conviene preguntarse si el sitio de atención actual es suficiente.",
+      "fuentes": [
+        1,
+        3
+      ]
     },
     {
       "min": 7,
@@ -332,7 +353,27 @@
       "categoria": "Riesgo alto",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Respuesta **urgente o de emergencia** con personal de cuidados críticos y manejo de la vía aérea; monitorización **continua**."
+      "approach": "Riesgo alto. Se recomienda una valoración de emergencia por un equipo con competencias en cuidados críticos y manejo de la vía aérea, con monitorización continua, y considerar el traslado a cuidados intermedios o UCI. Si hay infección, se sugiere tratarla como posible sepsis. Los objetivos de cuidado del paciente ayudan a decidir hasta dónde escalar.",
+      "fuentes": [
+        1,
+        3
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\text{NEWS2} = \\text{FR} + \\text{SpO}_2 + \\text{oxígeno} + \\text{PAS} + \\text{pulso} + \\text{conciencia} + \\text{temperatura}",
+      "nota": "Cada constante suma de 0 a 3 puntos; el oxígeno suplementario, 2. Total de 0 a 20."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Un metaanálisis en atención prehospitalaria y urgencias encontró para la muerte en los primeros 2 días una sensibilidad de 0,81 y una especificidad de 0,81. Para la mortalidad hospitalaria rindió peor (0,72 y 0,78).",
+      "ref": 36819553
+    },
+    {
+      "texto": "En urgencias, el NEWS y el MEWS predijeron la mortalidad a 30 días de forma parecida, con razones de momios diagnósticas entre 4,05 y 6,48.",
+      "ref": 35298560
     }
   ]
 }

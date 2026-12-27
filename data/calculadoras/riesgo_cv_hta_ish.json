@@ -101,7 +101,12 @@
           }
         ]
       },
-      "approach": "Iniciar los fármacos junto con el estilo de vida en cuanto se confirme el diagnóstico. Con ECV o daño de órgano no hace falta otra escala: el riesgo ya es alto."
+      "approach": "Riesgo alto. La ISH 2026 y la guía colombiana recomiendan iniciar el tratamiento farmacológico junto con los cambios de estilo de vida en cuanto se confirma el diagnóstico, sin esperar un período de prueba. Con daño de órgano, diabetes, enfermedad renal avanzada o cardiovascular, el riesgo ya es alto sin otra escala. En mayores de 85 años o con fragilidad, se sugiere individualizar el inicio y la meta.",
+      "fuentes": [
+        2,
+        3,
+        7
+      ]
     },
     {
       "min": 2.5,
@@ -121,7 +126,11 @@
           }
         ]
       },
-      "approach": "Con PA de 160/100 mmHg o más, iniciar los fármacos junto con el estilo de vida en cuanto se confirme el diagnóstico."
+      "approach": "La presión de 160/100 mmHg o más basta para que la ISH 2026 recomiende iniciar los fármacos en cuanto se confirma el diagnóstico, además de los cambios de estilo de vida. Se sugiere buscar daño de órgano y causas secundarias, y controlar pronto la respuesta. En mayores de 85 años o con fragilidad u ortostatismo conviene individualizar.",
+      "fuentes": [
+        2,
+        7
+      ]
     },
     {
       "min": 2,
@@ -157,7 +166,12 @@
           }
         ]
       },
-      "approach": "Iniciar los fármacos además de los cambios de estilo de vida, en cuanto se confirme el diagnóstico."
+      "approach": "Riesgo moderado. La guía colombiana recomienda el tratamiento farmacológico, además de las medidas no farmacológicas, desde 130/80 mmHg con riesgo moderado o alto; la ISH 2026 coincide. Se sugiere confirmar la presión fuera del consultorio, revisar los demás factores de riesgo (lípidos, glucemia, tabaco) y calcular el SCORE2-PURE, que es la herramienta que prefiere Colombia.",
+      "fuentes": [
+        2,
+        3,
+        8
+      ]
     },
     {
       "min": 0,
@@ -165,7 +179,12 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Cambios de estilo de vida durante 3 meses. Si sigue en 130/80 mmHg o más, decidir los fármacos de forma individual (guía colombiana) o iniciarlos (ISH y AHA)."
+      "approach": "Riesgo bajo. Se sugiere empezar con cambios de estilo de vida (menos sal, actividad física, peso, alcohol) durante unos 3 meses y volver a medir. Si sigue en 130/80 mmHg o más, las guías difieren: la colombiana no recomienda los fármacos de rutina, mientras que la ISH y la AHA sí proponen iniciarlos. Conviene decidirlo con el paciente.",
+      "fuentes": [
+        4,
+        5,
+        6
+      ]
     }
   ],
   "referencias": [
@@ -222,6 +241,57 @@
       "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/gpc-actualizacion-parcial-hta-primaria-vps.pdf",
       "texto": "Se recomienda utilizar SCORE2 recalibrado para Colombia (SCORE2-PURE) como la herramienta principal para la estimación del riesgo cardiovascular en adultos con hipertensión arterial primaria en Colombia.",
       "paginas": "61"
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Tabla de doble entrada",
+      "latex": "\\text{Riesgo} = f(\\text{factores, daño de órgano o enfermedad},\\ \\text{PA en consultorio})",
+      "nota": "No suma puntos: el riesgo se lee en el cruce del perfil y del nivel de presión."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Es una tabla de consenso para un hombre de 60 años y la guía advierte que la categoría cambia con la edad y el sexo. No se informa de un estadístico de validación propio.",
+      "ref": 1
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Tabla de la ISH 2026",
+      "cabecera": [
+        "Perfil",
+        "130-139/80-89",
+        "140-159/90-99",
+        "≥ 160/100"
+      ],
+      "filas": [
+        [
+          "Sin factores",
+          "Bajo",
+          "Bajo",
+          "Moderado a alto"
+        ],
+        [
+          "1-2 factores",
+          "Bajo",
+          "Moderado",
+          "Alto"
+        ],
+        [
+          "≥ 3 factores o ERC G3a",
+          "Moderado",
+          "Alto",
+          "Alto"
+        ],
+        [
+          "Daño de órgano, ERC G3b-G5, diabetes o ECV",
+          "Alto",
+          "Alto",
+          "Alto"
+        ]
+      ],
+      "ref": 0
     }
   ]
 }

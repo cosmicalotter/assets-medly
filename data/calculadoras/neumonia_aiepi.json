@@ -79,6 +79,11 @@
       "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/CA/gpc-completa-neumonia-bronquiolitis.pdf",
       "paginas": "27",
       "texto": "Niños nacidos a término con menos de 2 meses de edad, preescolares mayores de 5 años."
+    },
+    {
+      "titulo": "Rambaud-Althaus C, Althaus F, Genton B, et al. Clinical features for diagnosis of pneumonia in children younger than 5 years: a systematic review and meta-analysis. Lancet Infect Dis 2015;15(4):439-50.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25769269/",
+      "texto": "lower chest wall indrawing (four studies; 0·48, 0·16-0·82; 0·72, 0·47-0·89) showed poor diagnostic performance in the meta-analysis."
     }
   ],
   "secciones": [
@@ -211,7 +216,7 @@
       "categoria": "Neumonía grave",
       "color": "rojo",
       "match_opcion_index": 0,
-      "approach": "Hospitalizar o remitir con oxígeno. Penicilina cristalina 250.000 U/kg/día en 6 dosis, 7 días; sin 2 dosis de vacuna Hib, ampicilina 200 mg/kg/día en 4 dosis, 7 días.",
+      "approach": "Hay tiraje subcostal, un signo general de peligro o hipoxemia. La guía colombiana recomienda hospitalizar o remitir, con oxígeno durante el traslado. Recomienda penicilina cristalina 250.000 U/kg/día en 6 dosis durante 7 días o, si el niño no tiene dos dosis de la vacuna contra Haemophilus influenzae tipo b, ampicilina 200 mg/kg/día en 4 dosis durante 7 días. Se sugiere revisar la respuesta en las primeras 72 horas.",
       "si": {
         "alguno": [
           {
@@ -227,7 +232,13 @@
             "igual": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        1,
+        5,
+        7
+      ]
     },
     {
       "min": 0.5,
@@ -235,7 +246,7 @@
       "categoria": "Neumonía",
       "color": "naranja",
       "match_opcion_index": 1,
-      "approach": "Amoxicilina 90 mg/kg/día VO 5 días si hay consolidación o no hay radiografía; control a los 2 días o antes si empeora.",
+      "approach": "La respiración rápida para la edad, sin signos de gravedad, sugiere neumonía. La guía colombiana recomienda amoxicilina oral 90 mg/kg/día durante 5 días si la radiografía muestra consolidación o no se puede hacer. La OMS aconseja un control a los 2 días, o antes si el niño empeora o no puede beber ni tomar el pecho.",
       "si": {
         "alguno": [
           {
@@ -263,7 +274,12 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        3,
+        6,
+        9
+      ]
     },
     {
       "min": 1.5,
@@ -271,7 +287,31 @@
       "categoria": "No es neumonía",
       "color": "verde",
       "match_opcion_index": 2,
-      "approach": "Sin respiración rápida ni signos de gravedad: pensar en resfriado, bronquiolitis o asma; sin antibiótico."
+      "approach": "No hay respiración rápida, tiraje, signos de peligro ni hipoxemia, así que la neumonía es poco probable. La OMS indica que el resfriado sólo necesita cuidados de soporte y que no deberían darse antibióticos. Se sugiere pensar en resfriado, bronquiolitis o asma, y enseñar a la familia a volver si respira rápido o con dificultad, o no puede beber.",
+      "fuentes": [
+        10
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Gravedad",
+      "latex": "\\text{Neumonía grave} \\iff \\text{signo de peligro} \\lor \\text{tiraje} \\lor \\text{hipoxemia}"
+    },
+    {
+      "titulo": "Neumonía",
+      "latex": "\\text{Respiración rápida} \\iff \\begin{cases} \\text{FR} \\ge 50 & \\text{2 a 11 meses} \\\\ \\text{FR} \\ge 40 & \\text{12 a 59 meses} \\end{cases}",
+      "nota": "Respiraciones por minuto, contadas durante 1 minuto con el niño tranquilo."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Los signos de la OMS son sencillos, pero imperfectos. En un metaanálisis en menores de 5 años, la respiración rápida tuvo una sensibilidad de 0,62 y una especificidad de 0,59 para neumonía; el tiraje, 0,48 y 0,72.",
+      "ref": 25769269
+    },
+    {
+      "texto": "Ningún signo aislado confirma ni descarta la neumonía: los que más la sugieren apenas alcanzan una razón de verosimilitud positiva de 1,90 (más de 50 respiraciones por minuto) y 1,78 (quejido).",
+      "ref": 25769269
     }
   ]
 }

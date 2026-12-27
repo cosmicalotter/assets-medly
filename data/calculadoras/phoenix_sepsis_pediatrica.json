@@ -33,6 +33,21 @@
       "url": "https://livrepository.liverpool.ac.uk/3178319/1/Criteria%20manuscript-R2%20clean%20-FINAL.%20submitted.pdf",
       "paginas": "5",
       "texto": "Children with a Phoenix Sepsis Score ≥2 points had in-hospital mortality of 7.1% in higher resource settings and 28.5% in lower resource settings"
+    },
+    {
+      "titulo": "Sanchez-Pinto LN, Bennett TD, DeWitt PE, et al. Development and Validation of the Phoenix Criteria for Pediatric Sepsis and Septic Shock. JAMA 2024;331(8):675-686.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38245897/",
+      "texto": "had AUPRCs of 0.23 to 0.38 (95% CI range, 0.20-0.39) and AUROCs of 0.71 to 0.92 (95% CI range, 0.70-0.92) to predict mortality in the validation sets."
+    },
+    {
+      "titulo": "Schlapbach LJ, Watson RS, Sorce LR, et al. International Consensus Criteria for Pediatric Sepsis and Septic Shock. JAMA 2024;331(8):665-674.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38245889/",
+      "texto": "Children with septic shock had an in-hospital mortality rate of 10.8% and 33.5% in higher- and lower-resource settings, respectively."
+    },
+    {
+      "titulo": "Weiss SL, Peters MJ, Alhazzani W, et al. Surviving Sepsis Campaign international guidelines for the management of septic shock and sepsis-associated organ dysfunction in children. Intensive Care Med 2020;46(Suppl 1):10-67.",
+      "url": "https://doi.org/10.1007/s00134-019-05878-6",
+      "texto": "In children with septic shock, we recommend starting antimicrobial therapy as soon as possible, within 1 h of recognition (strong recommendation, very low quality of evidence)."
     }
   ],
   "secciones": [
@@ -298,7 +313,7 @@
       "categoria": "No cumple criterios de sepsis",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Phoenix <2: sin disfunción orgánica que defina sepsis. Seguir vigilando; repetir si empeora.",
+      "approach": "Menos de 2 puntos: no se reúne la disfunción orgánica que define la sepsis. La infección puede seguir siendo importante, así que se sugiere tratarla según su foco y vigilar la conciencia, la perfusión y la respiración. Lo que no se midió no suma: si hay deterioro, conviene completar los datos que falten (lactato, coagulación) y repetir el puntaje.",
       "si": {
         "ninguno": [
           {
@@ -316,7 +331,11 @@
             "minimo": 2
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 0.5,
@@ -324,7 +343,7 @@
       "categoria": "Sepsis",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Infección con disfunción orgánica que amenaza la vida: en la derivación, mortalidad hospitalaria del 7,1 % (más recursos) al 28,5 % (menos recursos).",
+      "approach": "Infección con 2 o más puntos y sin disfunción cardiovascular: es sepsis, con una mortalidad hospitalaria del 7,1 % donde hay más recursos y del 28,5 % donde hay menos. La guía pediátrica de la campaña Sobreviviendo a la Sepsis sugiere el antimicrobiano pronto (dentro de las 3 horas si no hay choque), con hemocultivos antes si no lo retrasan. Se aconseja vigilancia estrecha y valoración por UCI pediátrica.",
       "si": {
         "todos": [
           {
@@ -354,7 +373,12 @@
             ]
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2,
+        5
+      ]
     },
     {
       "min": 1.5,
@@ -362,7 +386,7 @@
       "categoria": "Choque séptico",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Sepsis con disfunción cardiovascular: hipotensión grave para la edad, lactato ≥5 mmol/L o fármacos vasoactivos.",
+      "approach": "Sepsis con al menos 1 punto cardiovascular: hipotensión para la edad, lactato de 5 mmol/L o más, o uso de vasoactivos. La mortalidad fue del 10,8 % con más recursos y del 33,5 % con menos. La guía pediátrica recomienda el antimicrobiano dentro de la primera hora y reanimar con líquidos revalorando tras cada bolo. Si persiste la hipoperfusión, sugiere iniciar vasoactivos y manejar en UCI.",
       "si": {
         "todos": [
           {
@@ -388,7 +412,60 @@
             "minimo": 1
           }
         ]
-      }
+      },
+      "fuentes": [
+        0,
+        2,
+        5
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "Puntaje",
+      "latex": "\\text{Phoenix} = \\text{resp.}\\,(0\\text{–}3) + \\text{cardiov.}\\,(0\\text{–}6) + \\text{coag.}\\,(0\\text{–}2) + \\text{neurol.}\\,(0\\text{–}2)",
+      "nota": "La coagulación suma 1 punto por cada alteración, con un máximo de 2."
+    },
+    {
+      "titulo": "Sepsis",
+      "latex": "\\text{Sepsis} \\iff \\text{infección} \\land \\text{Phoenix} \\ge 2"
+    },
+    {
+      "titulo": "Choque séptico",
+      "latex": "\\text{Choque séptico} \\iff \\text{sepsis} \\land \\text{cardiov.} \\ge 1"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Para predecir la muerte, el puntaje tuvo un área bajo la curva ROC de 0,71 a 0,92 en las cohortes de validación y un área bajo la curva de precisión y sensibilidad de 0,23 a 0,38.",
+      "ref": 38245897
+    },
+    {
+      "texto": "La mortalidad con 2 puntos o más fue más de 8 veces la de los niños con infección que no los alcanzaban.",
+      "ref": 38245889
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Mortalidad hospitalaria",
+      "cabecera": [
+        "Grupo",
+        "Más recursos",
+        "Menos recursos"
+      ],
+      "filas": [
+        [
+          "Sepsis (≥ 2 puntos)",
+          "7,1 %",
+          "28,5 %"
+        ],
+        [
+          "Choque séptico",
+          "10,8 %",
+          "33,5 %"
+        ]
+      ],
+      "ref": 38245889
     }
   ]
 }

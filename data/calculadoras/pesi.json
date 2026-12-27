@@ -19,6 +19,16 @@
       "titulo": "Tiwari A, Kumhar SD, Tagore PK, et al. Comparative analysis of clinical decision tools for acute pulmonary embolism at a tertiary care center. Bioinformation 2026;22(2):754-8.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42109371/",
       "texto": "Age >80 years, History of cancer, Chronic cardiopulmonary disease, Pulse >110/min, Systolic BP <100 mmHg and Arterial oxyhemoglobin saturation <90%."
+    },
+    {
+      "titulo": "Zhou XY, Ben SQ, Chen HL, et al. The prognostic value of pulmonary embolism severity index in acute pulmonary embolism: a meta-analysis. Respir Res 2012;13(1):111.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23210843/",
+      "texto": "the overall weighted AUC for PESI predicting all-cause mortality was 0.909 (95% CI: 0.900 to 0.916), 0.411 (95% CI: 0.407 to 0.415), and 0.7853±0.0058, respectively"
+    },
+    {
+      "titulo": "Elias A, Mallett S, Daoud-Elias M, et al. Prognostic models in acute pulmonary embolism: a systematic review and meta-analysis. BMJ Open 2016;6(4):e010324.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27130162/",
+      "texto": "The overall 30-day mortality rate was 2.3% (1.7% to 2.9%) in the low-risk group and 11.4% (9.9% to 13.1%) in the high-risk group for PESI (9 studies)"
     }
   ],
   "tipoCalculo": "formula",
@@ -250,7 +260,11 @@
       "categoria": "Clase I: riesgo muy bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Mortalidad a 30 días 0-1,6 %. Candidato a tratamiento ambulatorio o alta precoz si no hay otros motivos de ingreso."
+      "approach": "Mortalidad a 30 días del 0 al 1,6 %. Se sugiere considerar el tratamiento ambulatorio o el alta precoz si la regla de Hestia lo respalda: sin sangrado ni necesidad de oxígeno, con acceso inmediato al anticoagulante y un control rápido y confiable. Conviene explicar los signos de sangrado y de empeoramiento.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 66,
@@ -258,7 +272,11 @@
       "categoria": "Clase II: riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Mortalidad a 30 días 1,7-3,5 %. Candidato a tratamiento ambulatorio o alta precoz si no hay otros motivos de ingreso."
+      "approach": "Mortalidad a 30 días del 1,7 al 3,5 %. Se sugiere considerar el tratamiento ambulatorio o el alta precoz si la regla de Hestia lo respalda: sin sangrado ni necesidad de oxígeno, con acceso inmediato al anticoagulante y un control rápido y confiable. Conviene explicar los signos de sangrado y de empeoramiento.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 86,
@@ -266,7 +284,11 @@
       "categoria": "Clase III: riesgo intermedio",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Mortalidad a 30 días 3,2-7,1 %. Ingreso y estudiar disfunción del VD y biomarcadores."
+      "approach": "Mortalidad a 30 días del 3,2 al 7,1 %. Se sugiere hospitalizar y medir la función del ventrículo derecho (eco o angio-TC), la troponina o el BNP y el lactato, porque de ellos depende la categoría de la guía AHA/ACC 2026 y la intensidad del tratamiento. Si ambos son normales, la evolución suele ser más favorable.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 106,
@@ -274,7 +296,11 @@
       "categoria": "Clase IV: riesgo alto",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Mortalidad a 30 días 4-11,4 %. Ingreso y estudiar disfunción del VD y biomarcadores."
+      "approach": "Mortalidad a 30 días del 4 al 11,4 %. Se sugiere hospitalizar y medir la función del ventrículo derecho (eco o angio-TC), la troponina o el BNP y el lactato, porque de ellos depende la categoría de la guía AHA/ACC 2026 y la intensidad del tratamiento. Se aconseja vigilar de cerca la aparición de hipotensión o hipoperfusión.",
+      "fuentes": [
+        0,
+        1
+      ]
     },
     {
       "min": 126,
@@ -282,7 +308,74 @@
       "categoria": "Clase V: riesgo muy alto",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Mortalidad a 30 días 10-24,5 %. Ingreso con monitorización estrecha; estudiar disfunción del VD y biomarcadores."
+      "approach": "Mortalidad a 30 días del 10 al 24,5 %. Se sugiere hospitalizar y medir la función del ventrículo derecho (eco o angio-TC), la troponina o el BNP y el lactato, porque de ellos depende la categoría de la guía AHA/ACC 2026 y la intensidad del tratamiento. Se aconseja la monitorización estrecha y la valoración por un equipo de respuesta al TEP (PERT), con la terapia avanzada a mano si aparece inestabilidad.",
+      "fuentes": [
+        0,
+        1
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "titulo": "PESI original",
+      "latex": "\\text{PESI} = \\text{edad (años)} + \\sum \\text{puntos de cada dato presente}"
+    },
+    {
+      "titulo": "PESI simplificado",
+      "latex": "\\text{sPESI} = \\text{edad} > 80 + \\text{cáncer} + \\text{enf. cardiopulmonar} + \\text{FC} \\ge 110 + \\text{PAS} < 100 + \\text{SatO}_2 < 90\\,\\%",
+      "nota": "Un punto por cada dato presente. 0 es riesgo bajo; 1 o más, alto."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Se derivó y validó con 15 531 altas de 186 hospitales de Pensilvania. En las clases I y II, la muerte intrahospitalaria y las complicaciones no fatales fueron de 1,1 % y 1,9 % como máximo.",
+      "ref": 0
+    },
+    {
+      "texto": "Un metaanálisis encontró para la mortalidad por cualquier causa una sensibilidad de 0,909, una especificidad de 0,411 y un área bajo la curva de 0,785: sirve sobre todo para reconocer a quién está en riesgo bajo.",
+      "ref": 23210843
+    },
+    {
+      "texto": "En otro metaanálisis, la mortalidad a 30 días fue del 2,3 % en el grupo de riesgo bajo y del 11,4 % en el de riesgo alto.",
+      "ref": 27130162
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Mortalidad a 30 días por clase",
+      "cabecera": [
+        "Clase",
+        "Puntos",
+        "Mortalidad"
+      ],
+      "filas": [
+        [
+          "I",
+          "≤ 65",
+          "0-1,6 %"
+        ],
+        [
+          "II",
+          "66-85",
+          "1,7-3,5 %"
+        ],
+        [
+          "III",
+          "86-105",
+          "3,2-7,1 %"
+        ],
+        [
+          "IV",
+          "106-125",
+          "4,0-11,4 %"
+        ],
+        [
+          "V",
+          "> 125",
+          "10,0-24,5 %"
+        ]
+      ],
+      "ref": 0
     }
   ]
 }

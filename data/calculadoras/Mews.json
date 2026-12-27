@@ -14,6 +14,11 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/39959820/",
       "paginas": "Tabla 1",
       "texto": "Respiratory rate: 9–14 (0), 15–20 (1), 21–29/≤8 (2), ≥30 (3). Systolic BP: 101–199 (0), 81–100 (1), ≥200/71–80 (2), ≤70 (3)."
+    },
+    {
+      "titulo": "Churpek MM, Carey KA, Snyder A, et al. Multicenter Development and Prospective Validation of eCARTv5: A Gradient-Boosted Machine-Learning Early Warning Score. Crit Care Explor 2025;7(4):e1232.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40138535/",
+      "texto": "followed by eCARTv2 (0.775 [95% CI, 0.775-0.776]), NEWS (0.766 [95% CI, 0.766-0.767]), and MEWS (0.704 [95% CI, 0.703-0.704])."
     }
   ],
   "columnas": [
@@ -215,7 +220,10 @@
       "categoria": "MEWS < 5",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Por debajo del umbral de riesgo del estudio original. Seguir vigilando constantes y repetir el MEWS."
+      "approach": "Por debajo del umbral de riesgo del estudio original. Se sugiere continuar la vigilancia habitual y repetir el MEWS con cada toma de constantes, porque la tendencia ayuda más que un valor aislado. Si una constante está muy alterada, o preocupa el estado general, conviene pedir una valoración médica aunque el total sea menor de 5.",
+      "fuentes": [
+        0
+      ]
     },
     {
       "min": 5,
@@ -223,7 +231,30 @@
       "categoria": "MEWS ≥ 5: riesgo de deterioro",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Más muerte (OR 5,4) e ingreso en UCI (OR 10,9). Valoración médica urgente; considerar cuidados intermedios o UCI."
+      "approach": "5 puntos o más: en el estudio original se asoció a mayor riesgo de muerte (OR 5,4) y de ingreso a UCI (OR 10,9). Se sugiere una valoración médica urgente para buscar la causa, vigilar las constantes más seguido y considerar cuidados intermedios o UCI. Si hay sospecha de infección, conviene buscar disfunción orgánica y pensar en sepsis.",
+      "fuentes": [
+        0
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{MEWS} = {} & \\text{Frecuencia respiratoria}\\;(0\\text{ a }3) \\\\ & {}+ \\text{Frecuencia cardiaca}\\;(0\\text{ a }3) \\\\ & {}+ \\text{PAS}\\;(0\\text{ a }3) \\\\ & {}+ \\text{Temperatura}\\;(0\\text{ o }2) \\\\ & {}+ \\text{Conciencia (AVPU)}\\;(0\\text{ a }3) \\end{aligned}",
+      "nota": "Total de 0 a 14. Umbral de riesgo: 5 o más."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Se validó en 709 ingresos urgentes de medicina: con 5 puntos o más aumentaron la muerte (OR 5,4; IC 95 % 2,8-10,7), el ingreso a UCI (OR 10,9; 2,2-55,6) y a cuidados intermedios (OR 3,3; 1,2-9,2).",
+      "ref": 0
+    },
+    {
+      "texto": "En una cohorte de 1701 pacientes predijo la mortalidad a 7 días con un área bajo la curva de 0,843.",
+      "ref": 1
+    },
+    {
+      "texto": "En una comparación con varios hospitales discriminó menos el deterioro (0,704) que el NEWS (0,766).",
+      "ref": 40138535
     }
   ]
 }

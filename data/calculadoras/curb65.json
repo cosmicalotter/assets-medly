@@ -20,6 +20,16 @@
       "url": "https://www.nice.org.uk/guidance/ng250/chapter/Recommendations",
       "paginas": "1.2.9",
       "texto": "Consider: inpatient care for adults with a CURB65 score of 3 or more, with referral to critical care services if appropriate"
+    },
+    {
+      "titulo": "Loke YK, Kwok CS, Niruban A, et al. Value of severity scales in predicting mortality from community-acquired pneumonia: systematic review and meta-analysis. Thorax 2010;65(10):884-90.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20729235/",
+      "texto": "The respective diagnostic odds ratios for mortality were 10.77 (PSI), 6.40 (CURB-65), 5.97 (CRB-65) and 5.75 (CURB)."
+    },
+    {
+      "titulo": "Chalmers JD, Mandal P, Singanayagam A, et al. Severity assessment tools to guide ICU admission in community-acquired pneumonia: systematic review and meta-analysis. Intensive Care Med 2011;37(9):1409-20.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21660535/",
+      "texto": "Patients in CURB65 group 0 were at lowest risk of ICU admission (negative likelihood ratio 0.14; 95% confidence interval 0.06-0.34)"
     }
   ],
   "columnas": [
@@ -134,7 +144,11 @@
       "categoria": "Riesgo bajo",
       "color": "verde",
       "match_opcion_index": 0,
-      "approach": "Mortalidad < 3 %. Alta con seguimiento en atención primaria e indicaciones de alarma."
+      "approach": "Mortalidad a 30 días menor del 3 %. NICE sugiere valorar el tratamiento en casa, siempre que el juicio clínico lo respalde: que no haya hipoxemia, que tolere la vía oral y que tenga apoyo. Se aconseja explicar los signos de alarma (más disnea, fiebre que no cede, confusión) y cuándo volver, y tener presente que la comorbilidad, la fragilidad o el embarazo pueden justificar la hospitalización aunque el puntaje sea bajo.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 2,
@@ -142,7 +156,11 @@
       "categoria": "Riesgo intermedio",
       "color": "amarillo",
       "match_opcion_index": 1,
-      "approach": "Mortalidad 3-15 %. Hospital de día, hospitalización a domicilio o ingreso, según la clínica y la preferencia del paciente."
+      "approach": "Mortalidad a 30 días del 3 al 15 %. NICE propone considerar un manejo dentro del hospital, que puede ser hospital de día, hospitalización domiciliaria o ingreso corto, según el estado clínico y lo que prefiera el paciente. Si se hospitaliza, se sugiere buscar los criterios menores de la IDSA/ATS, porque el CURB-65 no mide la oxigenación ni los infiltrados multilobares.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 3,
@@ -150,7 +168,67 @@
       "categoria": "Riesgo alto",
       "color": "rojo",
       "match_opcion_index": 1,
-      "approach": "Mortalidad > 15 %. Ingreso hospitalario; valorar cuidados críticos."
+      "approach": "Mortalidad a 30 días mayor del 15 %. NICE sugiere considerar la hospitalización y, si procede, la valoración por cuidados críticos. Conviene revisar los criterios de gravedad de la IDSA/ATS: un criterio mayor, o tres o más menores, orientan a UCI o cuidados intermedios. La decisión final integra el puntaje con la oxigenación, la comorbilidad y los objetivos de cuidado del paciente.",
+      "fuentes": [
+        1,
+        2
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{CURB-65} = {} & \\text{Confusión}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Urea > 7 mmol/L}\\;(0\\text{ o }1) \\\\ & {}+ \\text{FR ≥ 30 rpm}\\;(0\\text{ o }1) \\\\ & {}+ \\text{PAS < 90 o PAD ≤ 60 mmHg}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Edad ≥ 65 años}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "Un punto por cada criterio presente; total de 0 a 5."
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "Derivación y validación en 1068 pacientes de tres países (80 % para derivar el modelo). La mortalidad a 30 días subió con el puntaje: 0,7 % con 0 puntos, 3,2 % con 1, 3 % con 2, 17 % con 3, 41,5 % con 4 y 57 % con 5.",
+      "ref": 0
+    },
+    {
+      "texto": "En un metaanálisis que comparó las escalas de neumonía, la razón de momios diagnóstica para mortalidad fue 6,40 para el CURB-65, 10,77 para el PSI y 5,97 para el CRB-65: el PSI fue el más sensible y el CURB-65 quedó entre los otros dos.",
+      "ref": 20729235
+    },
+    {
+      "texto": "Para predecir el ingreso a UCI rinde menos: con 0 puntos el riesgo es bajo (razón de verosimilitud negativa 0,14), pero los puntajes hechos para predecir mortalidad discriminan peor cuando el desenlace es la UCI.",
+      "ref": 21660535
+    }
+  ],
+  "tablas": [
+    {
+      "titulo": "Mortalidad a 30 días según el puntaje",
+      "cabecera": [
+        "Puntaje",
+        "Mortalidad"
+      ],
+      "filas": [
+        [
+          "0",
+          "0,7 %"
+        ],
+        [
+          "1",
+          "3,2 %"
+        ],
+        [
+          "2",
+          "3 %"
+        ],
+        [
+          "3",
+          "17 %"
+        ],
+        [
+          "4",
+          "41,5 %"
+        ],
+        [
+          "5",
+          "57 %"
+        ]
+      ],
+      "ref": 0
     }
   ]
 }

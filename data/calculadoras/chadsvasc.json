@@ -6,7 +6,8 @@
   "referencias": [
     {
       "titulo": "Lip GY, Nieuwlaat R, Pisters R, Lane DA, Crijns HJ. Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation using a novel risk factor-based approach: the Euro Heart Survey on atrial fibrillation. Chest 2010;137(2):263-72.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/19762550/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19762550/",
+      "texto": "The Birmingham 2009 schema fared marginally better (C-statistic, 0.606) than CHADS(2)"
     },
     {
       "titulo": "Rienstra M, Tzeis S, Bunting KV, et al. Spotlight on the 2024 ESC/EACTS management of atrial fibrillation guidelines: 10 novel key aspects. Europace 2024;26(12):euae298.",
@@ -23,6 +24,11 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/37213798/",
       "paginas": "Tabla 6",
       "texto": "C Heart failure/Left ventricle dysfunction 1; H Hypertension 1; A2 Age ≥ 75 years 2; D Diabetes 1; S2 Stroke/TIA/TE 2; V Vascular diseases (CAD, PAD, Aortic plaque) 1"
+    },
+    {
+      "titulo": "van der Endt VHW, Milders J, Penning de Vries BBL, et al. Comprehensive comparison of stroke risk score performance: a systematic review and meta-analysis among 6 267 728 patients with atrial fibrillation. Europace 2022;24(11):1739-1753.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35894866/",
+      "texto": "For the CHA2DS2-VASc and CHADS2, pooled c-statistics were 0.644 [95% confidence interval (CI) 0.635-0.653] and 0.658 (0.644-0.672), respectively"
     }
   ],
   "columnas": [
@@ -130,7 +136,10 @@
       "categoria": "0 puntos: riesgo bajo",
       "color": "verde",
       "match_opcion_index": -1,
-      "approach": "Sin indicación de anticoagulación por la escala. Reevaluar el riesgo periódicamente."
+      "approach": "Riesgo bajo: por la escala no se sugiere anticoagular. Los antiagregantes no la sustituyen para prevenir el ACV en la fibrilación auricular. El riesgo cambia con el tiempo, así que conviene reevaluarlo de forma periódica y ante un diagnóstico nuevo (hipertensión, diabetes, falla cardíaca) o al cumplir 65 años.",
+      "fuentes": [
+        2
+      ]
     },
     {
       "min": 1,
@@ -138,7 +147,11 @@
       "categoria": "1 punto",
       "color": "amarillo",
       "match_opcion_index": -1,
-      "approach": "Si el punto es el sexo femenino: riesgo bajo, sin anticoagulación. Si no (CHA₂DS₂-VA 1): considerar anticoagulación oral."
+      "approach": "Depende de cuál sea el punto. Si es sólo el sexo femenino, el riesgo es bajo y no se sugiere anticoagular. Si es otro factor (CHA₂DS₂-VA de 1), la guía europea propone considerar la anticoagulación oral, conversando con el paciente el beneficio, el riesgo de sangrado y sus preferencias. En ambos casos conviene reevaluar periódicamente.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 2,
@@ -146,7 +159,11 @@
       "categoria": "2 puntos",
       "color": "naranja",
       "match_opcion_index": -1,
-      "approach": "Si incluye el sexo femenino (CHA₂DS₂-VA 1): considerar anticoagulación. Si no: anticoagulación oral, de preferencia ACOD."
+      "approach": "Si uno de los puntos es el sexo femenino (CHA₂DS₂-VA de 1), se sugiere considerar la anticoagulación oral. Si los dos vienen de otros factores (CHA₂DS₂-VA de 2), se recomienda anticoagular, de preferencia con un anticoagulante oral directo (ACOD). Conviene corregir antes los factores de sangrado modificables, que no suelen ser motivo para no anticoagular.",
+      "fuentes": [
+        1,
+        2
+      ]
     },
     {
       "min": 3,
@@ -154,7 +171,30 @@
       "categoria": "≥ 3 puntos: riesgo alto",
       "color": "rojo",
       "match_opcion_index": -1,
-      "approach": "Anticoagulación oral, de preferencia ACOD (CHA₂DS₂-VA ≥ 2), salvo válvula mecánica o estenosis mitral moderada-grave."
+      "approach": "El riesgo tromboembólico es claramente alto y se recomienda la anticoagulación oral. Se prefiere un ACOD, salvo que haya una válvula mecánica o una estenosis mitral moderada o grave, en las que se usa un antagonista de la vitamina K. Se sugiere ajustar la dosis a la función renal, revisar interacciones y corregir los factores de sangrado modificables.",
+      "fuentes": [
+        1
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "\\begin{aligned} \\text{CHA₂DS₂-VASc} = {} & \\text{Insuficiencia cardiaca}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Hipertensión}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Edad}\\;(0\\text{ a }2) \\\\ & {}+ \\text{Diabetes}\\;(0\\text{ o }1) \\\\ & {}+ \\text{ACV, AIT o embolia previa}\\;(0\\text{ o }2) \\\\ & {}+ \\text{Enfermedad vascular}\\;(0\\text{ o }1) \\\\ & {}+ \\text{Sexo femenino}\\;(0\\text{ o }1) \\end{aligned}",
+      "nota": "Total de 0 a 9."
+    },
+    {
+      "titulo": "Variante sin el sexo (ESC 2024)",
+      "latex": "\\text{CHA}_2\\text{DS}_2\\text{-VA} = \\text{CHA}_2\\text{DS}_2\\text{-VASc} - \\text{sexo femenino}"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "En su derivación (Birmingham 2009), el estadístico C fue de 0,606, y clasificó como de bajo riesgo a sólo el 9,2 % de los pacientes.",
+      "ref": 0
+    },
+    {
+      "texto": "Un metaanálisis con más de 6 millones de pacientes encontró un estadístico C de 0,644: discrimina de forma modesta, pero identifica bien a quien no necesita anticoagulación.",
+      "ref": 4
     }
   ]
 }
