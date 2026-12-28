@@ -49,10 +49,19 @@ LLAVES = {
     "titulo", "descripcion", "instrucciones", "limitaciones", "referencias",
     "tipoCalculo", "formula", "secciones", "prefijoResultado", "sufijoResultado",
     "mostrarPuntaje", "mostrar_puntaje", "decimales", "extras", "columnas",
-    "filas", "resultados", "formulas", "validacion", "tablas", "imagenTopUrl", "imagenBottomUrl", "calculo", "bolsa",
+    "filas", "resultados", "formulas", "validacion", "tablas", "imagenes", "calculo", "bolsa",
 }
 LLAVES_BOLSA = {"titulo", "volumen", "capacidad", "velocidad", "por_kg", "unidad_por_kg",
                 "rotulo", "capas", "aportes"}
+LLAVES_IMAGEN = {"url", "titulo", "pie", "info", "proporcion", "posicion", "credito"}
+LLAVES_CREDITO = {"parte", "autor", "fuente", "url", "licencia", "licencia_url", "cambios"}
+# La app es comercial y con suscripción: sólo licencias que lo permiten (NORMA §9)
+LICENCIA_LIBRE = re.compile(r"^(CC0|Dominio público|CC BY(-SA)? \d\.\d)$")
+IMAGENES = CARPETA / "imagenes"
+URL_IMAGENES = "https://raw.githubusercontent.com/cosmicalotter/assets-medly/main/data/calculadoras/imagenes/"
+# Las que piden mirar algo: sin imagen se avisa (NORMA §9)
+VISUALES = {"aspects", "bishop", "centor", "childpugh", "ctg_categoria_acog", "ctsi_balthazar", "forrest", "gustilo_anderson", "killipkimball",
+            "mallampati", "mess", "oma_antibiotico", "pc_aspects", "silverman", "volumen_abc2", "wooddownes"}
 COLORES_BOLSA = {"azul", "teal", "turquesa", "morado", "violeta", "naranja", "amarillo", "ambar",
                  "rojo", "verde", "rosa", "cyan", "indigo", "gris"}
 LLAVES_FILA = {"nombre", "descripciones", "detalles", "ayuda", "grupo", "entrada"}
@@ -740,6 +749,56 @@ def chequear_ficha(d: dict, inf: Informe) -> None:
             inf.avisos.append(f"resultados[{i}]: la conducta lleva negritas; la app antigua enseña los asteriscos")
 
 
+def chequear_imagenes(d: dict, nombre: str, inf: Informe) -> None:
+    """Fotos reales y libres, con su crédito; nada creado por Claude (NORMA §9)."""
+    for vieja in ("imagenTopUrl", "imagenBottomUrl"):
+        if vieja in d:
+            inf.errores.append(f"«{vieja}» ya no se usa: la imagen va en «imagenes», con su crédito")
+    imagenes = d.get("imagenes")
+    if imagenes is None:
+        if nombre in VISUALES:
+            inf.avisos.append("es visual y no tiene imagen real (§9)")
+        return
+    if not isinstance(imagenes, list) or not imagenes:
+        inf.errores.append("«imagenes» debe ser una lista con al menos una")
+        return
+    try:
+        registro = json.loads((IMAGENES / "creditos.json").read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        registro = {}
+    for i, im in enumerate(imagenes, 1):
+        r = f"imagen {i}"
+        if not isinstance(im, dict):
+            inf.errores.append(f"{r}: no es un objeto")
+            continue
+        for k in set(im) - LLAVES_IMAGEN:
+            inf.errores.append(f"{r}: llave desconocida «{k}»")
+        url = im.get("url") or ""
+        archivo = url.removeprefix(URL_IMAGENES)
+        if not url.startswith(URL_IMAGENES):
+            inf.errores.append(f"{r}: la URL no es la raw completa de main")
+        elif not (IMAGENES / archivo).exists():
+            inf.errores.append(f"{r}: no existe {archivo}")
+        elif registro.get(archivo, {}).get("origen") != "tercero":
+            inf.errores.append(f"{r}: {archivo} no está en creditos.json como imagen real de un tercero")
+        if vacia(im.get("titulo")) or vacia(im.get("pie")):
+            inf.errores.append(f"{r}: le falta el título o el pie")
+        if not numero(im.get("proporcion")) or im["proporcion"] <= 0:
+            inf.errores.append(f"{r}: sin «proporcion» (ancho entre alto)")
+        if im.get("posicion") not in (None, "abajo"):
+            inf.errores.append(f"{r}: «posicion» sólo puede ser «abajo»")
+        c = im.get("credito")
+        creditos = c if isinstance(c, list) else [c]
+        for x in creditos:
+            if not isinstance(x, dict) or vacia(x.get("autor")) or vacia(x.get("url")):
+                inf.errores.append(f"{r}: crédito sin autor o sin enlace")
+                continue
+            for k in set(x) - LLAVES_CREDITO:
+                inf.errores.append(f"{r}: llave desconocida en el crédito, «{k}»")
+            if not LICENCIA_LIBRE.match(x.get("licencia") or ""):
+                inf.errores.append(f"{r}: la licencia «{x.get('licencia')}» no permite el uso comercial o no se comprobó")
+
+
 def puntuar(d: dict, inf: Informe) -> None:
     puntos = 0.0
     descripcion = str(d.get("descripcion") or "")
@@ -858,6 +917,7 @@ def medir(ruta: Path) -> Informe:
         chequear_tabla(d, inf)
     chequear_ramas(d, ruta.name, inf)
     chequear_ficha(d, inf)
+    chequear_imagenes(d, ruta.stem, inf)
     puntuar(d, inf)
     return inf
 

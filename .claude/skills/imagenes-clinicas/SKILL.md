@@ -6,6 +6,10 @@ argument-hint: "<algoritmo> [nodo]"
 
 # Imágenes y GIF en los nodos
 
+> **En las calculadoras la regla es otra** (`crear-calculadora/NORMA.md` §9, 27
+> dic 2026): sólo fotos e imágenes reales y libres, editadas; **nada creado por
+> ti**, ni esquemas ni animaciones propias. Lo de abajo es de los algoritmos.
+
 La meta es que recorrer el algoritmo se parezca a ver al paciente: lo que se
 explora, lo que se ve en la imagen, cómo se hace la técnica. Una imagen entra
 si ayuda a **decidir o a hacer** algo en ese paso; si sólo adorna, no.

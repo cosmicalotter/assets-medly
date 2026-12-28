@@ -95,6 +95,7 @@ python3 tools/norma.py [<algoritmo>]         # ¿usa todo lo que la app dibuja? 
 python3 tools/norma.py --chequeo <algoritmo> # lo que la app no denuncia y se rompe
 python3 tools/norma.py --vocabulario [<alg>] # español de España que se cuela (--corregir)
 python3 tools/calculadoras.py [<escala>]     # calculadoras: errores y nota 0-100
+python3 tools/medios/editar_foto.py [<escala>] # las imágenes de las calculadoras: láminas, créditos y JSON
 python3 tools/fuentes.py [<alg>]             # «Abrir fuente»: PDF sin #page, fuentes que no son PDF
 python3 tools/fuentes.py <alg> --url <pdf> --aplicar  # ancla cada cita en su página física
 python3 tools/recortes.py [--aplicar]        # recortes que no se pueden enseñar: los señala y los oculta
@@ -204,7 +205,13 @@ Firebase directamente, saltándose `indices/`.
   recomienda…», «Se sugiere…»; NORMA §7), con sus `fuentes`; y en «Cómo
   funciona», la **fórmula en LaTeX** (`formulas`), la **validación
   estadística** con cifras y cita (`validacion`) y las `tablas` que aporten
-  (NORMA §2b). «Algoritmos donde se usa» lo calculan el workflow y la web; no
+  (NORMA §2b). **Y toda calculadora muy visual lleva imágenes reales y libres**
+  (ese mismo día): fotos o imágenes diagnósticas que ya existen, de su propia
+  bibliografía si la licencia lo permite, editadas y rotuladas en español, con
+  su crédito en la burbuja de la (i). **Nunca una imagen creada por Claude ni
+  una que repita los criterios**; sólo dominio público, CC0, CC BY o CC BY-SA
+  comprobadas en la ficha, porque la app es comercial y con suscripción. Las
+  arma `tools/medios/editar_foto.py` (NORMA §9). «Algoritmos donde se usa» lo calculan el workflow y la web; no
   se escribe a mano.
 - Imágenes, galerías y GIF: skill **`imagenes-clinicas`**. **El modelo de
   imágenes es `data/Adultos/sindromecoronario.json` (noviembre de 2026): todo

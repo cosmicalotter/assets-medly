@@ -26,7 +26,7 @@ app; lo que cambia es qué piezas se usan.
 |---|---|---|---|
 | **suma puntos** de varios ítems con niveles | tabla de puntos | `detalles` si un nivel necesita explicación | Westley, Wood-Downes, Glasgow, Silverman, NIHSS |
 | **cuenta criterios** presentes (sí/no) | tabla de dos columnas: «No» 0 / «Sí» n | la app los pinta «No · Sí» junto al criterio | CURB-65, HAS-BLED, CHA₂DS₂-VASc, Wells, Alvarado |
-| **clasifica** en una categoría (una sola elección) | tabla de **una fila**, una columna por clase | `detalles` con la definición de cada clase; imagen si ayuda | ASA, Killip, Mallampati, Forrest, West Haven |
+| **clasifica** en una categoría (una sola elección) | tabla de **una fila**, una columna por clase | `detalles` con la definición de cada clase; imagen real si se mira (§9) | ASA, Killip, Mallampati, Forrest, West Haven |
 | da puntos por **valores medidos** en tramos | tabla con `entrada` en esas filas (o formulario con `intervalos` si no hay nada que describir) | `entrada.tramos`, `unidades`, `min`/`max` | APACHE II, SOFA, Child-Pugh, GRACE, Glasgow-Blatchford |
 | es una **ecuación** | formulario con fórmula | `min`/`max`, `unidades`, `decimales`, `extras` | CKD-EPI, Cockcroft-Gault, ABC/2 |
 | **combina criterios** (A + B + C, 2 de 4, «y además») | formulario con **reglas** (`resultados[].si`) | `formula` equivalente para las versiones antiguas | Tokio diagnóstico, CAM-ICU, SIRS, HIC |
@@ -178,6 +178,11 @@ portada (§2) lleva, desde el 27 de diciembre de 2026:
   (volumen por tramo horario, dosis ajustada, déficit). Cada uno con su
   fuente en las referencias.
 
+**Un criterio con varias condiciones se escribe «Título: una, o dos, o
+tres»**: la web y la app ponen el título solo en su renglón y, debajo, cada
+alternativa en su viñeta con «Al menos uno:». Sólo se parte en «, o» y «; o»;
+una coma sola se deja como está, porque puede ser «y» (`marcas.ts`).
+
 ---
 
 ## 5. Unidades alternativas
@@ -310,7 +315,92 @@ pide urea en mmol/L), BUN mg/dL = urea mg/dL × 0,467.
 
 ---
 
-## 9. Fuentes
+## 9. Imágenes
+
+Lo pidió el dueño el 27 de diciembre de 2026. **Toda calculadora muy visual
+lleva imagen**: la que pide mirar algo (una faringe, una úlcera, una TC, un
+ECG, un trazado, la piel) o la que se entiende mejor viendo la enfermedad. Una
+que sólo suma datos de laboratorio, antecedentes o preguntas (APACHE II, PHQ-9,
+Barthel, la TFG…) no la necesita.
+
+**Lo que nunca va:**
+
+- **Ninguna imagen creada por Claude**: ni dibujos, ni esquemas, ni cortes de
+  TC «ilustrados», ni imágenes generadas con IA. Siempre se parte de una foto o
+  una imagen diagnóstica **real que ya existe** (la de PC-ASPECTS dibujada se
+  quitó por esto).
+- **Ninguna que repita lo que ya dicen los criterios**: una tarjeta con la tabla
+  de la escala, sus puntos o su flujo sobra (así eran las de Tokio).
+- Ningún paciente reconocible: se recorta el rostro o se elige otra. Tampoco
+  fotos de personas detenidas o humilladas, por libres que sean.
+
+**De dónde salen**, en este orden: (1) **la propia bibliografía de la
+calculadora**, si su licencia lo permite (la ecografía de las guías de Tokio
+2012 es CC BY y va en su escala); (2) artículos de PubMed Central; (3)
+Wikimedia Commons; (4) los originales que ya están en
+`tools/medios/figuras/<carpeta>/fuentes/`.
+
+**La licencia se comprueba en la ficha, una por una**, porque la app es
+comercial y con suscripción:
+
+| Sirve | No sirve |
+|---|---|
+| Dominio público, CC0, CC BY, CC BY-SA | CC BY-**NC**, CC BY-**ND**, «uso educativo», «No restrictions», Radiopaedia, sin licencia o con la duda |
+
+Una figura que un artículo libre tomó de otro («reproduced with permission»,
+«adapted from») no queda cubierta por la licencia del artículo. Si la foto es
+BY-SA, la versión editada va con la misma licencia (el editor lo escribe solo).
+
+**Sí se editan**: recortar, juntar casos lado a lado, rotular en español,
+señalar con flechas, anillos o medidas, tapar un letrero en inglés con su
+traducción, o hacer un GIF que enciende las regiones de una TC o enseña un
+signo en dos fotos. Colores de los señaladores: amarillo `#FDE047`, cian
+`#22D3EE` y rosa `#F472B6`.
+
+**Cómo quedan:**
+
+- Una lámina responde a **una** pregunta («¿cómo se ve cada clase?»). Mejor las
+  clases juntas para comparar que seis imágenes sueltas; dos láminas por
+  calculadora, tres como mucho.
+- Lo que ayuda a **marcar** un criterio va arriba (lo normal); lo que explica la
+  enfermedad o confirma después, con `"posicion": "abajo"`.
+- `titulo` corto y `pie` de una o dos frases con lo que hay que mirar y qué
+  cambia en el puntaje. **Lo que señala cada flecha se toma del pie original**,
+  no se adivina.
+- El crédito no va escrito en la imagen: sale en la burbuja de la **(i)** de su
+  esquina, desde `credito`. Sin autor o sin licencia, la web y la app no la
+  enseñan.
+
+```json
+"imagenes": [{
+  "url": "https://raw.githubusercontent.com/cosmicalotter/assets-medly/main/data/calculadoras/imagenes/centor_exudado.jpg",
+  "titulo": "Exudado amigdalino", "pie": "…", "proporcion": 1.5,
+  "info": "opcional: lo que dice la pantalla completa, con {#FDE047:colores}",
+  "posicion": "abajo",
+  "credito": {"autor": "…", "fuente": "Cureus 2025", "url": "https://doi.org/…",
+              "licencia": "CC BY 4.0", "licencia_url": "…", "cambios": "…"}
+}]
+```
+
+`credito` es una lista, con `parte` («Ia, IIb»), si la lámina junta fotos de
+varios autores. **`imagenes` no se escribe a mano**: la arma el editor.
+
+```bash
+python3 tools/medios/hoja_fotos.py pmc "forrest AND ulcer" hojas/     # hoja de contacto, sólo CC BY y CC0
+python3 tools/medios/hoja_fotos.py commons "Category:Tonsillitis" hojas/
+python3 tools/medios/editar_foto.py --hoja hoja.jpg forrest           # arma sus láminas y su JSON
+```
+
+El original va en `tools/medios/figuras/calculadoras/fuentes/`, su ficha en
+`originales.json` y la receta de la lámina en `imagenes.json` (la cabecera de
+`editar_foto.py` dice cada llave). **Se mira cada lámina terminada** antes de
+subirla: que la flecha caiga donde dice y que nada tape lo importante.
+`imagenTopUrl` e `imagenBottomUrl` son las llaves viejas, sin crédito: ya no se
+usan y el validador las rechaza.
+
+---
+
+## 10. Fuentes
 
 **Nada clínico sin fuente**: cada punto de corte, coeficiente, criterio y
 conducta sale de la publicación original o de la guía que la adopta, nunca
@@ -321,7 +411,7 @@ la fuente, cita). Los PDF de guías no entran al repositorio.
 
 ---
 
-## 10. Lista de comprobación
+## 11. Lista de comprobación
 
 - [ ] Modelo según §1; sin totales codificados.
 - [ ] `titulo`, `descripcion` (40-80 palabras), `instrucciones` si hay qué
@@ -334,6 +424,8 @@ la fuente, cita). Los PDF de guías no entran al repositorio.
   número, `decimales`.
 - [ ] `formulas` en LaTeX, `validacion` con cifras y cita, `tablas` si aportan
   (§2b).
+- [ ] Si es visual, su imagen real y libre, con crédito (§9); ninguna creada por
+  Claude ni que repita los criterios.
 - [ ] Resultados: cubren todo, categoría corta, color; conducta completa que
   sugiere según la guía, con sus `fuentes`, en cada uno (§7); `match_opcion_index` sin romper ramas.
 - [ ] `python3 tools/calculadoras.py <escala>`: 0 errores, nota ≥ 95.

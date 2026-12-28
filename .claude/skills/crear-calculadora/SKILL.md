@@ -94,6 +94,12 @@ Las llaves v3 se ignoran en las antiguas sin romper nada, salvo dos cosas
 que el validador vigila: una variable de fórmula que empiece por `e`, y una
 escala sólo con reglas (va con su `formula` equivalente; NORMA §6).
 
+**Imágenes** (NORMA §9): si la escala es visual, una o dos láminas con fotos o
+imágenes diagnósticas reales y libres (dominio público, CC0, CC BY, CC BY-SA),
+primero de su propia bibliografía. Se buscan con `tools/medios/hoja_fotos.py`,
+se arman con `tools/medios/editar_foto.py` y se miran una por una. Nunca una
+imagen creada por ti ni una que repita los criterios.
+
 ## 5. Comprobarla
 
 1. `python3 tools/calculadoras.py <escala>` sin errores y nota ≥ 95.
