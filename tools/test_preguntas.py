@@ -80,6 +80,22 @@ class Banco(unittest.TestCase):
         self.falla("no se dice «validada»", lambda d: d.update(perla="Una escala validada sirve para decidir la conducta."))
         self.falla("igual al del archivo", lambda d: d.update(nivel="internado", id="0001-Bronquiolitis"))
 
+    def test_laboratorios(self):
+        self.falla("va en «laboratorios»", lambda d: d["datos"].append({"nombre": "Potasio", "valor": "2,9 mEq/L"}) or d["datos"].pop(0))
+        self.falla("va en «laboratorios»", lambda d: d["datos"][0].update(nombre="Hematocrito", valor="45 %"))
+        self.falla("laboratorios: una lista de 1 a 6", lambda d: d.update(laboratorios=[{"nombre": "pH", "valor": "7,14"}] * 7))
+        self.falla("laboratorios: una lista de 1 a 6", lambda d: d.update(laboratorios=[]))
+        self.falla("laboratorios 1: falta «valor»", lambda d: d.update(laboratorios=[{"nombre": "pH"}]))
+
+    def test_la_pista(self):
+        self.falla("falta «pista»", lambda d: d.pop("pista"))
+        self.falla("sólo está en la respuesta", lambda d: d.update(pista="Con este signo ya no basta el manejo en casa: necesita soporte."))
+        self.falla("pista: 12 letras", lambda d: d.update(pista="Mira el caso"))
+
+    def test_mayoria_con_foto(self):
+        sin = [p.Informe(f"{n:04d}-x", {"opciones": [{"id": "abcd"[n % 4], "correcta": True}]}) for n in range(8)]
+        self.assertIn("sólo 0 de 8 llevan una foto", "\n".join(p.revisar_banco(sin, self.raiz).avisos))
+
     def test_fuentes(self):
         self.falla("al menos una cita", lambda d: d.update(referencias=[]))
         self.falla("#page=N", lambda d: d["referencias"][0].update(url=d["referencias"][0]["url"].split("#")[0]))

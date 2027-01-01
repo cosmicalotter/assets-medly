@@ -53,9 +53,9 @@ DIAS_MINIMOS = 14
 #: Cada cuánto, como mucho, se vuelve a mirar una pregunta revisada.
 VIGENCIA = 366
 
-LLAVES = {"version", "id", "estado", "especialidad", "tema", "nivel", "enunciado", "datos", "pregunta", "opciones",
-          "explicacion", "perla", "imagenes", "aprende_mas", "referencias", "revision"}
-OPCIONALES = {"datos", "imagenes"}
+LLAVES = {"version", "id", "estado", "especialidad", "tema", "nivel", "enunciado", "datos", "laboratorios", "pregunta", "opciones",
+          "pista", "explicacion", "perla", "imagenes", "aprende_mas", "referencias", "revision"}
+OPCIONALES = {"datos", "laboratorios", "imagenes"}
 LLAVES_OPCION = {"id", "texto", "correcta", "porque"}
 LLAVES_IMAGEN = {"momento", "url", "titulo", "alt", "pie", "proporcion", "credito"}
 LLAVES_CREDITO = {"autor", "fuente", "url", "licencia", "licencia_url", "cambios"}
@@ -63,10 +63,15 @@ LLAVES_REFERENCIA = {"titulo", "fuente", "anio", "paginas", "texto", "url"}
 LLAVES_REVISION = {"escrita_por", "revisada_por", "fecha", "repasar_antes_de"}
 
 #: (mínimo, máximo) de letras: lo que cabe en un teléfono angosto sin cortarse.
-LARGOS = {"tema": (3, 32), "enunciado": (60, 300), "pregunta": (12, 80), "explicacion": (80, 260), "perla": (30, 120)}
+LARGOS = {"tema": (3, 32), "enunciado": (60, 300), "pregunta": (12, 80), "pista": (40, 100), "explicacion": (80, 260), "perla": (30, 120)}
 LARGO_OPCION = (4, 46)
 LARGO_PORQUE = (30, 130)
 LARGO_DATO = {"nombre": (2, 24), "valor": (1, 28)}
+#: Lo que se ve de una vez y lo que va plegado bajo «Laboratorios».
+CUANTOS = {"datos": 3, "laboratorios": 6}
+DE_LABORATORIO = re.compile(r"(mg|g|ng|pg|µg|mcg)/d?m?L\b|m?Eq/L|mmol/L|U/L|UI/m?L|/mm³|\bfL\b|\b(pH|INR|hCG|troponina|hemoglobina|hematocrito|plaquetas|leucocitos)\b", re.I)
+#: De cada diez preguntas, en cuántas se ve una foto antes de responder.
+CON_FOTO = 0.7
 #: Lo que se lee antes de responder: menos de un minuto.
 PALABRAS_ANTES = 110
 PESO_IMAGEN = 400_000
@@ -241,6 +246,17 @@ def chequear_opciones(d: dict, inf: Informe) -> None:
         a.append(f"sólo la correcta repite «{', '.join(sorted(eco))}», que está en el caso")
 
 
+def chequear_pista(d: dict, inf: Informe) -> None:
+    """La pista dice dónde mirar, no qué responder."""
+    ops = [o for o in d.get("opciones") or [] if isinstance(o, dict) and texto(o.get("texto"))] if isinstance(d.get("opciones"), list) else []
+    bien = [claves(o["texto"]) for o in ops if o.get("correcta") is True]
+    if not texto(d.get("pista")) or len(bien) != 1:
+        return
+    dicho = claves(d["pista"]) & (bien[0] - set().union(*(claves(o["texto"]) for o in ops if o.get("correcta") is not True)))
+    if dicho:
+        inf.errores.append(f"pista: dice «{', '.join(sorted(dicho))}», que sólo está en la respuesta")
+
+
 def chequear_imagenes(d: dict, inf: Informe, raiz: Path) -> None:
     e, a = inf.errores, inf.avisos
     imgs = d.get("imagenes", [])
@@ -383,20 +399,26 @@ def revisar(ruta: Path, raiz: Path = RAIZ) -> Informe:
         e.append("especialidad: está vacía")
     for k, limites in LARGOS.items():
         chequear_largo(k, d.get(k), limites, e)
-    datos = d.get("datos", [])
-    if not isinstance(datos, list) or len(datos) > 4:
-        e.append("datos: una lista de hasta cuatro")
-        datos = []
-    for n, x in enumerate(datos, 1):
-        if chequear_llaves(f"dato {n}", x, {"nombre", "valor"}, set(), e):
-            for k, limites in LARGO_DATO.items():
-                chequear_largo(f"dato {n}, {k}", x.get(k), limites, e)
+    datos = []
+    for lista, cuantos in CUANTOS.items():
+        xs = d.get(lista, [])
+        if not isinstance(xs, list) or len(xs) > cuantos or (lista in d and not xs):
+            e.append(f"{lista}: una lista de 1 a {cuantos}; si no hay, la llave no va")
+            continue
+        datos += xs
+        for n, x in enumerate(xs, 1):
+            if chequear_llaves(f"{lista} {n}", x, {"nombre", "valor"}, set(), e):
+                for k, limites in LARGO_DATO.items():
+                    chequear_largo(f"{lista} {n}, {k}", x.get(k), limites, e)
+                if lista == "datos" and DE_LABORATORIO.search(f"{x.get('nombre')} {x.get('valor')}"):
+                    e.append(f"datos: «{x.get('nombre')}» es de laboratorio; va en «laboratorios», que sale plegado")
     if texto(d.get("pregunta")):
         if not d["pregunta"].strip().endswith("?"):
             e.append("pregunta: termina en «?»")
         if PROHIBIDAS.search(d["pregunta"]) or NEGATIVA.search(d["pregunta"]):
             e.append("pregunta: va en positivo, sin «excepto» ni «cuál no»")
     chequear_opciones(d, inf)
+    chequear_pista(d, inf)
     chequear_imagenes(d, inf, raiz)
     chequear_aprende(d, inf, raiz)
     chequear_referencias(d, inf)
@@ -430,6 +452,9 @@ def revisar_banco(infs: list[Informe], raiz: Path) -> Informe:
         for x in LETRAS:
             if not 0.1 <= letras[x] / len(vivas) <= 0.4:
                 b.errores.append(f"la «{x}» es la correcta en {letras[x]} de {len(vivas)}: se reparten (entre el 10 y el 40 %)")
+    con_foto = sum(any(isinstance(im, dict) and im.get("momento") == "enunciado" for im in i.datos.get("imagenes") or []) for i in vivas)
+    if len(vivas) >= 8 and con_foto < CON_FOTO * len(vivas):
+        b.avisos.append(f"sólo {con_foto} de {len(vivas)} llevan una foto en el caso (al menos {CON_FOTO:.0%})")
     carpeta = raiz / "data/preguntas/imagenes"
     usadas = {Path(str(im.get("url", ""))).name for i in infs for im in i.datos.get("imagenes") or [] if isinstance(im, dict)}
     creditos = json.loads((carpeta / "creditos.json").read_text(encoding="utf-8")) if (carpeta / "creditos.json").is_file() else {}
@@ -524,11 +549,11 @@ def todo(raiz: Path = RAIZ, dia: date | None = None) -> tuple[list[Informe], Inf
 
 
 def tablero(infs: list[Informe], banco: Informe, cal: Informe, datos: dict) -> str:
-    filas = [f"{'pregunta':<36} {'especialidad':<18} {'nivel':<11} {'estado':<9} ok  err avi"]
+    filas = [f"{'pregunta':<36} {'especialidad':<18} {'nivel':<11} {'estado':<9} foto ok  err avi"]
     for i in infs:
         d = i.datos
         filas.append(f"{i.id:<36} {str(d.get('especialidad', '?')):<18} {str(d.get('nivel', '?')):<11} "
-                     f"{str(d.get('estado', '?')):<9} {letra(d):<3} {len(i.errores):>3} {len(i.avisos):>3}")
+                     f"{str(d.get('estado', '?')):<9} {'sí' if any(im.get('momento') == 'enunciado' for im in d.get('imagenes') or []) else 'no':<4} {letra(d):<3} {len(i.errores):>3} {len(i.avisos):>3}")
     estados = Counter(str(i.datos.get("estado")) for i in infs)
     listas = estados["revisada"]
     filas += ["", f"{len(infs)} preguntas: {estados['borrador']} en borrador, {listas} con revisión y {estados['retirada']} fuera de uso."]

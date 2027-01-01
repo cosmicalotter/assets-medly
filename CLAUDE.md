@@ -96,6 +96,13 @@ en `indices/`.** Lo pidió el dueño el 1 de enero de 2027:
   grandes.
 - Que no se adivine: las falsas no comparten algo que la correcta no tiene.
 - Internado; los domingos, una de residencia.
+- **Con foto antes de responder** en casi todas (siete de cada diez, al menos);
+  los **laboratorios, plegados** (`laboratorios`, aparte de `datos`), y una
+  **pista** que dice dónde mirar sin dar la respuesta: la da la doctora de
+  Empirica, quieta. El fondo de la pregunta es neutro, sin el color de la
+  especialidad (sólo su franja).
+- La foto muestra lo que dice el caso: se comprueba en el pie original de su
+  artículo. Si es de otra enfermedad que se ve igual, va como `duda`.
 
 ## Repositorios hermanos
 
