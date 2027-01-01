@@ -167,9 +167,9 @@ class Calendario(unittest.TestCase):
             "estado": "revisada", "tema": f"Tema {n}", "revision": {"repasar_antes_de": "2027-12-31"},
             "opciones": [{"id": "abcd"[n % 4], "correcta": True}]}) for n in range(30)]
 
-    def mirar(self, dias, reserva=(), crudo=None) -> p.Informe:
+    def mirar(self, dias, reserva=(), crudo=None, retiradas=None) -> p.Informe:
         ruta = self.raiz / "data/preguntas/calendario.json"
-        ruta.write_text(crudo or json.dumps({"version": 1, "dias": dias, "reserva": list(reserva)}), "utf-8")
+        ruta.write_text(crudo or json.dumps({"version": 1, "dias": dias, "reserva": list(reserva), **({} if retiradas is None else {"retiradas": retiradas})}), "utf-8")
         return p.revisar_calendario(self.infs, self.raiz, DIA)[0]
 
     def dias(self, n, salto=()):
@@ -210,8 +210,14 @@ class Calendario(unittest.TestCase):
 
     def test_lo_publicado_no_se_reescribe(self):
         self.infs[1].datos["estado"] = "retirada"
-        self.assertEqual([], self.mirar({"2027-01-20": "0001-x"}).errores)
-        self.assertIn("sólo se programa", "\n".join(self.mirar({"2027-02-20": "0001-x"}).errores))
+        self.assertEqual([], self.mirar({"2027-01-20": "0001-x"}, retiradas=["0001-x"]).errores)
+        self.assertIn("sólo se programa", "\n".join(self.mirar({"2027-02-20": "0001-x"}, retiradas=["0001-x"]).errores))
+
+    def test_retiradas(self):
+        self.assertIn("0002-x no está retirada en el banco", "\n".join(self.mirar({}, retiradas=["0002-x"]).errores))
+        self.infs[2].datos["estado"] = "retirada"
+        self.assertIn("falta 0002-x en «retiradas»", "\n".join(self.mirar({}).errores))
+        self.assertEqual([], self.mirar({}, retiradas=["0002-x"]).errores)
 
     def test_misma_letra(self):
         for i in self.infs[:4]:

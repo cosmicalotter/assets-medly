@@ -489,7 +489,7 @@ def revisar_calendario(infs: list[Informe], raiz: Path, dia: date | None = None)
         return c, {}
     for k in sorted(set(repetidas)):
         e.append(f"la fecha {k} está repetida" if fecha(k) else f"«{k}» está repetida")
-    chequear_llaves("calendario", cal, {"version", "dias", "reserva"}, set(), e)
+    chequear_llaves("calendario", cal, {"version", "dias", "reserva"}, {"retiradas"}, e)
     if cal.get("version") != VERSION:
         e.append(f"version: es {VERSION}")
     dias, reserva = cal.get("dias"), cal.get("reserva")
@@ -515,6 +515,16 @@ def revisar_calendario(infs: list[Informe], raiz: Path, dia: date | None = None)
         hasta = fecha((banco[q].get("revision") or {}).get("repasar_antes_de"))
         if hasta and (cuando or dia) >= hasta:
             e.append(f"{f}: {q} se debía repasar antes del {hasta}")
+    # La web y la app no leen todo el banco: lo retirado se les dice aquí.
+    retiradas = cal.get("retiradas", [])
+    if not isinstance(retiradas, list):
+        e.append("«retiradas» es una lista")
+        retiradas = []
+    fuera = {q for q, d in banco.items() if d.get("estado") == "retirada"}
+    for q in sorted(fuera - set(map(str, retiradas))):
+        e.append(f"falta {q} en «retiradas»: sin eso se sigue ofreciendo a quien ya la tenía guardada")
+    for q in sorted(set(map(str, retiradas)) - fuera):
+        e.append(f"retiradas: {q} no está retirada en el banco")
     for q, n in Counter([*dias.values(), *reserva]).items():
         if n > 1:
             e.append(f"{q} sale {n} veces")
