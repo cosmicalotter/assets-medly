@@ -74,6 +74,29 @@ abrirse.
   publicaría. Sin argumentos publica (lo hace el workflow); con cualquier
   otro argumento se niega. `data/*/disponibles.json` es antiguo: la app no lo lee.
 
+## La pregunta del día
+
+`data/preguntas/`: el banco (`banco/<id>.json`), el `calendario.json` y sus
+`imagenes/`. El contrato es `praxis/docs/preguntas_json.md`; lo comprueba
+`tools/preguntas.py` en cada envío (`.github/workflows/preguntas.yml`). **No va
+en `indices/`.** Lo pidió el dueño el 1 de enero de 2027:
+
+- **Propias**: nunca copiadas ni parafraseadas de un banco, un curso o un
+  examen; casos inventados; **nada clínico de memoria**: salen de un algoritmo
+  publicado, con cada cita comprobada en su PDF (`--citas`), también la que
+  explica por qué las otras opciones no van.
+- **Un médico las revisa antes de programarlas.** Claude las deja en
+  `borrador` con sus `dudas`; a `revisada` sólo pasan con el nombre de quien
+  dio el visto bueno, y si algo clínico cambia vuelven a borrador. La hoja para
+  revisarlas: `--hoja salida.html`. **No se lanza con menos de 30.**
+- Fotos **reales**, sin retoque de IA (tampoco de sus autores), de dominio
+  público, CC0 o CC BY (aquí **no** CC BY-SA), sin caras. La del enunciado, sin
+  rótulos y sin que su texto dé la respuesta. Las de PMC se bajan de su canal
+  libre (`pmc-oa-opendata.s3.amazonaws.com`); las del PDF suelen ser más
+  grandes.
+- Que no se adivine: las falsas no comparten algo que la correcta no tiene.
+- Internado; los domingos, una de residencia.
+
 ## Repositorios hermanos
 
 - `praxis` — la app. **El contrato del formato** es
@@ -95,6 +118,7 @@ python3 tools/norma.py [<algoritmo>]         # ¿usa todo lo que la app dibuja? 
 python3 tools/norma.py --chequeo <algoritmo> # lo que la app no denuncia y se rompe
 python3 tools/norma.py --vocabulario [<alg>] # español de España que se cuela (--corregir)
 python3 tools/calculadoras.py [<escala>]     # calculadoras: errores y nota 0-100
+python3 tools/preguntas.py [<número>]        # la pregunta del día: errores, avisos y calendario
 python3 tools/medios/editar_foto.py [<escala>] # las imágenes de las calculadoras: láminas, créditos y JSON
 python3 tools/fuentes.py [<alg>]             # «Abrir fuente»: PDF sin #page, fuentes que no son PDF
 python3 tools/fuentes.py <alg> --url <pdf> --aplicar  # ancla cada cita en su página física

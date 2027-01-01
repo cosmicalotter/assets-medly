@@ -1,0 +1,57 @@
+# «La pregunta del día»: nada sale con un error (tools/preguntas.py) y se avisa
+# antes de quedarse sin preguntas.
+name: La pregunta del día
+
+on:
+  push:
+    paths:
+      - 'data/preguntas/**'
+      - 'data/Adultos/**.json'      # «Ver en el algoritmo» lleva a un paso: si se va, se sabe
+      - 'data/Pediatria/**.json'
+      - 'tools/preguntas*.py'
+      - 'tools/test_preguntas.py'
+      - 'tools/fuentes.py'
+      - '.github/workflows/preguntas.yml'
+  pull_request:
+    paths:
+      - 'data/preguntas/**'
+      - 'data/Adultos/**.json'
+      - 'data/Pediatria/**.json'
+      - 'tools/preguntas*.py'
+      - 'tools/test_preguntas.py'
+      - 'tools/fuentes.py'
+      - '.github/workflows/preguntas.yml'
+  schedule:
+    - cron: '17 12 * * *'           # 7:17 a. m. en Bogotá
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Probar el validador
+        run: python3 tools/test_preguntas.py
+      - name: Validar las preguntas y el calendario
+        run: python3 tools/preguntas.py --chequeo
+
+  # Falla (y GitHub manda un correo) si quedan menos de 14 días programados.
+  # Con el calendario vacío no avisa: es que aún no se lanza.
+  quedan:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python3 tools/preguntas.py --dias 14
