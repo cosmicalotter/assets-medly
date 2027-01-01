@@ -489,7 +489,7 @@ def revisar_calendario(infs: list[Informe], raiz: Path, dia: date | None = None)
         return c, {}
     for k in sorted(set(repetidas)):
         e.append(f"la fecha {k} está repetida" if fecha(k) else f"«{k}» está repetida")
-    chequear_llaves("calendario", cal, {"version", "dias", "reserva"}, {"retiradas"}, e)
+    chequear_llaves("calendario", cal, {"version", "dias", "reserva", "retiradas"}, {"retiradas"}, e)
     if cal.get("version") != VERSION:
         e.append(f"version: es {VERSION}")
     dias, reserva = cal.get("dias"), cal.get("reserva")
