@@ -46,6 +46,7 @@ RAW = "https://raw.githubusercontent.com/cosmicalotter/assets-medly/main/"
 VERSION = 1
 ESTADOS = ("borrador", "revisada", "retirada")
 NIVELES = ("pregrado", "internado", "residencia")
+CATEGORIAS = ("Diagnóstico", "Estudio inicial", "Gravedad", "Tratamiento", "Urgencia", "Prevención")
 LETRAS = ("a", "b", "c", "d")
 #: Con cuántas revisadas se lanza y cuántos días programados son pocos.
 LANZAMIENTO = 30
@@ -54,7 +55,7 @@ DIAS_MINIMOS = 14
 VIGENCIA = 366
 
 LLAVES = {"version", "id", "estado", "especialidad", "tema", "nivel", "enunciado", "datos", "laboratorios", "pregunta", "opciones",
-          "pista", "explicacion", "perla", "imagenes", "aprende_mas", "referencias", "revision"}
+          "categoria", "pista", "explicacion", "aprendizaje", "imagenes", "aprende_mas", "referencias", "revision"}
 OPCIONALES = {"datos", "laboratorios", "imagenes"}
 LLAVES_OPCION = {"id", "texto", "correcta", "porque"}
 LLAVES_IMAGEN = {"momento", "url", "titulo", "alt", "pie", "proporcion", "credito"}
@@ -63,9 +64,9 @@ LLAVES_REFERENCIA = {"titulo", "fuente", "anio", "paginas", "texto", "url"}
 LLAVES_REVISION = {"escrita_por", "revisada_por", "fecha", "repasar_antes_de"}
 
 #: (mínimo, máximo) de letras: lo que cabe en un teléfono angosto sin cortarse.
-LARGOS = {"tema": (3, 32), "enunciado": (60, 300), "pregunta": (12, 80), "pista": (40, 100), "explicacion": (80, 260), "perla": (30, 120)}
-LARGO_OPCION = (4, 46)
-LARGO_PORQUE = (30, 130)
+LARGOS = {"tema": (3, 32), "enunciado": (120, 480), "pregunta": (12, 110), "pista": (40, 130), "explicacion": (180, 620), "aprendizaje": (60, 240)}
+LARGO_OPCION = (4, 90)
+LARGO_PORQUE = (60, 300)
 LARGO_DATO = {"nombre": (2, 24), "valor": (1, 28)}
 #: Lo que se ve de una vez y lo que va plegado bajo «Laboratorios».
 CUANTOS = {"datos": 3, "laboratorios": 6}
@@ -73,7 +74,7 @@ DE_LABORATORIO = re.compile(r"(mg|g|ng|pg|µg|mcg)/d?m?L\b|m?Eq/L|mmol/L|U/L|UI/
 #: De cada diez preguntas, en cuántas se ve una foto antes de responder.
 CON_FOTO = 0.7
 #: Lo que se lee antes de responder: menos de un minuto.
-PALABRAS_ANTES = 110
+PALABRAS_ANTES = 160
 PESO_IMAGEN = 400_000
 #: Aquí no vale CC BY-SA: obligaría a publicar igual la pregunta que la lleva.
 LICENCIA = re.compile(r"^(CC0|Dominio público|CC BY \d\.\d)$")
@@ -214,11 +215,15 @@ def chequear_opciones(d: dict, inf: Informe) -> None:
         e.append(f"opciones: hay {len(correctas)} correctas y tiene que haber una")
     for o in ops:
         donde = f"opción {o.get('id', '?')}"
-        chequear_llaves(donde, o, LLAVES_OPCION, set(), e)
+        bien = o.get("correcta") is True
+        chequear_llaves(donde, o, LLAVES_OPCION, {"porque"} if bien else set(), e)
         if not isinstance(o.get("correcta"), bool):
             e.append(f"{donde}: «correcta» es true o false")
         chequear_largo(f"{donde}, texto", o.get("texto"), LARGO_OPCION, e)
-        chequear_largo(f"{donde}, porqué", o.get("porque"), LARGO_PORQUE, e)
+        if not bien:
+            chequear_largo(f"{donde}, porqué", o.get("porque"), LARGO_PORQUE, e)
+        elif "porque" in o:
+            e.append(f"{donde}: es la correcta; su porqué va en «explicacion»")
         if texto(o.get("texto")):
             if PROHIBIDAS.search(o["texto"]):
                 e.append(f"{donde}: «{PROHIBIDAS.search(o['texto'])[0]}» no va en una opción")
@@ -395,6 +400,8 @@ def revisar(ruta: Path, raiz: Path = RAIZ) -> Informe:
         e.append(f"estado: es {', '.join(ESTADOS)}")
     if d.get("nivel") not in NIVELES:
         e.append(f"nivel: es {', '.join(NIVELES)}")
+    if d.get("categoria") not in CATEGORIAS:
+        e.append(f"categoria: es {', '.join(CATEGORIAS)}")
     if not texto(d.get("especialidad")):
         e.append("especialidad: está vacía")
     for k, limites in LARGOS.items():
@@ -432,7 +439,7 @@ def revisar(ruta: Path, raiz: Path = RAIZ) -> Informe:
     antes = " ".join([str(d.get("enunciado", "")), str(d.get("pregunta", ""))] + [str(o.get("texto", "")) for o in ops]
                      + [f"{x.get('nombre', '')} {x.get('valor', '')}" for x in datos if isinstance(x, dict)])
     if len(antes.split()) > PALABRAS_ANTES:
-        e.append(f"se leen {len(antes.split())} palabras antes de responder (hasta {PALABRAS_ANTES}: un minuto)")
+        e.append(f"se leen {len(antes.split())} palabras antes de responder (hasta {PALABRAS_ANTES}: un minuto largo)")
     return inf
 
 

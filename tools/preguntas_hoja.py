@@ -65,7 +65,7 @@ def una(d: dict, raiz: Path) -> str:
     ops = d.get("opciones") or []
     bien = next((o for o in ops if o.get("correcta")), {})
     teclas = "".join(f'<li><span>{e(o["id"]).upper()}</span>{e(o["texto"])}</li>' for o in ops)
-    porques = "".join(f'<li class="{"si" if o.get("correcta") else "no"}"><span>{e(o["id"]).upper()}</span><div><b>{e(o["texto"])}</b>{e(o["porque"])}</div></li>' for o in ops)
+    porques = "".join(f'<li><span>{e(o["id"]).upper()}</span><div><b>{e(o["texto"])}</b>{e(o["porque"])}</div></li>' for o in ops if not o.get("correcta"))
     refs = "".join(f'<li><b>{e(r["titulo"])}</b><q>{e(r["texto"])}</q>{enlace(r["url"], f"{e(r["fuente"])} {e(r["anio"])}, página {e(r["paginas"])}")}</li>' for r in d.get("referencias") or [])
     creditos = "; ".join(f'{e(c.get("autor"))}, {enlace(c.get("url", ""), e(c.get("fuente")))}, {enlace(c.get("licencia_url", ""), e(c.get("licencia")))}, {e(c.get("cambios"))}' for c in [i.get("credito") or {} for i in imgs if i.get("momento") == "enunciado"])
     dudas = "".join(f"<li>{e(x)}</li>" for x in (d.get("revision") or {}).get("dudas") or [])
@@ -74,8 +74,8 @@ def una(d: dict, raiz: Path) -> str:
 <div class="caso">{fotos["enunciado"]}<p>{e(d["enunciado"])}</p>{f'<p class="datos">{datos}</p>' if datos else ""}{labs}<h2>{e(d["pregunta"])}</h2>{pista}<ol>{teclas}</ol></div></div>
 <div class="respuesta">
 {f'<aside><h3>Por confirmar</h3><ul>{dudas}</ul></aside>' if dudas else ''}
-<h3>La respuesta es la {e(bien.get("id", "?")).upper()}</h3><p>{e(d["explicacion"])}</p><ul class="porques">{porques}</ul>
-<p class="perla">{e(d["perla"])}</p>{fotos["explicacion"]}{f'<h3>De quién es la foto</h3><p>{creditos}</p>' if creditos else ''}
+<h3>La respuesta es la {e(bien.get("id", "?")).upper()}: {e(bien.get("texto"))}</h3><p>{e(d["explicacion"])}</p><h3>Por qué no las otras</h3><ul class="porques">{porques}</ul>
+<div class="aprendizaje"><b>Punto de aprendizaje clave</b>{e(d["aprendizaje"])}</div><p class="categoria">Categoría: {e(d["categoria"])}</p>{fotos["explicacion"]}{f'<h3>De quién es la foto</h3><p>{creditos}</p>' if creditos else ''}
 <h3>De dónde sale</h3><ul class="fuentes">{refs}</ul></div></section>'''
 
 
@@ -85,7 +85,7 @@ CSS = '''
 :root[data-theme=dark]{--fondo:#14181A;--papel:#1D2225;--t:#E6ECEC;--t2:#A7B3B6;--borde:#343A3D;--bien:#6FDDB0;--ambar:#332C1A;--ambarB:#655425;--ambarT:#F4D88A;--enlace:#6FE0C8;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--t);font:400 16px/1.5 Inter,system-ui,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
-h1,h2,h3,header b,.hoja li,.perla{font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:700}
+h1,h2,h3,header b,.hoja li{font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:700}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.02;letter-spacing:-.045em;margin:0}h1 i{font-style:normal;color:#E47F33}
 main>p{max-width:60ch;margin:14px 0 0;font-size:18px;color:var(--t2)}
 section{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:40px;align-items:start;margin-top:56px}
@@ -106,8 +106,8 @@ h2{margin:0;font-size:28px;line-height:1.08;letter-spacing:-.04em;text-wrap:bala
 .respuesta{display:flex;flex-direction:column;gap:14px;min-width:0}.respuesta p{margin:0}h3{margin:10px 0 0;font-size:22px;letter-spacing:-.03em;line-height:1.15}
 ul{list-style:none;margin:0;padding:0}
 .porques li{display:flex;gap:12px;padding:11px 0;border-top:1.5px solid var(--borde)}.porques span{flex:none;width:28px;height:28px;border-radius:9px;background:var(--borde);display:grid;place-items:center;font-weight:700;font-size:14px}
-.porques div{color:var(--t2)}.porques b{display:block;color:var(--t)}.porques .si span{background:var(--bien);color:var(--papel)}.porques .si b{color:var(--bien)}
-.perla{background:#FFC44D;color:#0A2227;border-radius:20px;padding:16px 18px;font-size:19px;line-height:1.3;letter-spacing:-.02em}
+.porques div{color:var(--t2)}.porques b{display:block;color:var(--t)}
+.aprendizaje{background:#FFC44D;color:#0A2227;border-radius:20px;padding:16px 18px 18px;font-size:18px;line-height:1.42}.aprendizaje b{display:block;margin-bottom:4px;font:700 20px/1.2 'Space Grotesk',Inter,sans-serif;letter-spacing:-.03em}.categoria{color:var(--t2);font-style:italic}
 aside{background:var(--ambar);border:1.5px solid var(--ambarB);color:var(--ambarT);border-radius:18px;padding:14px 18px 16px}aside h3{margin:0 0 6px;font-size:18px}aside li+li{margin-top:8px}
 .fuentes li{padding:11px 0;border-top:1.5px solid var(--borde);font-size:15px}.fuentes b,.fuentes q{display:block}.fuentes q{color:var(--t2);margin:2px 0 4px}
 a{color:var(--enlace)}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:18px}figcaption{font-size:14px;line-height:1.4;margin-top:8px}figcaption small{font-size:13px;opacity:.8}figcaption a{color:inherit}

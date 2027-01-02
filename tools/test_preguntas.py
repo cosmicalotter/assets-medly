@@ -61,6 +61,7 @@ class Banco(unittest.TestCase):
         self.falla("hay 0 correctas", lambda d: d["opciones"][1].update(correcta=False))
         self.falla("van cuatro", lambda d: d["opciones"].pop())
         self.falla("porqué: está vacío", lambda d: d["opciones"][2].update(porque=" "))
+        self.falla("su porqué va en «explicacion»", lambda d: d["opciones"][1].update(porque="x" * 80))
         self.falla("en ese orden", lambda d: d["opciones"].reverse())
         self.falla("dos dicen lo mismo", lambda d: d["opciones"][3].update(texto=d["opciones"][0]["texto"]))
         self.falla("no va en una opción", lambda d: d["opciones"][3].update(texto="Todas las anteriores"))
@@ -71,13 +72,15 @@ class Banco(unittest.TestCase):
         self.falla("dicen «casa, control» y la correcta no", lambda d: [o.update(texto=t) for o, t in zip(d["opciones"], textos)])
 
     def test_textos(self):
-        self.falla("enunciado: 301 letras", lambda d: d.update(enunciado="a" * 301))
+        self.falla("enunciado: 481 letras", lambda d: d.update(enunciado="a" * 481))
+        self.falla("categoria: es", lambda d: d.update(categoria="Manejo"))
         self.falla("en positivo", lambda d: d.update(pregunta="¿Cuál no es una conducta adecuada?"))
         self.falla("termina en «?»", lambda d: d.update(pregunta="Elige la conducta adecuada."))
-        self.falla("palabras antes de responder", lambda d: d.update(enunciado="a b " * 60 + "fin de este caso"))
-        self.falla("falta «perla»", lambda d: d.pop("perla"))
+        self.falla("palabras antes de responder", lambda d: d.update(enunciado="a b " * 90 + "fin de este caso"))
+        self.falla("falta «aprendizaje»", lambda d: d.pop("aprendizaje"))
+        self.falla("«perla» no existe", lambda d: d.update(perla="x"))
         self.falla("«tip» no existe", lambda d: d.update(tip="x"))
-        self.falla("no se dice «validada»", lambda d: d.update(perla="Una escala validada sirve para decidir la conducta."))
+        self.falla("no se dice «validada»", lambda d: d.update(aprendizaje="Una escala validada sirve para decidir la conducta en la mayoría de los casos."))
         self.falla("igual al del archivo", lambda d: d.update(nivel="internado", id="0001-Bronquiolitis"))
 
     def test_laboratorios(self):
@@ -150,8 +153,8 @@ class Banco(unittest.TestCase):
 
     def test_llave_repetida(self):
         ruta = self.raiz / "data/preguntas/banco/0001-bronquiolitis-tiraje.json"
-        ruta.write_text('{"perla": "una", "perla": "otra"}', "utf-8")
-        self.assertIn("llaves repetidas: perla", "\n".join(p.revisar(ruta, self.raiz).errores))
+        ruta.write_text('{"tema": "una", "tema": "otra"}', "utf-8")
+        self.assertIn("llaves repetidas: tema", "\n".join(p.revisar(ruta, self.raiz).errores))
 
     def test_letras_repartidas(self):
         iguales = [p.Informe(f"{n:04d}-x", {"opciones": [{"id": "b", "correcta": True}]}) for n in range(8)]
