@@ -74,15 +74,15 @@ def una(d: dict, raiz: Path) -> str:
 <div class="caso">{fotos["enunciado"]}<p>{e(d["enunciado"])}</p>{f'<p class="datos">{datos}</p>' if datos else ""}{labs}<h2>{e(d["pregunta"])}</h2>{pista}<ol>{teclas}</ol></div></div>
 <div class="respuesta">
 {f'<aside><h3>Por confirmar</h3><ul>{dudas}</ul></aside>' if dudas else ''}
-<h3>La respuesta es la {e(bien.get("id", "?")).upper()}: {e(bien.get("texto"))}</h3><p>{e(d["explicacion"])}</p><h3>Por qué no las otras</h3><ul class="porques">{porques}</ul>
-<div class="aprendizaje"><b>Punto de aprendizaje clave</b>{e(d["aprendizaje"])}</div><p class="categoria">Categoría: {e(d["categoria"])}</p>{fotos["explicacion"]}{f'<h3>De quién es la foto</h3><p>{creditos}</p>' if creditos else ''}
+<div class="correcta"><small>Respuesta correcta</small><div><span>{e(bien.get("id", "?")).upper()}</span><div><b>{e(bien.get("texto"))}</b>{e(d["explicacion"])}</div></div></div><ul class="porques">{porques}</ul>
+<div class="aprendizaje"><b>Punto clave</b>{e(d["aprendizaje"])}</div><p class="categoria">Categoría: {e(d["categoria"])}</p>{fotos["explicacion"]}{f'<h3>De quién es la foto</h3><p>{creditos}</p>' if creditos else ''}
 <h3>De dónde sale</h3><ul class="fuentes">{refs}</ul></div></section>'''
 
 
 CSS = '''
-:root{--fondo:#F4F8F7;--papel:#FFFFFF;--t:#0A2227;--t2:#4A625E;--borde:#DCE6E3;--bien:#14805A;--ambar:#FFF2CF;--ambarB:#F0D58A;--ambarT:#5C3F00;--enlace:#077065;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fondo:#14181A;--papel:#1D2225;--t:#E6ECEC;--t2:#A7B3B6;--borde:#343A3D;--bien:#6FDDB0;--ambar:#332C1A;--ambarB:#655425;--ambarT:#F4D88A;--enlace:#6FE0C8;color-scheme:dark}}
-:root[data-theme=dark]{--fondo:#14181A;--papel:#1D2225;--t:#E6ECEC;--t2:#A7B3B6;--borde:#343A3D;--bien:#6FDDB0;--ambar:#332C1A;--ambarB:#655425;--ambarT:#F4D88A;--enlace:#6FE0C8;color-scheme:dark}
+:root{--fondo:#F4F8F7;--papel:#FFFFFF;--t:#0A2227;--t2:#4A625E;--borde:#DCE6E3;--bien:#14805A;--ambar:#FFF2CF;--ambarB:#F0D58A;--ambarT:#5C3F00;--enlace:#077065;--si:#E7F8EF;--mal:#FDEDEB;--malB:#F1B9B4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fondo:#14181A;--papel:#1D2225;--t:#E6ECEC;--t2:#A7B3B6;--borde:#343A3D;--bien:#6FDDB0;--ambar:#332C1A;--ambarB:#655425;--ambarT:#F4D88A;--enlace:#6FE0C8;--si:#213A32;--mal:#45262A;--malB:#7D3A3D;color-scheme:dark}}
+:root[data-theme=dark]{--fondo:#14181A;--papel:#1D2225;--t:#E6ECEC;--t2:#A7B3B6;--borde:#343A3D;--bien:#6FDDB0;--ambar:#332C1A;--ambarB:#655425;--ambarT:#F4D88A;--enlace:#6FE0C8;--si:#213A32;--mal:#45262A;--malB:#7D3A3D;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--t);font:400 16px/1.5 Inter,system-ui,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
 h1,h2,h3,header b,.hoja li{font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:700}
@@ -105,8 +105,9 @@ h2{margin:0;font-size:28px;line-height:1.08;letter-spacing:-.04em;text-wrap:bala
 .hoja li{background:var(--fondo);border:1.5px solid var(--borde);border-radius:16px;box-shadow:0 4px 0 var(--borde);padding:13px 16px;font-size:16px;line-height:1.25;letter-spacing:-.02em;display:flex;gap:12px}.hoja li span{opacity:.62;width:13px;flex:none}
 .respuesta{display:flex;flex-direction:column;gap:14px;min-width:0}.respuesta p{margin:0}h3{margin:10px 0 0;font-size:22px;letter-spacing:-.03em;line-height:1.15}
 ul{list-style:none;margin:0;padding:0}
-.porques li{display:flex;gap:12px;padding:11px 0;border-top:1.5px solid var(--borde)}.porques span{flex:none;width:28px;height:28px;border-radius:9px;background:var(--borde);display:grid;place-items:center;font-weight:700;font-size:14px}
-.porques div{color:var(--t2)}.porques b{display:block;color:var(--t)}
+.porques{display:flex;flex-direction:column;gap:10px}.porques li,.correcta>div{display:flex;gap:12px;padding:12px 16px 14px}.porques li{border:1.5px solid var(--malB);border-radius:18px;background:var(--mal)}
+.porques span,.correcta span{flex:none;width:30px;height:30px;border-radius:10px;background:var(--malB);display:grid;place-items:center;font-weight:700;font-size:15px}.porques b,.correcta b{display:block}
+.correcta{border:1.5px solid #35C27D;border-radius:18px;background:var(--si);overflow:hidden}.correcta small{display:block;padding:6px 16px 7px;background:#35C27D;color:#0A2227;font:700 15.5px/1.3 'Space Grotesk',Inter,sans-serif}.correcta span{background:#35C27D;color:#0A2227}
 .aprendizaje{background:#FFC44D;color:#0A2227;border-radius:20px;padding:16px 18px 18px;font-size:18px;line-height:1.42}.aprendizaje b{display:block;margin-bottom:4px;font:700 20px/1.2 'Space Grotesk',Inter,sans-serif;letter-spacing:-.03em}.categoria{color:var(--t2);font-style:italic}
 aside{background:var(--ambar);border:1.5px solid var(--ambarB);color:var(--ambarT);border-radius:18px;padding:14px 18px 16px}aside h3{margin:0 0 6px;font-size:18px}aside li+li{margin-top:8px}
 .fuentes li{padding:11px 0;border-top:1.5px solid var(--borde);font-size:15px}.fuentes b,.fuentes q{display:block}.fuentes q{color:var(--t2);margin:2px 0 4px}

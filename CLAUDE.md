@@ -99,8 +99,8 @@ en `indices/`.** Lo pidió el dueño el 1 de enero de 2027:
   con buen contexto (quién es, qué le pasó, qué se encontró), interesante e
   importante para un médico interno; **todas con pista**; la explicación dice
   cuál era y por qué (`explicacion`), por qué no cada una de las otras tres
-  (`porque`, sólo en las falsas) y termina en el **«Punto de aprendizaje
-  clave»** (`aprendizaje`): lo que uno se lleva. Con su `categoria`.
+  (`porque`, sólo en las falsas) y termina en el **«Punto clave»**
+  (`aprendizaje`): lo que uno se lleva. Con su `categoria`.
 - Internado; los domingos, una de residencia.
 - **Con foto antes de responder** en casi todas (siete de cada diez, al menos);
   los **laboratorios, plegados** (`laboratorios`, aparte de `datos`), y una
